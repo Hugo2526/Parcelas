@@ -9,6 +9,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -60,13 +61,14 @@ public class ProduccionController {
     }
 
     @PostMapping
-    public String save(@Valid @ModelAttribute("produccion") Produccion produccion, BindingResult errors, Model model) {
+    public String save(@Valid @ModelAttribute("produccion") Produccion produccion, BindingResult errors, Model model, RedirectAttributes flash) {
         if (errors.hasErrors()) {
             model.addAttribute("productos", Producto.values());
             model.addAttribute("calidades", Calidad.values());
             return "producciones/formulario";
         }
-        produccionService.guardar(produccion);
+        Produccion guardada = produccionService.guardar(produccion);
+        flash.addFlashAttribute("mensaje", "Produccion «" + guardada.getId() + "» creada correctamente");
         return "redirect:/producciones";
     }
 
@@ -82,5 +84,24 @@ public class ProduccionController {
         model.addAttribute("productos", Producto.values());
         model.addAttribute("calidades", Calidad.values());
         return "producciones/formulario";
+    }
+
+    @GetMapping("/buscar")
+    public String buscar(@RequestParam(required = false) String producto,
+                         @RequestParam(required = false) String calidad,
+                         Model model) {
+
+        if (producto == null) producto = "TODOS";
+        if (calidad == null) calidad = "TODOS";
+
+        List<Produccion> producciones = produccionService.filtrarProductoYCalidad(producto, calidad);
+        model.addAttribute("producciones", producciones);
+        model.addAttribute("producto", producto);
+        model.addAttribute("calidad", calidad);
+        model.addAttribute("produccionesTotal", producciones.size());
+        model.addAttribute("totalKg", produccionService.calcularTotalKilos(producciones));
+        model.addAttribute("productos", Producto.values());
+        model.addAttribute("calidades", Calidad.values());
+        return "producciones/lista :: tableProducciones";
     }
 }
