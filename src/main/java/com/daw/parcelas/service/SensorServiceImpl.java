@@ -4,7 +4,6 @@ import com.daw.parcelas.controller.RecursoNoEncontradoException;
 import com.daw.parcelas.model.Sensor;
 import com.daw.parcelas.model.TipoSensor;
 import com.daw.parcelas.repository.SensorRepository;
-import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Service;
 import java.util.List;
 import org.slf4j.Logger;
@@ -50,8 +49,8 @@ public class SensorServiceImpl implements SensorService {
     }
 
     @Override
-    public void saveSensor(Sensor sensor) {
-        sensorRepository.save(sensor);
+    public Sensor saveSensor(Sensor sensor) {
+        return sensorRepository.save(sensor);
     }
 
     @Override

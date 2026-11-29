@@ -3,6 +3,7 @@ package com.daw.parcelas.model;
 
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -25,6 +26,7 @@ public class Sensor {
     @NotBlank(message = "El modelo no puede estar vacío")
     private String model;
 
+    @NotNull(message = "El tipo sensor no puede estar vacío")
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, name = "tipo_sensor")
     private TipoSensor tipo;

@@ -8,6 +8,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 @Controller
 @RequestMapping("/sensors")
@@ -66,13 +67,14 @@ public class SensorController {
     }
 
     @PostMapping()
-    public String saveSensor(@Valid @ModelAttribute("sensor") Sensor sensor, BindingResult errors, Model model) {
+    public String saveSensor(@Valid @ModelAttribute("sensor") Sensor sensor, BindingResult errors, Model model, RedirectAttributes flash) {
         if (errors.hasErrors()) {
             model.addAttribute("tipos", TipoSensor.values());
             return "sensores/formulario";
         }
 
-        sensorService.saveSensor(sensor);
+        Sensor guardada = sensorService.saveSensor(sensor);
+        flash.addFlashAttribute("mensaje", "Sensor «" + guardada.getName() + "» creada correctamente");
         return "redirect:/sensors";
     }
 

@@ -15,7 +15,7 @@ public interface SensorService {
 
     List<Sensor> getAllSensorsTemperatura();
 
-    void saveSensor(Sensor sensor);
+    Sensor saveSensor(Sensor sensor);
 
     void deleteSensorById(Long id);
 }
