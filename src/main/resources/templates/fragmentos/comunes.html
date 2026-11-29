@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+
+<!-- ===================== START TARJETA STYLE 2 ===================== -->
+<div th:fragment="tarjetaStyle2(nombre, cantidad, icono, color,descripcion= '' )" class="bento-tile tile-navy-tech span-4 justify-content-between">
+    <div class="tile-header">
+        <div>
+            <span class="tile-eyebrow" th:text="${nombre}"></span>
+            <h3 class="tile-title" th:text="${descripcion}"></h3>
+        </div>
+        <div class="tile-icon" style="background:rgba(17,203,215,0.2);color:#11CBD7"><i class="bi bi-toggles"></i></div>
+    </div>
+    <div class="fs-2 fw-bold" th:text="${cantidad}">0</div>
+</div>
+<!-- ===================== END TARJETA STYLE 2 ===================== -->
+
+
+
+</html>
