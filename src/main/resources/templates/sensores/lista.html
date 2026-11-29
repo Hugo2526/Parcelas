@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<!-- ===================== START HEAD ===================== -->
+<head th:replace="~{fragmentos/base :: head('Sensors')}"></head>
+<!-- ===================== END HEAD ===================== -->
+
+<!-- ===================== START BODY ===================== -->
+<body>
+
+
+<!-- ===================== START SIDEBAR ===================== -->
+<aside th:replace="~{fragmentos/base :: sidebar('sensores')}"></aside>
+
+<!-- ===================== END SIDEBAR ===================== -->
+
+
+<!-- ===================== START HEADER ===================== -->
+<header th:replace="~{fragmentos/base :: barraSuperior( 'Sensors')}"></header>
+<!-- ===================== END HEADER ===================== -->
+
+
+<!-- ===================== START MAIN ===================== -->
+<main class="main-content">
+    <!-- ===================== START MODAL ELIMINAR ===================== -->
+    <th:block th:replace="~{fragmentos/comunes :: modalEliminar}"></th:block>
+    <!-- ===================== END MODAL ELIMINAR ===================== -->
+
+    <th:block th:replace="~{fragmentos/comunes :: mensaje('success')}"></th:block>
+
+
+    <div class="main-content-inner">
+
+        <th:block  th:replace="~{fragmentos/comunes :: headerPanel('Sensors', 'Gestión de las sensors')}">
+
+            <div id="body" class="d-flex flex-wrap gap-2">
+                <a th:href="@{/sensors/new}" class="btn btn-agro-outline btn-sm">
+                    <i class="bi bi-plus-lg me-1"></i>Nueva Sensor
+                </a>
+
+            </div>
+
+        </th:block>
+
+
+
+
+        <table th:replace="~{fragmentos/comunes :: tableSensor(${sensors},true)}"></table>
+
+
+    </div>
+
+</main>
+<!-- ===================== END MAIN ===================== -->
+
+
+<!-- ===================== START FOOTER ===================== -->
+<footer th:replace="~{fragmentos/base :: footer}" class="agro-footer-enterprise">
+
+</footer>
+<!-- ===================== END FOOTER ===================== -->
+
+<th:block th:replace="~{fragmentos/base :: scripts}"></th:block>
+</body>
+</html>
