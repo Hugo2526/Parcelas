@@ -1,195 +1,128 @@
 <!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org">
-<head th:replace="~{fragmentos/layout :: head('Panel')}"></head>
-<style>
-    :root {
-        --color1: #14171C;
-        --color2: #222831;
-        --color3: #D49A6A;
-        --color4: #B8794F;
-        --color5: #F1F1EF;
-        --color6: #A0A6AF;
-        --color7: #DC3545;
-    }
+<!-- ===================== START HEAD ===================== -->
+<head th:replace="~{fragmentos/base :: head('Parcelas')}"></head>
+<!-- ===================== END HEAD ===================== -->
 
-    body {
-        font-family: Arial, sans-serif;
-        background-color: var(--color1);
-        color: var(--color5);
-    }
-
-    header {
-        background-color: var(--color2);
-    }
-
-    .logo {
-        color: var(--color3);
-        font-size: 1.5rem;
-        font-weight: bold;
-    }
-
-    .logo:hover {
-        color: var(--color4);
-    }
-
-    .logo svg {
-        width: 40px;
-        height: 40px;
-    }
-
-    .nav {
-        text-decoration: none;
-        color: var(--color5);
-        font-size: 1rem;
-    }
-
-    .nav:hover {
-        color: var(--color3);
-    }
-
-    .btn {
-        background-color: var(--color3);
-        color: var(--color1);
-        border: none;
-        cursor: pointer;
-    }
-
-
-    .btn:hover {
-        background-color: var(--color4);
-    }
-
-
-
-
-    .card-title {
-        color: var(--color3);
-    }
-
-    section {
-        background-color: var(--color2);
-    }
-
-    .table th {
-        color: var(--color3);
-    }
-
-    .table td {
-        color: var(--color5);
-    }
-
-
-    footer {
-        background-color: var(--color2);
-    }
-    footer p {
-        color: var(--color6);
-    }
-
-    .card {
-        background-color: var(--color2);
-        border: 1px solid var(--color3);
-    }
-
-
-
-
-    input,select {
-        background-color: var(--color2)!important;
-        color: var(--color5)!important;
-        border: 1px solid var(--color3)!important;
-        border-radius: 4px!important;
-        padding: 0.5rem!important;
-    }
-    input:focus,select:focus {
-        outline: none!important;
-        border-color: var(--color4)!important;
-        box-shadow: 0 0 5px var(--color4)!important;
-    }
-
-</style>
-
+<!-- ===================== START BODY ===================== -->
 <body>
 
-<nav th:replace="~{fragmentos/layout :: navbar}"></nav>
 
-<div class="d-flex">
-    <aside th:replace="~{fragmentos/layout :: sidebar('dashboard')}"></aside>
+<!-- ===================== START SIDEBAR ===================== -->
+<aside th:replace="~{fragmentos/base :: sidebar('parcelas')}"></aside>
 
-    <main class="app-main flex-grow-1 p-3 p-lg-4">
+<!-- ===================== END SIDEBAR ===================== -->
 
-        <div class="page-header d-flex flex-wrap justify-content-between align-items-end gap-2">
-            <div>
-                <nav aria-label="breadcrumb">
-                    <ol class="breadcrumb"><li class="breadcrumb-item active">Panel</li></ol>
-                </nav>
-                <h1>Panel general</h1>
-            </div>
-            <span class="text-secondary small">
-        <i class="bi bi-clock me-1"></i>Actualizado:
-        <span th:text="${#temporals.format(#temporals.createNow(), 'dd/MM/yyyy HH:mm')}">09/11/2026 19:40</span>
-      </span>
+
+<!-- ===================== START HEADER ===================== -->
+<header th:replace="~{fragmentos/base :: barraSuperior( 'Parcelas')}"></header>
+<!-- ===================== END HEADER ===================== -->
+
+
+<!-- ===================== START MAIN ===================== -->
+<main class="main-content">
+    <!-- ===================== START MODAL ELIMINAR ===================== -->
+    <th:block th:replace="~{fragmentos/comunes :: modalEliminar}"></th:block>
+    <!-- ===================== END MODAL ELIMINAR ===================== -->
+
+    <th:block th:replace="~{fragmentos/comunes :: mensaje('success')}"></th:block>
+
+
+    <div class="main-content-inner">
+
+        <div th:if="${parcela.getId() != null}">
+            <th:block  th:replace="~{fragmentos/comunes :: headerPanel('Editar Parcela', 'Edición de los datos de la parcela')}">
+
+                <div id="body" class="d-flex flex-wrap gap-2">
+                    <a th:href="@{/parcelas}" class="btn btn-agro-outline btn-sm">
+                        <i class="bi bi-arrow-left me-1"></i>Cancelar y volver
+                    </a>
+
+                </div>
+
+            </th:block>
         </div>
 
-        <div class="row g-3">
-            <section class="p-3 d-flex justify-content-between align-items-center">
 
-                <!-- start link Editar Parcela si hay objeto -->
-                <h2 th:if="${parcela.getId() != null}" class="card-title">Editar Parcela</h2>
-                <!-- end link Editar Parcela si hay objeto -->
+        <div th:unless="${parcela.getId() != null}">
+            <th:block  th:replace="~{fragmentos/comunes :: headerPanel('Nueva Parcela', 'añadir una nueva parcela')}">
 
-                <!-- start link Editar Parcela si no hay objeto -->
-                <h2 th:unless="${parcela.getId() != null}" class="card-title">Nueva Parcela</h2>
-                <!-- end link Editar Parcela si no hay objeto -->
-
-                <a  th:href="@{/parcelas}" class="btn btn-secondary">Volver</a>
-            </section>
+            </th:block>
+        </div>
 
 
 
+        <div class="bento-tile" >
 
-            <form th:action="@{/parcelas}" th:object="${parcela}" th:method="post" class="p-3">
+            <form th:action="@{/parcelas}" th:object="${parcela}"  method="post" class="needs-validation">
 
-                <input th:if="${parcela.getId() != null}" type="hidden" th:field="*{id}">
+                <input type="hidden" th:field="*{id}" name="id">
 
-                <div class="mb-3">
-                    <label for="nombre" class="form-label">Nombre:</label>
-                    <input th:field="*{nombre}" type="text" class="form-control" id="nombre" name="nombre" required>
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label for="nombre" class="form-label fw-semibold small">Nombre <span class="text-danger">*</span></label>
+                        <input type="text" id="nombre" class="form-control" th:field="*{nombre}"  >
+                    </div>
+
+                    <div class="col-md-6">
+                        <label for="ubicacion" class="form-label fw-semibold small">Ubicación  <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control" id="ubicacion" th:field="*{ubicacion}"  >
+                    </div>
+
+                    <div class="col-md-6">
+                        <label for="superficie" class="form-label fw-semibold small">Superficie (hectáreas) <span class="text-danger">*</span></label>
+                        <div class="input-group">
+                            <input type="number" id="superficie" step="0.01" min="0.01" class="form-control" th:field="*{superficie}"  >
+                            <span class="input-group-text">ha</span>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label for="tipoCultivo" class="form-label fw-semibold small">Tipo de Cultivo <span class="text-danger">*</span></label>
+                        <select class="form-select"  id="tipoCultivo" th:field="*{tipoCultivo}" >
+
+                            <option value="" selected></option>
+                            <option th:each="tipo : ${tipos}" th:value="${tipo}" th:text="${tipo.etiqueta}"></option>
+
+                        </select>
+                    </div>
+
+
+
                 </div>
 
-                <div class="mb-3">
-                    <label for="ubicacion" class="form-label">Ubicación:</label>
-                    <input th:field="*{ubicacion}" type="text" class="form-control" id="ubicacion" name="ubicacion" required>
+                <hr class="my-4">
+
+                <div class="d-flex justify-content-end gap-2">
+                    <a th:href="@{/parcelas}" href="lista.html" class="btn btn-agro-outline">Cancelar</a>
+                    <button type="submit" class="btn btn-agro">
+                        <i class="bi bi-check2-circle me-1"></i>Guardar Parcela
+                    </button>
                 </div>
-
-                <div class="mb-3">
-                    <label for="superficie" class="form-label">Superficie (ha):</label>
-                    <input th:field="*{superficie}" type="number" step="0.01" min="0.01" class="form-control" id="superficie" name="superficie" required>
-                </div>
-
-                <div class="mb-3">
-                    <label for="tipoCultivo" class="form-label">Tipo de cultivo:</label>
-                    <select th:field="*{tipoCultivo}"  class="form-select" id="tipoCultivo" name="tipoCultivo" required>
-
-                        <option value="" selected></option>
-                        <option th:each="tipo : ${tipos}" th:value="${tipo}" th:text="${tipo.etiqueta}">
-                        </option>
-                    </select>
-                </div>
-
-                <div class="d-flex justify-content-between">
-                    <a th:href="@{/parcelas}" class="btn btn-secondary">Cancelar</a>
-                    <button type="submit" class="btn btn-primary">Guardar</button>
-                </div>
-
             </form>
-
         </div>
 
-        <footer th:replace="~{fragmentos/layout :: footer}"></footer>
-    </main>
-</div>
 
-<th:block th:replace="~{fragmentos/layout :: scripts}"></th:block>
+    </div>
+
+</main>
+<!-- ===================== END MAIN ===================== -->
+
+
+<!-- ===================== START FOOTER ===================== -->
+<footer th:replace="~{fragmentos/base :: footer}" class="agro-footer-enterprise">
+    <div class="footer-legal-bar">
+        <div>&copy; 2026 <strong>AgroTech Smart Farming S.L.</strong> · Todos los derechos reservados.</div>
+        <div class="footer-legal-links">
+            <a th:href="@{/}" href="inicio.html">Inicio</a>
+            <a th:href="@{/parcelas}" href="parcelas/lista.html">Parcelas</a>
+            <a th:href="@{/producciones}" href="producciones/lista.html">Producciones</a>
+            <a th:href="@{/sensores}" href="sensores/lista.html">Sensores</a>
+        </div>
+    </div>
+</footer>
+<!-- ===================== END FOOTER ===================== -->
+
+<th:block th:replace="~{fragmentos/base :: scripts}"></th:block>
 </body>
 </html>
