@@ -53,3 +53,5 @@ Una vez iniciada la aplicación, abre un navegador e ingresa a la siguiente dire
   * La fecha de recolección no puede ser futura.
 * **Productos**
 * **Calidad**
+
+Solo he usado la ia (hugo) para ayudarme a hacer el readme y darle formato.
