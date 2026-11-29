@@ -1,0 +1,508 @@
+
+.bento-mosaic {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-auto-flow: dense;
+    gap: var(--bento-gap);
+    align-items: stretch;
+}
+
+/* Spans Horizontales */
+.span-12 { grid-column: span 12; }
+.span-8  { grid-column: span 8; }
+.span-7  { grid-column: span 7; }
+.span-6  { grid-column: span 6; }
+.span-5  { grid-column: span 5; }
+.span-4  { grid-column: span 4; }
+.span-3  { grid-column: span 3; }
+
+/* Spans Verticales */
+.row-span-2 { grid-row: span 2; }
+
+/* Tarjeta Base Bento */
+.bento-tile {
+    background: var(--bg-card);
+    border-radius: var(--radius-xl);
+    padding: var(--tile-pad);
+    margin: 0;
+    border: 1px solid var(--border-subtle);
+    box-shadow: var(--shadow-bento);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+}
+
+.bento-tile:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-bento-hover);
+    border-color: rgba(46, 125, 50, 0.35);
+}
+
+/* Variantes Cromáticas Bento */
+.tile-hero-agro {
+    background: radial-gradient(circle at 92% 12%, rgba(17, 203, 215, 0.28) 0%, transparent 45%),
+                linear-gradient(135deg, var(--agro-verde-oscuro) 0%, #2e7d32 62%, #236b27 100%);
+    color: #ffffff;
+    border: none;
+}
+
+.tile-navy-tech {
+    background: radial-gradient(circle at 100% 100%, rgba(0, 168, 204, 0.32) 0%, transparent 55%),
+                linear-gradient(145deg, #142850 0%, #27496D 100%);
+    color: #ffffff;
+    border: none;
+}
+
+.tile-mint-soft {
+    background: var(--tile-mint-bg);
+    border-color: var(--tile-mint-border);
+}
+
+.tile-rose-soft {
+    background: var(--tile-rose-bg);
+    border-color: var(--tile-rose-border);
+}
+
+.tile-sky-soft {
+    background: var(--tile-sky-bg);
+    border-color: var(--tile-sky-border);
+}
+
+/* Cabecera de Tarjeta Bento */
+.tile-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: var(--space-3);
+    margin-bottom: var(--space-4);
+}
+
+.tile-eyebrow {
+    font-size: var(--fs-2xs);
+    font-weight: 700;
+    line-height: var(--lh-tight);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-light);
+    display: block;
+    margin-bottom: var(--space-1);
+}
+
+.tile-hero-agro .tile-eyebrow,
+.tile-navy-tech .tile-eyebrow {
+    color: rgba(198, 241, 231, 0.88);
+}
+
+.tile-title {
+    font-size: var(--fs-lg);
+    font-weight: 700;
+    line-height: var(--lh-snug);
+    color: var(--text-heading);
+    margin: 0;
+}
+
+.tile-hero-agro .tile-title,
+.tile-navy-tech .tile-title {
+    color: #ffffff;
+}
+
+.tile-subtitle {
+    font-size: var(--fs-sm);
+    line-height: var(--lh-snug);
+    color: var(--text-muted);
+    margin: var(--space-1) 0 0;
+}
+
+/* Squircle Icon Badges */
+.tile-icon {
+    width: var(--icon-box-md);
+    height: var(--icon-box-md);
+    min-width: var(--icon-box-md);
+    border-radius: var(--radius-md);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--fs-xl);
+    flex-shrink: 0;
+}
+
+.ic-verde    { background: var(--agro-verde-suave); color: var(--agro-verde); }
+.ic-cian     { background: rgba(12, 123, 147, 0.14); color: var(--p2-cian-oscuro); }
+.ic-turquesa { background: var(--p3-menta); color: #097178; }
+.ic-lavanda  { background: rgba(148, 156, 223, 0.22); color: #5b63c7; }
+.ic-rosa     { background: var(--p1-rosa-suave); color: var(--p1-rosa); }
+.ic-coral    { background: rgba(250, 70, 89, 0.16); color: var(--p3-coral); }
+
+[data-bs-theme="dark"] .ic-turquesa { color: #22d3ee; }
+[data-bs-theme="dark"] .ic-lavanda  { color: #a5b4fc; }
+
+/* Tipografía de Métricas Gigantes Bento */
+.bento-metric {
+    font-size: var(--fs-4xl);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1.08;
+    color: var(--text-heading);
+    margin: 0;
+}
+
+.bento-metric-sm {
+    font-size: var(--fs-2xl);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+    color: var(--text-heading);
+    margin: var(--space-1) 0;
+}
+
+/* Sub-cajas internas */
+.bento-subbox {
+    background: var(--bg-subtle);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: var(--space-3) var(--space-4);
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.bento-subbox-rose {
+    background: var(--p1-rosa-suave);
+}
+
+.bento-subbox-mint {
+    background: var(--p3-menta-fondo);
+}
+
+.bento-subbox-glass {
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(8px);
+    border-radius: var(--radius-md);
+    padding: var(--space-3) var(--space-4);
+}
+
+/* Pills y Badges de Estado */
+.agro-pill {
+    min-height: 26px;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-1) var(--space-3);
+    border-radius: var(--radius-pill);
+    font-size: var(--fs-xs);
+    font-weight: 700;
+    line-height: 1;
+    white-space: nowrap;
+}
+
+.pill-optimo   { background: var(--p3-menta); color: var(--agro-verde-oscuro); }
+.pill-activo   { background: rgba(17, 203, 215, 0.18); color: #086e75; }
+.pill-info     { background: rgba(167, 197, 235, 0.35); color: var(--p2-marino); }
+.pill-aviso    { background: var(--p1-rosa-suave); color: var(--p1-rosa); }
+.pill-critico  { background: rgba(250, 70, 89, 0.16); color: var(--p3-coral); }
+.pill-inactivo { background: #eceff1; color: #546e7a; }
+
+[data-bs-theme="dark"] .pill-optimo   { background: rgba(46, 125, 50, 0.28); color: #86efac; }
+[data-bs-theme="dark"] .pill-activo   { background: rgba(17, 203, 215, 0.22); color: #67e8f9; }
+[data-bs-theme="dark"] .pill-info     { background: rgba(148, 163, 184, 0.2); color: #e2e8f0; }
+[data-bs-theme="dark"] .pill-inactivo { background: rgba(148, 163, 184, 0.15); color: #94a3b8; }
+
+.dot-live {
+    width: 8px;
+    height: 8px;
+    border-radius: var(--radius-pill);
+    display: inline-block;
+    flex-shrink: 0;
+}
+
+/* Barras de progreso */
+.agro-meter {
+    height: 10px;
+    width: 100%;
+    border-radius: var(--radius-pill);
+    background: var(--bg-subtle);
+    border: 1px solid var(--border-subtle);
+    overflow: hidden;
+}
+
+.agro-meter-fill {
+    height: 100%;
+    border-radius: var(--radius-pill);
+    transition: width 0.45s ease;
+}
+
+/* Contenedor de Gráficos */
+.bento-chart-box {
+    position: relative;
+    width: 100%;
+    height: 250px;
+    min-height: 240px;
+    flex-grow: 1;
+}
+
+/* Items de Feed / Alertas */
+.bento-feed {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+}
+
+.bento-feed-item {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-3);
+    padding: var(--space-3) var(--space-4);
+    border-radius: var(--radius-md);
+    background: var(--bg-subtle);
+    border: 1px solid var(--border-subtle);
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.bento-feed-item:hover {
+    background: var(--p3-menta-fondo);
+    transform: translateX(2px);
+}
+
+/* Tablas Corporativas Armónicas */
+.table {
+    font-size: var(--fs-md);
+    margin-bottom: 0;
+}
+
+.table > thead > tr > th {
+    font-size: var(--fs-2xs);
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+    padding: var(--space-3) var(--space-4);
+    border-bottom: 1px solid var(--border-strong);
+}
+
+.table > tbody > tr > td {
+    padding: var(--space-3) var(--space-4);
+    vertical-align: middle;
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+/* Formularios y Modales */
+.form-label {
+    font-size: var(--fs-sm);
+    font-weight: 700;
+    color: var(--text-heading);
+    margin-bottom: var(--space-1);
+}
+
+.form-control, .form-select, .input-group-text {
+    min-height: var(--control-h-lg);
+    border-radius: var(--radius-sm);
+    border: 1.5px solid var(--border-subtle);
+    background-color: var(--bg-card);
+    color: var(--text-heading);
+    padding: var(--space-2) var(--space-3);
+    font-size: var(--fs-md);
+    line-height: var(--lh-snug);
+}
+
+.form-control:focus, .form-select:focus {
+    background-color: var(--bg-card);
+    color: var(--text-heading);
+    border-color: var(--agro-verde);
+    box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.18);
+}
+
+.form-check-input:checked {
+    background-color: var(--agro-verde);
+    border-color: var(--agro-verde);
+}
+
+.modal-content {
+    background-color: var(--bg-card);
+    color: var(--text-main);
+    border-radius: var(--radius-xl);
+    border: 1px solid var(--border-subtle);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+}
+
+.modal-header, .modal-footer {
+    padding: var(--space-4) var(--space-6);
+    border-color: var(--border-subtle);
+}
+
+.modal-body {
+    padding: var(--space-6);
+}
+
+.swatch-box {
+    border-radius: var(--radius-md);
+    padding: var(--space-4);
+    min-height: 112px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+
+/* ==========================================================================
+   Módulo Parcelas Enterprise: Tablas Avanzadas, Selector de Vista y Fichas (v3.7)
+   ========================================================================== */
+.agro-view-switcher {
+    display: inline-flex;
+    align-items: center;
+    background: var(--bg-subtle);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    padding: 3px;
+    gap: 2px;
+}
+
+.agro-view-btn {
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    font-size: var(--fs-xs);
+    font-weight: 700;
+    padding: 6px 12px;
+    border-radius: var(--radius-xs);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    transition: all 0.18s ease;
+}
+
+.agro-view-btn:hover {
+    color: var(--text-heading);
+}
+
+.agro-view-btn.active {
+    background: var(--bg-card);
+    color: var(--agro-verde);
+    box-shadow: 0 2px 6px rgba(20, 40, 80, 0.08);
+}
+
+/* Tabla Corporativa Enterprise */
+.agro-table-wrapper {
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    overflow-x: auto;
+    background: var(--bg-card);
+}
+
+.agro-enterprise-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    margin: 0;
+}
+
+.agro-enterprise-table thead th {
+    background: var(--bg-subtle);
+    color: var(--text-muted);
+    font-size: var(--fs-2xs);
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    padding: var(--space-3) var(--space-4);
+    border-bottom: 1.5px solid var(--border-strong);
+    white-space: nowrap;
+    user-select: none;
+}
+
+.agro-enterprise-table thead th.sortable-th {
+    cursor: pointer;
+    transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.agro-enterprise-table thead th.sortable-th:hover {
+    color: var(--agro-verde);
+    background: var(--agro-verde-suave);
+}
+
+.agro-enterprise-table tbody tr {
+    transition: background-color 0.15s ease;
+}
+
+.agro-enterprise-table tbody tr:hover {
+    background-color: var(--p3-menta-fondo);
+}
+
+[data-bs-theme="dark"] .agro-enterprise-table tbody tr:hover {
+    background-color: rgba(46, 125, 50, 0.12);
+}
+
+.agro-enterprise-table tbody td {
+    padding: var(--space-3) var(--space-4);
+    border-bottom: 1px solid var(--border-subtle);
+    vertical-align: middle;
+    font-size: var(--fs-sm);
+    color: var(--text-main);
+}
+
+.agro-enterprise-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.agro-enterprise-table tfoot td {
+    background: var(--bg-subtle);
+    padding: var(--space-3) var(--space-4);
+    font-size: var(--fs-xs);
+    font-weight: 700;
+    color: var(--text-heading);
+    border-top: 1.5px solid var(--border-strong);
+}
+
+/* Botones de acción en tabla */
+.btn-table-action {
+    width: 30px;
+    height: 30px;
+    border-radius: var(--radius-xs);
+    border: 1px solid var(--border-subtle);
+    background: var(--bg-card);
+    color: var(--text-muted);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.16s ease;
+}
+
+.btn-table-action:hover {
+    border-color: var(--agro-verde);
+    color: var(--agro-verde);
+    background: var(--agro-verde-suave);
+}
+
+.btn-table-action.action-danger:hover {
+    border-color: var(--p3-coral);
+    color: var(--p3-coral);
+    background: rgba(250, 70, 89, 0.12);
+}
+
+/* Barra de paginación y pie de tabla */
+.agro-table-footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-3);
+    padding-top: var(--space-4);
+    margin-top: var(--space-2);
+    font-size: var(--fs-xs);
+    color: var(--text-muted);
+}
+
+.parcela-code-badge {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: var(--fs-xs);
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: var(--bg-subtle);
+    border: 1px solid var(--border-subtle);
+    color: var(--p2-cian-oscuro);
+    display: inline-block;
+}
