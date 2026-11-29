@@ -44,8 +44,17 @@
 
 
 
-        <table th:replace="~{fragmentos/comunes :: tableSensor(${sensors},true)}"></table>
+        <div th:replace="~{fragmentos/comunes :: filterNombreTipo(${tipos},@{/sensors/buscar},'Filtrar por nombre, ubicación o cultivo...')}">
+            <div id="table">
+                <div id="resultados">
 
+                    <div th:fragment="tableSensores" class="agro-enterprise-table">
+                        <table th:replace="~{fragmentos/comunes :: tableSensor(${sensors},true)}"></table>
+                    </div>
+
+                </div>
+            </div>
+        </div>
 
     </div>
 
