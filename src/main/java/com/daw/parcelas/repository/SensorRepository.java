@@ -10,7 +10,7 @@ import java.util.List;
 public interface SensorRepository extends JpaRepository<Sensor, Long> {
 
      List<Sensor> findAllByTipoEquals(TipoSensor tipoSensor);
-     Page<Sensor> findAllByNameContainingIgnoreCase(String name);
-     Page<Sensor> findAllByNameContainingIgnoreCaseAndTipoEquals(String name, TipoSensor tipo);
+     List<Sensor> findAllByNameContainingIgnoreCase(String name);
+     List<Sensor> findAllByNameContainingIgnoreCaseAndTipoEquals(String name, TipoSensor tipo);
 
 }

@@ -27,7 +27,7 @@ public class SensorServiceImpl implements SensorService {
     }
 
     @Override
-    public Page<Sensor> getAllSensorsByNameAndTipoSensors(String name, String tipo) {
+    public List<Sensor> getAllSensorsByNameAndTipoSensors(String name, String tipo) {
         if (tipo.equals("TODOS")) {
             return sensorRepository.findAllByNameContainingIgnoreCase(name);
         } else {

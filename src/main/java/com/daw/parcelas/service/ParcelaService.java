@@ -20,5 +20,7 @@ public interface ParcelaService {
     List<Parcela> findByTipoCultivo(TipoCultivo tipoCultivo);
 
     List<Parcela> findAllByOrderByNombreAsc();
+
+    List<Parcela> getAllParcelasByNameAndTipo(String name, String tipo);
 }
 
