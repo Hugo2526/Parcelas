@@ -3,9 +3,15 @@ package com.daw.parcelas.controller;
 import com.daw.parcelas.model.Parcela;
 import com.daw.parcelas.model.TipoCultivo;
 import com.daw.parcelas.service.ParcelaService;
+import jakarta.validation.Valid;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 @Controller
 @RequestMapping("/parcelas")
@@ -19,11 +25,22 @@ public class ParcelaController {
 
     //Mostrar todas las parcelas
     @GetMapping
-    public String listar(Model model) {
+    public String listar(@RequestParam(required = false) String q,
+                         @RequestParam(required = false) String tipo,
+                         Model model) {
+        if (tipo == null) {
+            tipo = "TODOS";
+        }
+        if (q == null) {
+            q = "";
+        }
 
-        model.addAttribute("parcelas", parcelaService.listarTodas());
-        model.addAttribute("superficieTotal", parcelaService.superficieTotal());
+        var parcelas = parcelaService.getAllParcelasByNameAndTipo(q, tipo);
+
+        model.addAttribute("parcelas", parcelas);
         model.addAttribute("tipos", TipoCultivo.values());
+        model.addAttribute("q", q);
+        model.addAttribute("tipo", tipo);
 
         return "parcelas/lista"; // -> temlates/parcelas/lista.html
     }
@@ -49,8 +66,17 @@ public class ParcelaController {
 
     //Guarda la nueva parcela hecha y te redirige a la lista de parcelas
     @PostMapping
-    public String guardar(@ModelAttribute Parcela parcela) {
-        parcelaService.guardar(parcela);
+    public String guardar(@Valid Parcela parcela,
+                          BindingResult errors,
+                          Model model,
+                          RedirectAttributes flash) {
+        if (errors.hasErrors()) {
+            model.addAttribute("tipos", TipoCultivo.values());
+
+            return "parcelas/formulario";
+        }
+        Parcela guardada = parcelaService.guardar(parcela);
+        flash.addFlashAttribute("mensaje", "Parcela «" + guardada.getNombre() + "» creada correctamente");
         return "redirect:/parcelas";
     }
 
@@ -90,12 +116,30 @@ public class ParcelaController {
 
         Parcela parcela = parcelaService.buscarPorId(id);
 
-        if (parcela == null) {
-            return "redirect:/parcelas";
-        }
 
         model.addAttribute("parcela", parcela);
         model.addAttribute("tipos", TipoCultivo.values());
         return "parcelas/formulario";
     }
+
+    @GetMapping("/buscar")
+    public String buscar(@RequestParam(required = false) String q,
+                         @RequestParam(required = false) String tipo,
+                         @PageableDefault(size = 6, sort = "nombre", direction = Sort.Direction.ASC)
+                         Pageable pageable,
+                         Model model) {
+
+
+        // mismo modelo que listar (sacadlo a un método privado para no repetirlo)
+        var parcelas = parcelaService.getAllParcelasByNameAndTipo(q, tipo);
+
+        model.addAttribute("parcelas", parcelas);
+        model.addAttribute("tipos", TipoCultivo.values());
+        model.addAttribute("q", q);
+        model.addAttribute("tipo", tipo);
+
+
+        return "parcelas/lista :: tablaParcelas";
+    }
+
 }
