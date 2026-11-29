@@ -16,6 +16,17 @@
     <link rel="stylesheet" th:href="@{/css/agrotech.css}">
     <link rel="stylesheet" th:href="@{/css/components.css}">
     <link rel="stylesheet" th:href="@{/css/responsive.css}">
+
+    <script>
+        document.documentElement.setAttribute(
+            "data-bs-theme",
+            localStorage.getItem("theme") || "light"
+        );
+
+        if (localStorage.getItem("sidebar_collapsed") === "true") {
+            document.documentElement.classList.add("sidebar-collapsed");
+        }
+    </script>
 </head>
 <!-- ===================== END HEAD ===================== -->
 
@@ -91,8 +102,8 @@
                 </ul>
             </div>
 
-            <button class="header-icon-btn" id="themeToggleBtn" type="button" title="Cambiar tema claro/oscuro" aria-label="Alternar modo oscuro">
-                <i class="bi bi-moon-stars-fill" id="themeToggleIcon"></i>
+            <button class="header-icon-btn" id="modeDark" type="button" title="Cambiar tema claro/oscuro" aria-label="Alternar modo oscuro">
+                <i class="bi bi-moon-stars-fill" id="modeIcon"></i>
             </button>
 
             <div class="header-divider-v d-none d-sm-block"></div>

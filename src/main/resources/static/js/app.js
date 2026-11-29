@@ -1,6 +1,28 @@
 
 function init() {
 
+
+
+    // Modo oscuro
+    const html = document.documentElement;
+    const btn = document.getElementById("modeDark");
+    const icon = document.getElementById("modeIcon");
+
+    btn.addEventListener("click", function () {
+        let theme = html.getAttribute("data-bs-theme") === "dark" ? "light" : "dark";
+
+        html.setAttribute("data-bs-theme", theme);
+        localStorage.setItem("theme", theme);
+
+
+        icon.className = theme === "dark"
+            ? "bi bi-sun-fill text-warning"
+            : "bi bi-moon-stars-fill";
+    });
+
+
+
+    // Sidebar
     const mobileToggleBtn = document.getElementById("sidebarToggle");
     const desktopCollapseBtn = document.getElementById("desktopSidebarCollapse");
     const sidebar = document.getElementById("agroSidebar");
@@ -63,6 +85,7 @@ function init() {
 
 
 
+    // Filtros de búsqueda
     const formulario = document.getElementById('filtros');
     const resultados = document.getElementById('resultados');
     let temporizador;
@@ -84,10 +107,14 @@ function init() {
             }
         }, 300);
     }
-    formulario.addEventListener('input', actualizarResultados);
-    formulario.addEventListener('submit', (e) => { e.preventDefault();
-        actualizarResultados(); });
 
+    if (formulario) {
+        formulario.addEventListener('input', actualizarResultados);
+        formulario.addEventListener('submit', (e) => {
+            e.preventDefault();
+            actualizarResultados();
+        });
+    }
 
 
 }
