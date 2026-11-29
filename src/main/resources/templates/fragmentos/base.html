@@ -58,5 +58,54 @@
 <!-- ===================== END SIDEBAR ===================== -->
 
 
+<!-- ===================== START BARRA SUPERIOR ===================== -->
+<header th:fragment="barraSuperior(nombrePagina)" class="agro-navbar">
+
+    <div class="agro-header-inner">
+        <div class="header-left-cluster">
+            <button class="sidebar-collapse-btn d-lg-none" id="sidebarToggle" type="button" aria-label="Abrir navegación">
+                <i class="bi bi-list fs-5"></i>
+            </button>
+            <button class="sidebar-collapse-btn d-none d-lg-inline-flex" id="desktopSidebarCollapse" type="button" title="Alternar barra lateral">
+                <i class="bi bi-layout-sidebar-inset"></i>
+            </button>
+
+            <nav class="header-breadcrumb d-none d-md-flex" aria-label="Ruta de página">
+                <a th:href="@{/}" >AgroTech</a>
+                <i class="bi bi-chevron-right" style="font-size:0.68rem"></i>
+                <span class="crumb-current" th:text="${nombrePagina ?: 'Panel Principal'}">Panel Principal</span>
+            </nav>
+        </div>
+
+
+        <div class="header-right-cluster">
+            <div class="dropdown d-none d-sm-block">
+                <button class="header-quick-add dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                    <i class="bi bi-plus-lg"></i>
+                    <span class="d-none d-lg-inline">Accesos Rapidos</span>
+                </button>
+                <ul class="dropdown-menu dropdown-menu-end enterprise-dropdown">
+                    <li><a class="dropdown-item" th:href="@{/parcelas/nueva}" ><i class="bi bi-flower1 text-success"></i>Nueva Parcela</a></li>
+                    <li><a class="dropdown-item" th:href="@{/producciones/new}"><i class="bi bi-box-seam text-primary"></i>Nueva Producción</a></li>
+                    <li><a class="dropdown-item" th:href="@{/sensors/new}"><i class="bi bi-cpu text-info"></i>Nuevo Sensor</a></li>
+                </ul>
+            </div>
+
+
+
+            <div class="header-divider-v d-none d-sm-block"></div>
+
+            <div class="header-user-btn">
+                <div class="header-user-avatar">AG</div>
+                <div class="d-none d-lg-block text-start lh-1">
+                    <div class="small fw-bold" style="color:var(--text-heading)">Admin</div>
+                    <span class="text-muted" style="font-size:0.69rem">Campaña 2026</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+<!-- ===================== END BARRA SUPERIOR ===================== -->
+
 </body>
 </html>
