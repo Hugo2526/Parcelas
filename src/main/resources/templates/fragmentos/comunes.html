@@ -155,5 +155,95 @@
 <!-- ===================== END TABLE PARCELA ===================== -->
 
 
+<!-- START TABLE SENSOR -->
+<table th:fragment="tableSensor(lista,esBorrar)"
+       class="agro-enterprise-table">
+
+    <thead id="theadSensor">
+    <tr>
+        <th>N.º</th>
+        <th>NOMBRE</th>
+        <th>TIPO</th>
+        <th>MODELO</th>
+        <th>ESTADO</th>
+        <th>LATITUD</th>
+        <th>LONGITUD</th>
+        <th>ACCIONES</th>
+    </tr>
+    </thead>
+
+    <tbody>
+
+    <tr th:each="p : ${lista}">
+
+        <td>
+                <span class="parcela-code-badge"
+                      th:text="${p.id}"></span>
+        </td>
+
+        <td>
+            <a th:href="@{/sensors/{id}(id=${p.id})}"
+               class="fw-bold text-decoration-none"
+               style="color:var(--text-heading)"
+               th:text="${p.name}">
+            </a>
+        </td>
+
+        <td th:text="${p.tipo}"></td>
+
+        <td th:text="${p.model}"></td>
+
+        <td th:text="${p.estado}"></td>
+
+        <td th:text="${p.latitud}"></td>
+
+        <td th:text="${p.longitud}"></td>
+
+        <td>
+            <div class="d-inline-flex gap-1">
+
+                <a th:href="@{/sensors/{id}(id=${p.id})}"
+                   class="btn-table-action"
+                   title="Ver detalle">
+                    <i class="bi bi-eye"></i>
+                </a>
+
+                <a th:href="@{/sensors/update/{id}(id=${p.id})}"
+                   class="btn-table-action"
+                   title="Editar">
+                    <i class="bi bi-pencil"></i>
+                </a>
+
+                <button th:if="${esBorrar}"
+                        type="button"
+                        class="btn-table-action action-danger"
+                        title="Eliminar"
+                        th:data-modal-url="@{/sensors/delete/{id}(id=${p.id})}"
+                        data-bs-toggle="modal"
+                        data-bs-target="#deleteModal">
+
+                    <i class="bi bi-trash"></i>
+                </button>
+
+            </div>
+        </td>
+
+    </tr>
+
+    <tr th:if="${#lists.isEmpty(lista)}">
+        <td colspan="8" class="text-center py-4 text-muted">
+            No hay sensores registrados todavía.
+            <a th:href="@{/sensors/new}"
+               class="fw-bold text-success">
+                Registrar primer sensor
+            </a>.
+        </td>
+    </tr>
+
+    </tbody>
+</table>
+<!-- END TABLE SENSOR -->
+
+
 
 </html>
