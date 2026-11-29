@@ -83,4 +83,25 @@ public class ProduccionController {
         model.addAttribute("calidades", Calidad.values());
         return "producciones/formulario";
     }
+
+
+
+    @GetMapping("/buscar")
+    public String buscar(@RequestParam(required = false) String producto,
+                         @RequestParam(required = false) String calidad,
+                         Model model) {
+
+        if (producto == null) producto = "TODOS";
+        if (calidad == null) calidad = "TODOS";
+
+        List<Produccion> producciones = produccionService.filtrarProductoYCalidad(producto, calidad);
+        model.addAttribute("producciones", producciones);
+        model.addAttribute("producto", producto);
+        model.addAttribute("calidad", calidad);
+        model.addAttribute("produccionesTotal", producciones.size());
+        model.addAttribute("totalKg", produccionService.calcularTotalKilos(producciones));
+        model.addAttribute("productos", Producto.values());
+        model.addAttribute("calidades", Calidad.values());
+        return "producciones/lista :: tableProducciones";
+    }
 }
