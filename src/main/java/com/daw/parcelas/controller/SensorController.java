@@ -8,6 +8,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 @Controller
 @RequestMapping("/sensors")
@@ -66,13 +67,14 @@ public class SensorController {
     }
 
     @PostMapping()
-    public String saveSensor(@Valid @ModelAttribute("sensor") Sensor sensor, BindingResult errors, Model model) {
+    public String saveSensor(@Valid @ModelAttribute("sensor") Sensor sensor, BindingResult errors, Model model, RedirectAttributes flash) {
         if (errors.hasErrors()) {
             model.addAttribute("tipos", TipoSensor.values());
             return "sensores/formulario";
         }
 
-        sensorService.saveSensor(sensor);
+        Sensor guardada = sensorService.saveSensor(sensor);
+        flash.addFlashAttribute("mensaje", "Sensor «" + guardada.getName() + "» creada correctamente");
         return "redirect:/sensors";
     }
 
@@ -80,5 +82,19 @@ public class SensorController {
     public String deleteSensor(@PathVariable Long id) {
         sensorService.deleteSensorById(id);
         return "redirect:/sensors";
+    }
+
+    @GetMapping("/buscar")
+    public String buscar(@RequestParam(required = false) String q,
+                         @RequestParam(required = false) String tipo, Model model) {
+        if (q == null) q = "";
+        if (tipo == null) tipo = "TODOS";
+        var sensors = sensorService.getAllSensorsByNameAndTipoSensors(q, tipo);
+        model.addAttribute("sensors", sensors);
+        var tipos = TipoSensor.values();
+        model.addAttribute("tipos", tipos);
+        model.addAttribute("q", q);
+        model.addAttribute("tipo", tipo);
+        return "sensores/lista :: tableSensores";
     }
 }
