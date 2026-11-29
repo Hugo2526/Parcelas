@@ -74,7 +74,7 @@
                     <div class="col-md-6">
                         <label for="superficie" class="form-label fw-semibold small">Superficie (hectáreas) <span class="text-danger">*</span></label>
                         <div class="input-group">
-                            <input type="number" id="superficie" step="0.01" min="0.01" class="form-control" th:field="*{superficie}"  >
+                            <input type="number" id="superficie" class="form-control" th:field="*{superficie}"  >
                             <span class="input-group-text">ha</span>
                         </div>
                         <div class="text-danger small mt-1" th:if="${#fields != null && #fields.hasErrors('superficie')}" th:errors="*{superficie}"></div>
@@ -98,7 +98,7 @@
                 <hr class="my-4">
 
                 <div class="d-flex justify-content-end gap-2">
-                    <a th:href="@{/parcelas}" href="lista.html" class="btn btn-agro-outline">Cancelar</a>
+                    <a th:href="@{/parcelas}" class="btn btn-agro-outline">Cancelar</a>
                     <button type="submit" class="btn btn-agro">
                         <i class="bi bi-check2-circle me-1"></i>Guardar Parcela
                     </button>
@@ -115,15 +115,6 @@
 
 <!-- ===================== START FOOTER ===================== -->
 <footer th:replace="~{fragmentos/base :: footer}" class="agro-footer-enterprise">
-    <div class="footer-legal-bar">
-        <div>&copy; 2026 <strong>AgroTech Smart Farming S.L.</strong> · Todos los derechos reservados.</div>
-        <div class="footer-legal-links">
-            <a th:href="@{/}" href="inicio.html">Inicio</a>
-            <a th:href="@{/parcelas}" href="parcelas/lista.html">Parcelas</a>
-            <a th:href="@{/producciones}" href="producciones/lista.html">Producciones</a>
-            <a th:href="@{/sensores}" href="sensores/lista.html">Sensores</a>
-        </div>
-    </div>
 </footer>
 <!-- ===================== END FOOTER ===================== -->
 
