@@ -98,6 +98,62 @@
 
 
 
+<! -- ===================== START TABLE PARCELA ===================== -->
+<table th:fragment="tableParcela(lista,esBorrar)" class="agro-enterprise-table">
+    <thead id="thead">
+    <tr>
+        <th>N.º</th>
+        <th>NOMBRE</th>
+        <th>UBICACIÓN</th>
+        <th>TIPO</th>
+        <th>SUPERFICIE</th>
+        <th>ACCIONES</th>
+    </thead>
+    <tr th:each="p : ${lista}">
+        <td><span class="parcela-code-badge" th:text="${p.id}"></span></td>
+        <td>
+            <a th:href="@{/parcelas/{id}(id=${p.id})}"  class="fw-bold text-decoration-none"
+               style="color:var(--text-heading)" th:text="${p.nombre}"></a>
+        </td>
+        <td>
+            <i class="bi bi-geo-alt text-success me-1"></i><span th:text="${p.ubicacion}"></span>
+        </td>
+
+        <td>
+            <span class="agro-pill pill-info" th:text="${p.tipoCultivo}"></span>
+        </td>
+
+        <td><span class="fw-bold" th:text="${p.superficie} + ' ha'"></span></td>
+
+        <td>
+            <div class="d-inline-flex gap-1">
+                <a th:href="@{/parcelas/{id}(id=${p.id})}" class="btn-table-action" title="Ver detalle"><i class="bi bi-eye"></i></a>
+                <a th:href="@{/parcelas/{id}/editar(id=${p.id})}"  class="btn-table-action" title="Editar"><i class="bi bi-pencil"></i></a>
+
+                <button th:if="${esBorrar}" type="button"
+                        class="btn-table-action action-danger"
+                        title="Eliminar"
+                        th:data-modal-url="@{/parcelas/{id}/eliminar(id=${p.id})}"
+                        data-bs-toggle="modal"
+                        data-bs-target="#deleteModal">
+                    <i class="bi bi-trash"></i>
+                </button>
+
+
+
+            </div>
+        </td>
+    </tr>
+
+
+    <tr th:if="${#lists.isEmpty(lista)}">
+        <td colspan="6" class="text-center py-4 text-muted">
+            No hay recolecciones registradas todavía. <a th:href="@{/parcelas/nueva}" class="fw-bold text-success">Registrar primera parcela</a>.
+        </td>
+    </tr>
+</table>
+<!-- ===================== END TABLE PARCELA ===================== -->
+
 
 
 </html>
