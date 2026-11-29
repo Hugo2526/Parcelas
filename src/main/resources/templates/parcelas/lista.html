@@ -49,7 +49,17 @@
         </div>
 
 
-        <table th:replace="~{fragmentos/comunes :: tableParcela(${parcelas},true)}"></table>
+        <div th:replace="~{fragmentos/comunes :: filterNombreTipo(${tipos},@{/parcelas/buscar},'Filtrar por nombre, ubicación o cultivo...')}">
+            <div id="table">
+                <div id="resultados">
+
+                    <div th:fragment="tablaParcelas(lista,esBorrar)" class="agro-enterprise-table">
+                        <table th:replace="~{fragmentos/comunes :: tableParcela(${parcelas},true)}"></table>
+                    </div>
+
+                </div>
+            </div>
+        </div>
 
 
     </div>
