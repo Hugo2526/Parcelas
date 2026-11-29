@@ -9,7 +9,7 @@ public interface SensorService {
 
     List<Sensor> getAllSensors();
 
-    Page<Sensor> getAllSensorsByNameAndTipoSensors(String name, String tipo);
+    List<Sensor> getAllSensorsByNameAndTipoSensors(String name, String tipo);
 
     Sensor getSensorById(Long id);
 

@@ -13,4 +13,9 @@ public interface ParcelaRepository extends JpaRepository<Parcela, Long> {
 
     List<Parcela> findAllByOrderByNombreAsc();
 
+    //Búsqueda paginada
+    List<Parcela> findAllByNombreContainingIgnoreCase(String nam);
+    List<Parcela> findAllByNombreContainingIgnoreCaseAndTipoCultivoEquals(String name, TipoCultivo tipo);
+
+
 }

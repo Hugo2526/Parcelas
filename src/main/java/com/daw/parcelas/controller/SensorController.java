@@ -81,4 +81,18 @@ public class SensorController {
         sensorService.deleteSensorById(id);
         return "redirect:/sensors";
     }
+
+    @GetMapping("/buscar")
+    public String buscar(@RequestParam(required = false) String q,
+                         @RequestParam(required = false) String tipo, Model model) {
+        if (q == null) q = "";
+        if (tipo == null) tipo = "TODOS";
+        var sensors = sensorService.getAllSensorsByNameAndTipoSensors(q, tipo);
+        model.addAttribute("sensors", sensors);
+        var tipos = TipoSensor.values();
+        model.addAttribute("tipos", tipos);
+        model.addAttribute("q", q);
+        model.addAttribute("tipo", tipo);
+        return "sensores/lista :: tableSensores";
+    }
 }
