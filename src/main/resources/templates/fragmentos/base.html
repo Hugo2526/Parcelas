@@ -16,6 +16,17 @@
     <link rel="stylesheet" th:href="@{/css/agrotech.css}">
     <link rel="stylesheet" th:href="@{/css/components.css}">
     <link rel="stylesheet" th:href="@{/css/responsive.css}">
+
+    <script>
+        document.documentElement.setAttribute(
+            "data-bs-theme",
+            localStorage.getItem("theme") || "light"
+        );
+
+        if (localStorage.getItem("sidebar_collapsed") === "true") {
+            document.documentElement.classList.add("sidebar-collapsed");
+        }
+    </script>
 </head>
 <!-- ===================== END HEAD ===================== -->
 
@@ -91,7 +102,9 @@
                 </ul>
             </div>
 
-
+            <button class="header-icon-btn" id="modeDark" type="button" title="Cambiar tema claro/oscuro" aria-label="Alternar modo oscuro">
+                <i class="bi bi-moon-stars-fill" id="modeIcon"></i>
+            </button>
 
             <div class="header-divider-v d-none d-sm-block"></div>
 
@@ -118,21 +131,6 @@
 
 <!-- ===================== START FOOTER ===================== -->
 <footer th:fragment="footer" class="agro-footer-enterprise">
-    <div class="footer-sla-strip">
-        <div class="footer-sla-items">
-            <span class="footer-sla-item">
-                <span class="dot-live" style="background:var(--agro-verde)"></span>
-                <span>Estado Cloud: <strong>Operativo (99.98% SLA)</strong></span>
-            </span>
-            <span class="footer-sla-item">
-                <i class="bi bi-cpu text-success"></i>
-                <span>Módulos: <strong>Parcelas · Producción · Sensores IoT</strong></span>
-            </span>
-        </div>
-        <div class="small text-muted fw-semibold">
-            AgroTech Enterprise v3.6 · Campaña 2026
-        </div>
-    </div>
     <div class="footer-legal-bar">
         <div>&copy; 2026 <strong>AgroTech Smart Farming S.L.</strong> · Todos los derechos reservados.</div>
         <div class="footer-legal-links">

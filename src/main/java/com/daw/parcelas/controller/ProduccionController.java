@@ -86,6 +86,8 @@ public class ProduccionController {
         return "producciones/formulario";
     }
 
+
+
     @GetMapping("/buscar")
     public String buscar(@RequestParam(required = false) String producto,
                          @RequestParam(required = false) String calidad,
