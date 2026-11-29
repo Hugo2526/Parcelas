@@ -3,6 +3,9 @@ package com.daw.parcelas.controller;
 import com.daw.parcelas.model.Parcela;
 import com.daw.parcelas.model.TipoCultivo;
 import com.daw.parcelas.service.ParcelaService;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
@@ -97,5 +100,25 @@ public class ParcelaController {
         model.addAttribute("parcela", parcela);
         model.addAttribute("tipos", TipoCultivo.values());
         return "parcelas/formulario";
+    }
+
+    @GetMapping("/buscar")
+    public String buscar(@RequestParam(required = false) String q,
+                         @RequestParam(required = false) String tipo,
+                         @PageableDefault(size = 6, sort = "nombre", direction = Sort.Direction.ASC)
+                         Pageable pageable,
+                         Model model) {
+
+
+        // mismo modelo que listar (sacadlo a un método privado para no repetirlo)
+        var parcelas = parcelaService.getAllParcelasByNameAndTipo(q, tipo);
+
+        model.addAttribute("parcelas", parcelas);
+        model.addAttribute("tipos", TipoCultivo.values());
+        model.addAttribute("q", q);
+        model.addAttribute("tipo", tipo);
+
+
+        return "parcelas/lista :: tablaParcelas";
     }
 }

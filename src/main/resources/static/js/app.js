@@ -43,6 +43,53 @@ function init() {
     }
 
 
+    document.addEventListener('click', function (e) {
+
+        const btn = e.target.closest('button[data-modal-url]');
+        if (!btn) return;
+
+        const url = btn.getAttribute('data-modal-url');
+
+        const deleteForm = document.getElementById('deleteForm');
+        const deleteModal = document.getElementById('deleteModal');
+
+        if (deleteForm && deleteModal) {
+            deleteForm.setAttribute('action', url);
+            document.body.appendChild(deleteModal);
+            bootstrap.Modal.getOrCreateInstance(deleteModal).show();
+        }
+    });
+
+
+
+
+    const formulario = document.getElementById('filtros');
+    const resultados = document.getElementById('resultados');
+    let temporizador;
+    let peticionEnCurso;
+    function actualizarResultados() {
+        clearTimeout(temporizador); // cada pulsación reinicia la espera
+        temporizador = setTimeout(async () => {
+            peticionEnCurso?.abort(); // cancela la petición anterior
+            peticionEnCurso = new AbortController();
+            const parametros = new URLSearchParams(new FormData(formulario));
+            try {
+                const respuesta = await fetch(`${formulario.dataset.urlBuscar}?${parametros}`,
+                    { signal: peticionEnCurso.signal });
+                console.log(`${formulario.dataset.urlBuscar}?${parametros}`)
+                resultados.innerHTML = await respuesta.text();
+                history.replaceState(null, '', `?${parametros}`);
+            } catch (error) {
+                if (error.name !== 'AbortError') console.error(error);
+            }
+        }, 300);
+    }
+    formulario.addEventListener('input', actualizarResultados);
+    formulario.addEventListener('submit', (e) => { e.preventDefault();
+        actualizarResultados(); });
+
+
+
 }
 
 window.onload = init;
