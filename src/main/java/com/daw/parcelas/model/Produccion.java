@@ -20,7 +20,7 @@ public class Produccion {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @NotBlank(message = "El producto no puede estar vacio")
+    @NotNull(message = "El producto no puede estar vacio")
     @Enumerated(EnumType.STRING)
     private Producto producto;
 
