@@ -19,4 +19,44 @@
 </head>
 <!-- ===================== END HEAD ===================== -->
 
+<body>
+<div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+<!-- ===================== START SIDEBAR ===================== -->
+<aside th:fragment="sidebar(paginaActiva)" class="sidebar" id="agroSidebar">
+    <div class="sidebar-brand-header">
+        <a class="sidebar-brand-link" th:href="@{/}" title="AgroTech Inicio">
+            <div class="brand-mark"><i class="bi bi-plant"></i></div>
+            <span class="sidebar-brand-text">AgroTech</span>
+        </a>
+    </div>
+
+    <div class="sidebar-nav-scroll">
+        <nav class="nav flex-column">
+            <div class="nav-group-title">Principal</div>
+            <a class="nav-link" th:classappend="${paginaActiva == 'inicio'} ? 'active' : ${paginaActiva}" th:href="@{/}"  title="Inicio">
+                <i class="bi bi-grid-1x2-fill"></i><span class="nav-label">Panel Principal</span>
+            </a>
+
+            <div class="nav-group-title">Gestión Agrícola</div>
+            <a class="nav-link" th:classappend="${paginaActiva == 'parcelas'} ? 'active' : ''" th:href="@{/parcelas}" title="Parcelas">
+                <i class="bi bi-flower1"></i><span class="nav-label">Parcelas</span>
+            </a>
+            <a class="nav-link" th:classappend="${paginaActiva == 'producciones'} ? 'active' : ''" th:href="@{/producciones}"  title="Producciones">
+                <i class="bi bi-box-seam-fill"></i><span class="nav-label">Producciones</span>
+            </a>
+
+            <div class="nav-group-title">Gestión Sensores</div>
+            <a class="nav-link" th:classappend="${paginaActiva == 'sensores'} ? 'active' : ''" th:href="@{/sensors}" title="Sensores">
+                <i class="bi bi-cpu-fill"></i><span class="nav-label">Sensores</span>
+            </a>
+        </nav>
+    </div>
+
+
+</aside>
+<!-- ===================== END SIDEBAR ===================== -->
+
+
+</body>
 </html>
