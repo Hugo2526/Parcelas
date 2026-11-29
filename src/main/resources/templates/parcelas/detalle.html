@@ -1,177 +1,113 @@
- <!DOCTYPE html>
-    <html lang="es" xmlns:th="http://www.thymeleaf.org">
-    <head th:replace="~{fragmentos/layout :: head('Panel')}"></head>
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<!-- ===================== START HEAD ===================== -->
+<head th:replace="~{fragmentos/base :: head('Parcelas')}"></head>
+<!-- ===================== END HEAD ===================== -->
 
-    <style>
-        :root {
-            --color1: #14171C;
-            --color2: #222831;
-            --color3: #D49A6A;
-            --color4: #B8794F;
-            --color5: #F1F1EF;
-            --color6: #A0A6AF;
-            --color7: #DC3545;
-        }
-
-        body {
-            font-family: Arial, sans-serif;
-            background-color: var(--color1);
-            color: var(--color5);
-        }
-
-        header {
-            background-color: var(--color2);
-        }
-
-        .logo {
-            color: var(--color3);
-            font-size: 1.5rem;
-            font-weight: bold;
-        }
-
-        .logo:hover {
-            color: var(--color4);
-        }
-
-        .logo svg {
-            width: 40px;
-            height: 40px;
-        }
-
-        .nav {
-            text-decoration: none;
-            color: var(--color5);
-            font-size: 1rem;
-        }
-
-        .nav:hover {
-            color: var(--color3);
-        }
-
-        .btn {
-            background-color: var(--color3);
-            color: var(--color1);
-            border: none;
-            cursor: pointer;
-        }
+<!-- ===================== START BODY ===================== -->
+<body>
 
 
-        .btn:hover {
-            background-color: var(--color4);
-        }
+<!-- ===================== START SIDEBAR ===================== -->
+<aside th:replace="~{fragmentos/base :: sidebar('parcelas')}"></aside>
 
-        .delete {
-            background-color: var(--color7);
-            color: var(--color5);
-            border: 1px solid rgb(255 255 255 / 0);
-        }
-
-        .delete:hover {
-            background-color: #a82a35;
-            border: 1px solid var(--color7);
-            color: rgb(255 255 255 / 0.53);
-        }
+<!-- ===================== END SIDEBAR ===================== -->
 
 
-        .card-title {
-            color: var(--color3);
-        }
-
-        section {
-            background-color: var(--color2);
-        }
-
-        .table th {
-            color: var(--color3);
-        }
-
-        .table td {
-            color: var(--color5);
-        }
+<!-- ===================== START HEADER ===================== -->
+<header th:replace="~{fragmentos/base :: barraSuperior( 'Parcelas')}"></header>
+<!-- ===================== END HEADER ===================== -->
 
 
-        footer {
-            background-color: var(--color2);
-        }
+<!-- ===================== START MAIN ===================== -->
+<main class="main-content">
+    <!-- ===================== START MODAL ELIMINAR ===================== -->
+    <th:block th:replace="~{fragmentos/comunes :: modalEliminar}"></th:block>
+    <!-- ===================== END MODAL ELIMINAR ===================== -->
 
-        footer p {
-            color: var(--color6);
-        }
+    <th:block th:replace="~{fragmentos/comunes :: mensaje('success')}"></th:block>
 
-        .card {
-            background-color: var(--color2);
-            border: 1px solid var(--color3);
-        }
 
-        .card-body {
-            color: var(--color5);
-        }
+    <div class="main-content-inner">
 
-        .badge {
-            background-color: var(--color3);
-            color: var(--color1);
-        }
+        <th:block
+                th:replace="~{fragmentos/comunes :: headerPanel('Parcelas', 'Gestión de las parcelas')}">
 
-    </style>
+            <div id="body" class="d-flex flex-wrap gap-2">
 
-    <body>
+                <a th:href="@{/parcelas}" class="btn btn-agro-outline btn-sm">
+                    <i class="bi bi-arrow-left me-1"></i>Cancelar y volver
+                </a>
 
-    <nav th:replace="~{fragmentos/layout :: navbar}"></nav>
+            </div>
 
-    <div class="d-flex">
-        <aside th:replace="~{fragmentos/layout :: sidebar('dashboard')}"></aside>
+        </th:block>
 
-        <main class="app-main flex-grow-1 p-3 p-lg-4">
 
-            <div class="page-header d-flex flex-wrap justify-content-between align-items-end gap-2">
+        <div class="bento-tile span-7">
+            <div class="tile-header">
                 <div>
-                    <nav aria-label="breadcrumb">
-                        <ol class="breadcrumb"><li class="breadcrumb-item active">Panel</li></ol>
-                    </nav>
-                    <h1>Panel general</h1>
+                    <h3 class="tile-title">Datos de la Parcela</h3>
                 </div>
-                <span class="text-secondary small">
-        <i class="bi bi-clock me-1"></i>Actualizado:
-        <span th:text="${#temporals.format(#temporals.createNow(), 'dd/MM/yyyy HH:mm')}">09/11/2026 19:40</span>
-      </span>
+                <div class="tile-icon ic-verde"><i class="bi bi-flower1"></i></div>
             </div>
 
-            <div class="row g-3">
-                <section class="p-3 card-body">
-
-
-                    <h5 class="card-title fs-5" th:text="${parcela.nombre}"></h5>
-
-                    <p class="card-text mt-2">
-                        <strong>ID:</strong>
-                        <span th:text="${parcela.id}"></span>
-                    </p>
-
-                    <p class="card-text mt-2">
-                        <strong>Ubicación:</strong>
-                        <span th:text="${parcela.ubicacion}"></span>
-                    </p>
-
-
-                    <p class="card-text mt-2">
-                        <strong>Superficie:</strong>
-                        <span th:text="${parcela.superficie}"></span>
-                    </p>
-
-
-                    <p class="card-text mt-2">
-                        <strong>Cultivo:</strong>
-                        <span class="badge fs-6" th:text="${parcela.tipoCultivo?.etiqueta}"></span>
-                    </p>
-                </section>
+            <div class="row g-3 mt-1">
+                <div class="col-sm-6">
+                    <div class="bento-subbox">
+                        <div class="small text-muted">ID</div>
+                        <div class="fw-bold fs-5" th:text="${parcela.id}">PAR-101</div>
+                    </div>
+                </div>
+                <div class="col-sm-6">
+                    <div class="bento-subbox">
+                        <div class="small text-muted">Nombre</div>
+                        <div class="fw-bold fs-5" th:text="${parcela.nombre}"></div>
+                    </div>
+                </div>
+                <div class="col-sm-6">
+                    <div class="bento-subbox">
+                        <div class="small text-muted">Ubicación</div>
+                        <div class="fw-bold" th:text="${ parcela.ubicacion}"></div>
+                    </div>
+                </div>
+                <div class="col-sm-6">
+                    <div class="bento-subbox bento-subbox-mint">
+                        <div class="small text-muted">Superficie Registrada</div>
+                        <div class="fw-bold text-success fs-5" th:text="${parcela.superficie + ' ha'}"></div>
+                    </div>
+                </div>
+                <div class="col-sm-6">
+                    <div class="bento-subbox">
+                        <div class="small text-muted">Tipo de Cultivo</div>
+                        <div class="fw-bold"  th:text="${parcela.tipoCultivo?.etiqueta}"></div>
+                    </div>
+                </div>
 
             </div>
+        </div>
 
-            <footer th:replace="~{fragmentos/layout :: footer}"></footer>
-        </main>
+
     </div>
 
-    <th:block th:replace="~{fragmentos/layout :: scripts}"></th:block>
-    </body>
-    </html>
+</main>
+<!-- ===================== END MAIN ===================== -->
 
+
+<!-- ===================== START FOOTER ===================== -->
+<footer th:replace="~{fragmentos/base :: footer}" class="agro-footer-enterprise">
+    <div class="footer-legal-bar">
+        <div>&copy; 2026 <strong>AgroTech Smart Farming S.L.</strong> · Todos los derechos reservados.</div>
+        <div class="footer-legal-links">
+            <a th:href="@{/}" href="inicio.html">Inicio</a>
+            <a th:href="@{/parcelas}" href="parcelas/lista.html">Parcelas</a>
+            <a th:href="@{/producciones}" href="producciones/lista.html">Producciones</a>
+            <a th:href="@{/sensores}" href="sensores/lista.html">Sensores</a>
+        </div>
+    </div>
+</footer>
+<!-- ===================== END FOOTER ===================== -->
+
+<th:block th:replace="~{fragmentos/base :: scripts}"></th:block>
+</body>
+</html>
