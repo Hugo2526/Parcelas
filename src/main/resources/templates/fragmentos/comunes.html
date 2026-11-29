@@ -2,6 +2,19 @@
 <html lang="es" xmlns:th="http://www.thymeleaf.org">
 
 
+<! -- ===================== START TARJETA STYLE 1 ===================== -->
+<div th:fragment="tarjetaStyle1(nombre, cantidad, icono, color,descripcion= '' )" class="bento-tile span-3 p-4">
+    <div class="d-flex justify-content-between align-items-start gap-2">
+        <div>
+            <span class="tile-eyebrow" th:text="${nombre}"></span>
+            <div class="bento-metric-sm mt-1" th:text="${cantidad}"></div>
+            <div class="tile-description" th:text="${descripcion}"></div>
+        </div>
+        <div th:classappend="${color}" class="tile-icon ic-verde"><i th:class="${icono}"></i></div>
+    </div>
+</div>
+<! -- ===================== END TARJETA STYLE 1 ===================== -->
+
 <!-- ===================== START TARJETA STYLE 2 ===================== -->
 <div th:fragment="tarjetaStyle2(nombre, cantidad, icono, color,descripcion= '' )" class="bento-tile tile-navy-tech span-4 justify-content-between">
     <div class="tile-header">
