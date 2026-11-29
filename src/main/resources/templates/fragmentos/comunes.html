@@ -30,4 +30,22 @@
 
 
 
+<! -- ===================== START SECTION PANEL 1 ===================== -->
+<div th:fragment="panelBase1(lista,nombre,link)" class="bento-tile span-8 p-4">
+    <div class="tile-header flex-wrap align-items-center gap-2">
+
+        <h3 class="tile-title" th:text="${nombre}"></h3>
+
+        <a th:href="@{/{link}(link=${link})}" class="btn btn-agro-outline btn-sm">
+            Ver todas <i class="bi bi-arrow-right ms-1"></i>
+        </a>
+
+    </div>
+
+    <div class="agro-table-wrapper">
+        <th:block th:insert="~{::#table}"></th:block>
+    </div>
+</div>
+<!-- ===================== END SECTION PANEL 1 ===================== -->
+
 </html>
