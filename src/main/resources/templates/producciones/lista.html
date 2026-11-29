@@ -50,8 +50,17 @@
 
 
 
-    <table th:replace="~{fragmentos/comunes :: tableProducto(${producciones},true)}"></table>
+    <div th:replace="~{fragmentos/comunes :: filterNombre3Tipo(${productos},${calidades},@{/producciones/buscar},'Filtrar por nombre, ubicación o cultivo...')}">
+        <div id="table">
+            <div id="resultados">
 
+                <div th:fragment="tableProducciones" class="agro-enterprise-table">
+                    <table th:replace="~{fragmentos/comunes :: tableProducto(${producciones},true)}"></table>
+                </div>
+
+            </div>
+        </div>
+    </div>
 
     </div>
 
