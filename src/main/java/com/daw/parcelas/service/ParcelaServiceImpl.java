@@ -3,6 +3,8 @@ package com.daw.parcelas.service;
 import com.daw.parcelas.model.Parcela;
 import com.daw.parcelas.model.TipoCultivo;
 import com.daw.parcelas.repository.ParcelaRepository;
+
+import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
@@ -76,4 +78,13 @@ public class ParcelaServiceImpl implements ParcelaService {
         return parcelaRepository.findAllByOrderByNombreAsc();
     }
 
+
+    @Override
+    public List<Parcela> getAllParcelasByNameAndTipo(String name, String tipo) {
+        if (tipo.equals("TODOS")) {
+            return parcelaRepository.findAllByNombreContainingIgnoreCase(name);
+        } else {
+            return parcelaRepository.findAllByNombreContainingIgnoreCaseAndTipoCultivoEquals(name, TipoCultivo.valueOf(tipo));
+        }
+    }
 }
