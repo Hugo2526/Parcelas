@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<!-- ===================== START HEAD ===================== -->
+<head th:replace="~{fragmentos/base :: head('Producciones')}"></head>
+<!-- ===================== END HEAD ===================== -->
+
+<!-- ===================== START BODY ===================== -->
+<body>
+
+
+<!-- ===================== START SIDEBAR ===================== -->
+<aside th:replace="~{fragmentos/base :: sidebar('producciones')}"></aside>
+
+<!-- ===================== END SIDEBAR ===================== -->
+
+
+<!-- ===================== START HEADER ===================== -->
+<header th:replace="~{fragmentos/base :: barraSuperior( 'Producciones')}"></header>
+<!-- ===================== END HEADER ===================== -->
+
+
+<!-- ===================== START MAIN ===================== -->
+<main class="main-content">
+    <!-- ===================== START MODAL ELIMINAR ===================== -->
+    <th:block th:replace="~{fragmentos/comunes :: modalEliminar}"></th:block>
+    <!-- ===================== END MODAL ELIMINAR ===================== -->
+
+    <th:block th:replace="~{fragmentos/comunes :: mensaje('success')}"></th:block>
+
+
+    <div class="main-content-inner">
+
+        <th:block
+                th:replace="~{fragmentos/comunes :: headerPanel('Producciones', 'Gestión de las producciones')}">
+
+            <div id="body" class="d-flex flex-wrap gap-2">
+
+                <a th:href="@{/producciones}" class="btn btn-agro-outline btn-sm">
+                    <i class="bi bi-arrow-left me-1"></i>Cancelar y volver
+                </a>
+
+            </div>
+
+        </th:block>
+
+
+        <div class="bento-mosaic">
+            <div class="bento-tile span-12">
+                <div class="tile-header">
+                    <div>
+                        <h3 class="tile-title">Dispositivo</h3>
+                    </div>
+                    <div class="tile-icon ic-lavanda"><i class="bi bi-cpu-fill"></i></div>
+                </div>
+
+                <div class="row g-3 mt-1">
+                    <div class="col-sm-6">
+                        <div class="bento-subbox">
+                            <div class="small text-muted">ID</div>
+                            <div class="fw-bold fs-5" th:text="${produccion.id}"></div>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="bento-subbox">
+                            <div class="small text-muted">Nombre (name)</div>
+                            <div class="fw-bold fs-5" th:text="${produccion.producto?.etiqueta}"></div>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="bento-subbox">
+                            <div class="small text-muted">Cantidad (kg)</div>
+                            <div class="fw-bold fs-5 text-success" th:text="${produccion.cantidadKg}"></div>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="bento-subbox">
+                            <div class="small text-muted">Fecha de Recolección</div>
+                            <div class="fw-bold text-primary" th:text="${produccion.fechaRecoleccion}">%</div>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="bento-subbox">
+                            <div class="small text-muted">Calidad</div>
+                            <span class="agro-pill pill-optimo" th:text="${produccion.calidad?.etiqueta}"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+
+    </div>
+
+</main>
+<!-- ===================== END MAIN ===================== -->
+
+
+<!-- ===================== START FOOTER ===================== -->
+<footer th:replace="~{fragmentos/base :: footer}" class="agro-footer-enterprise">
+</footer>
+<!-- ===================== END FOOTER ===================== -->
+
+<th:block th:replace="~{fragmentos/base :: scripts}"></th:block>
+</body>
+</html>
