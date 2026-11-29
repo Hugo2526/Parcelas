@@ -2,6 +2,7 @@
 <html lang="es" xmlns:th="http://www.thymeleaf.org">
 
 
+
 <! -- ===================== START TARJETA STYLE 1 ===================== -->
 <div th:fragment="tarjetaStyle1(nombre, cantidad, icono, color,descripcion= '' )" class="bento-tile span-3 p-4">
     <div class="d-flex justify-content-between align-items-start gap-2">
@@ -15,6 +16,7 @@
 </div>
 <! -- ===================== END TARJETA STYLE 1 ===================== -->
 
+
 <!-- ===================== START TARJETA STYLE 2 ===================== -->
 <div th:fragment="tarjetaStyle2(nombre, cantidad, icono, color,descripcion= '' )" class="bento-tile tile-navy-tech span-4 justify-content-between">
     <div class="tile-header">
@@ -27,8 +29,6 @@
     <div class="fs-2 fw-bold" th:text="${cantidad}">0</div>
 </div>
 <!-- ===================== END TARJETA STYLE 2 ===================== -->
-
-
 
 <! -- ===================== START SECTION PANEL 1 ===================== -->
 <div th:fragment="panelBase1(lista,nombre,link)" class="bento-tile span-8 p-4">
@@ -47,7 +47,6 @@
     </div>
 </div>
 <!-- ===================== END SECTION PANEL 1 ===================== -->
-
 
 <!-- ===================== START MENSAJE ===================== -->
 <div th:fragment="mensaje(tipoMensaje)" th:if="${mensaje != null}">
@@ -83,8 +82,6 @@
 </div>
 <!-- ===================== END MENSAJE ===================== -->
 
-
-
 <!-- ===================== START HEADER PANEL ===================== -->
 <div th:fragment="headerPanel(titulo,descripcion)" class="bento-page-header  align-items-center">
     <div>
@@ -95,8 +92,6 @@
     <th:block  th:insert="~{::#body}"></th:block>
 </div>
 <!-- ===================== END HEADER PANEL ===================== -->
-
-
 
 <! -- ===================== START TABLE PARCELA ===================== -->
 <table th:fragment="tableParcela(lista,esBorrar)" class="agro-enterprise-table">
@@ -153,6 +148,7 @@
     </tr>
 </table>
 <!-- ===================== END TABLE PARCELA ===================== -->
+
 
 
 <!-- START TABLE SENSOR -->
@@ -231,7 +227,7 @@
     </tr>
 
     <tr th:if="${#lists.isEmpty(lista)}">
-        <td colspan="8" class="text-center py-4 text-muted">
+        <td colspan="6" class="text-center py-4 text-muted">
             No hay sensores registrados todavía.
             <a th:href="@{/sensors/new}"
                class="fw-bold text-success">
@@ -243,6 +239,95 @@
     </tbody>
 </table>
 <!-- END TABLE SENSOR -->
+
+
+
+<!-- ===================== START TABLE PRODUCTOS ===================== -->
+<table th:fragment="tableProducto(lista,esBorrar)"
+       class="agro-enterprise-table">
+
+    <thead id="theadProducto">
+    <tr>
+        <th>N.º</th>
+        <th>FECHA</th>
+        <th>PRODUCTO</th>
+        <th>CANTIDAD</th>
+        <th>CALIDAD</th>
+        <th>ACCIONES</th>
+    </tr>
+    </thead>
+
+    <tbody>
+
+    <tr th:each="p : ${lista}">
+
+
+        <td>
+            <a th:href="@{/producciones/{id}(id=${p.id})}"
+               class="fw-bold text-decoration-none parcela-code-badge"
+               th:text="${p.id}">
+            </a>
+        </td>
+
+        <td>
+            <a th:href="@{/producciones/{id}(id=${p.id})}"
+               class="fw-bold text-decoration-none parcela-code-badge"
+               th:text="${p.fechaRecoleccion}">
+            </a>
+        </td>
+
+        <td th:text="${p.producto}"></td>
+
+        <td th:text="${p.cantidadKg} + ' kg'"></td>
+
+        <td th:text="${p.calidad?.etiqueta}"></td>
+
+
+        <td>
+            <div class="d-inline-flex gap-1">
+
+                <a th:href="@{/producciones/{id}(id=${p.id})}"
+                   class="btn-table-action"
+                   title="Ver detalle">
+                    <i class="bi bi-eye"></i>
+                </a>
+
+                <a th:href="@{/producciones/update/{id}(id=${p.id})}"
+                   class="btn-table-action"
+                   title="Editar">
+                    <i class="bi bi-pencil"></i>
+                </a>
+
+                <button th:if="${esBorrar}"
+                        type="button"
+                        class="btn-table-action action-danger"
+                        title="Eliminar"
+                        th:data-modal-url="@{/producciones/delete/{id}(id=${p.id})}"
+                        data-bs-toggle="modal"
+                        data-bs-target="#deleteModal">
+
+                    <i class="bi bi-trash"></i>
+                </button>
+
+            </div>
+        </td>
+
+    </tr>
+
+    <tr th:if="${#lists.isEmpty(lista)}">
+        <td colspan="8" class="text-center py-4 text-muted">
+            No hay sensores registrados todavía.
+            <a th:href="@{/producciones/new}"
+               class="fw-bold text-success">
+                Registrar primer Producto
+            </a>.
+        </td>
+    </tr>
+
+    </tbody>
+</table>
+<!-- ===================== END TABLE PRODUCTOS ===================== -->
+
 
 
 
@@ -270,6 +355,7 @@
 
 
 
+
 <!-- ===================== START FILTER 3 PARAMETERS ===================== -->
 <div th:fragment="filterNombre3Tipo(tipos,tipos2,link,placeholder)" class="bento-tile span-8 p-4">
     <form id="filtros"  method="get"  th:data-url-buscar="${link}">
@@ -294,8 +380,6 @@
 </div>
 <!-- ===================== END FILTER 3 PARAMETERS ===================== -->
 
-
-
 <!-- ===================== START FILTER 2 PARAMETERS ===================== -->
 <div th:fragment="filterNombreTipo(tipos,link,placeholder)" class="bento-tile span-8 p-4">
     <form id="filtros"  method="get"  th:data-url-buscar="${link}">
@@ -317,5 +401,8 @@
 
 </div>
 <!-- ===================== END FILTER 2 PARAMETERS ===================== -->
+
+
+
 
 </html>

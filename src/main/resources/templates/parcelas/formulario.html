@@ -62,11 +62,13 @@
                     <div class="col-md-6">
                         <label for="nombre" class="form-label fw-semibold small">Nombre <span class="text-danger">*</span></label>
                         <input type="text" id="nombre" class="form-control" th:field="*{nombre}"  >
+                        <div class="text-danger small mt-1" th:if="${#fields != null && #fields.hasErrors('nombre')}" th:errors="*{nombre}"></div>
                     </div>
 
                     <div class="col-md-6">
                         <label for="ubicacion" class="form-label fw-semibold small">Ubicación  <span class="text-danger">*</span></label>
                         <input type="text" class="form-control" id="ubicacion" th:field="*{ubicacion}"  >
+                        <div class="text-danger small mt-1" th:if="${#fields != null && #fields.hasErrors('ubicacion')}" th:errors="*{ubicacion}"></div>
                     </div>
 
                     <div class="col-md-6">
@@ -75,6 +77,7 @@
                             <input type="number" id="superficie" step="0.01" min="0.01" class="form-control" th:field="*{superficie}"  >
                             <span class="input-group-text">ha</span>
                         </div>
+                        <div class="text-danger small mt-1" th:if="${#fields != null && #fields.hasErrors('superficie')}" th:errors="*{superficie}"></div>
                     </div>
 
                     <div class="col-md-6">
@@ -85,6 +88,7 @@
                             <option th:each="tipo : ${tipos}" th:value="${tipo}" th:text="${tipo.etiqueta}"></option>
 
                         </select>
+                        <div class="text-danger small mt-1" th:if="${#fields != null && #fields.hasErrors('tipoCultivo')}" th:errors="*{tipoCultivo}"></div>
                     </div>
 
 

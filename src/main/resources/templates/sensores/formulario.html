@@ -60,11 +60,13 @@
                     <div class="col-md-6">
                         <label for="name" class="form-label fw-semibold small">Nombre </label>
                         <input type="text" class="form-control" id="name" th:field="*{name}" >
+                        <div class="text-danger small mt-1" th:if="${#fields != null && #fields.hasErrors('name')}" th:errors="*{name}"></div>
                     </div>
 
                     <div class="col-md-6">
                         <label for="model" class="form-label fw-semibold small">Modelo</label>
                         <input type="text" class="form-control" id="model" th:field="*{model}"  >
+                        <div class="text-danger small mt-1" th:if="${#fields != null && #fields.hasErrors('model')}" th:errors="*{model}"></div>
                     </div>
 
                     <div class="col-md-4">
@@ -75,26 +77,31 @@
                             <option th:each="tipo : ${tipos}" th:value="${tipo}" th:text="${tipo}"></option>
 
                         </select>
+                        <div class="text-danger small mt-1" th:if="${#fields != null && #fields.hasErrors('tipo')}" th:errors="*{tipo}"></div>
                     </div>
 
                     <div class="col-md-4">
                         <label for="unidadMedida" class="form-label fw-semibold small">Unidad de Medida</label>
                         <input type="text" class="form-control" id="unidadMedida"  th:field="*{unidadMedida}"  >
+                        <div class="text-danger small mt-1" th:if="${#fields != null && #fields.hasErrors('unidadMedida')}" th:errors="*{unidadMedida}"></div>
                     </div>
 
                     <div class="col-md-4">
                         <label for="estado" class="form-label fw-semibold small">Estado </label>
                         <input type="text" class="form-control" id="estado"  th:field="*{estado}" >
+                        <div class="text-danger small mt-1" th:if="${#fields != null && #fields.hasErrors('estado')}" th:errors="*{estado}"></div>
                     </div>
 
                     <div class="col-md-6">
                         <label for="latitud" class="form-label fw-semibold small">Latitud </label>
                         <input type="number"   class="form-control" id="latitud" name="latitud" th:field="*{latitud}"  >
+                        <div class="text-danger small mt-1" th:if="${#fields != null && #fields.hasErrors('latitud')}" th:errors="*{latitud}"></div>
                     </div>
 
                     <div class="col-md-6">
                         <label for="longitud" class="form-label fw-semibold small">Longitud </label>
                         <input type="number"   class="form-control" id="longitud" name="longitud" th:field="*{longitud}"  >
+                        <div class="text-danger small mt-1" th:if="${#fields != null && #fields.hasErrors('longitud')}" th:errors="*{longitud}"></div>
                     </div>
 
 

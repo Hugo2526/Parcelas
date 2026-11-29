@@ -81,6 +81,10 @@
 
                         </select>
 
+                        <div class="text-danger small"
+                             th:if="${#fields.hasErrors('producto')}"
+                             th:errors="*{producto}">
+                        </div>
 
                     </div>
 
@@ -101,7 +105,10 @@
 
                         </div>
 
-
+                        <div class="text-danger small"
+                             th:if="${#fields.hasErrors('cantidadKg')}"
+                             th:errors="*{cantidadKg}">
+                        </div>
 
                     </div>
 
@@ -117,7 +124,10 @@
                                id="fechaRecoleccion"
                                th:field="*{fechaRecoleccion}">
 
-
+                        <div class="text-danger small"
+                             th:if="${#fields.hasErrors('fechaRecoleccion')}"
+                             th:errors="*{fechaRecoleccion}">
+                        </div>
 
                     </div>
 
