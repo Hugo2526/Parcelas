@@ -2,9 +2,9 @@ spring:
   application:
     name: parcelas
   datasource:
-    url: "${SPRING_DATASOURCE_URL:jdbc:mariadb://localhost:3306/miapp}"
-    username: "${SPRING_DATASOURCE_USERNAME:miapp}"
-    password: "${SPRING_DATASOURCE_PASSWORD:miapp_dev}"
+    url: "${SPRING_DATASOURCE_URL:jdbc:mariadb://localhost:3306/ejemplo}"
+    username: "${SPRING_DATASOURCE_USERNAME:usuario}"
+    password: "${SPRING_DATASOURCE_PASSWORD:usuario}"
   jpa:
     hibernate:
       ddl-auto: "${SPRING_JPA_HIBERNATE_DDL_AUTO:update}"
