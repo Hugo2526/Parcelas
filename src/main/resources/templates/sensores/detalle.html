@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org">
 <!-- ===================== START HEAD ===================== -->
-<head th:replace="~{fragmentos/base :: head('Producciones')}"></head>
+<head th:replace="~{fragmentos/base :: head('Sensores')}"></head>
 <!-- ===================== END HEAD ===================== -->
 
 <!-- ===================== START BODY ===================== -->
@@ -9,13 +9,13 @@
 
 
 <!-- ===================== START SIDEBAR ===================== -->
-<aside th:replace="~{fragmentos/base :: sidebar('producciones')}"></aside>
+<aside th:replace="~{fragmentos/base :: sidebar('sensors')}"></aside>
 
 <!-- ===================== END SIDEBAR ===================== -->
 
 
 <!-- ===================== START HEADER ===================== -->
-<header th:replace="~{fragmentos/base :: barraSuperior( 'Producciones')}"></header>
+<header th:replace="~{fragmentos/base :: barraSuperior( 'Sensores')}"></header>
 <!-- ===================== END HEADER ===================== -->
 
 
@@ -31,11 +31,11 @@
     <div class="main-content-inner">
 
         <th:block
-                th:replace="~{fragmentos/comunes :: headerPanel('Parcelas', 'Gestión de las parcelas')}">
+                th:replace="~{fragmentos/comunes :: headerPanel('Sensores', 'Gestión de las sensores')}">
 
             <div id="body" class="d-flex flex-wrap gap-2">
 
-                <a th:href="@{/parcelas}" class="btn btn-agro-outline btn-sm">
+                <a th:href="@{/sensors}" class="btn btn-agro-outline btn-sm">
                     <i class="bi bi-arrow-left me-1"></i>Cancelar y volver
                 </a>
 
