@@ -1,0 +1,172 @@
+
+:root {
+    /* 1. Identidad Corporativa Obligatoria */
+    --agro-verde: #2e7d32;
+    --agro-verde-oscuro: #1b5e20;
+    --agro-verde-suave: #e8f5e9;
+
+    /* 2. Paleta Complementaria 1 (Suave / Orgánica / Alertas) */
+    --p1-rosa: #CD5D7D;
+    --p1-rosa-fondo: #F6ECF0;
+    --p1-rosa-suave: #F6ECF0;
+    --p1-cielo: #A7C5EB;
+    --p1-lavanda: #949CDF;
+
+    /* 3. Paleta Complementaria 2 (Tecnología / Datos / Profundidad) */
+    --p2-marino: #142850;
+    --p2-acero: #27496D;
+    --p2-cian-oscuro: #0C7B93;
+    --p2-cian: #00A8CC;
+
+    /* 4. Paleta Complementaria 3 (Sensores IoT / Frescura / Urgencia) */
+    --p3-turquesa: #11CBD7;
+    --p3-menta: #C6F1E7;
+    --p3-menta-fondo: #F0FFF3;
+    --p3-coral: #FA4659;
+
+    /* 5. Superficies y Neutros (Light Mode) */
+    --bg-canvas: #f3f6f4;
+    --bg-surface: #ffffff;
+    --bg-card: #ffffff;
+    --bg-subtle: #f5f8f6;
+    --bg-elevated: #ffffff;
+    --bg-navbar: rgba(255, 255, 255, 0.96);
+    --text-main: #142850;
+    --text-heading: #142850;
+    --text-muted: #526377;
+    --text-light: #718396;
+    --border-subtle: rgba(20, 40, 80, 0.09);
+    --border-strong: rgba(20, 40, 80, 0.16);
+
+    /* Variantes de Tarjetas Bento */
+    --tile-mint-bg: linear-gradient(180deg, #F0FFF3 0%, #ffffff 100%);
+    --tile-mint-border: #C6F1E7;
+    --tile-rose-bg: linear-gradient(180deg, #F6ECF0 0%, #ffffff 100%);
+    --tile-rose-border: rgba(205, 93, 125, 0.24);
+    --tile-sky-bg: linear-gradient(180deg, rgba(167, 197, 235, 0.24) 0%, #ffffff 100%);
+    --tile-sky-border: rgba(148, 156, 223, 0.32);
+
+    /* 6. Escala Tipográfica Armónica (Modular Scale 1.125 - Base 16px = 1rem) */
+    --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --fs-2xs: 0.6875rem;   /* 11px - Eyebrows, badges, kbd */
+    --fs-xs:  0.75rem;     /* 12px - Captions, metadatos, subtítulos compactos */
+    --fs-sm:  0.8125rem;   /* 13px - Enlaces secundarios, controles, tablas */
+    --fs-md:  0.875rem;    /* 14px - Cuerpo base UI, inputs, navegación */
+    --fs-base: 0.9375rem;  /* 15px - Párrafos descriptivos */
+    --fs-lg:  1.0625rem;   /* 17px - Títulos de tarjeta (.tile-title) */
+    --fs-xl:  1.25rem;     /* 20px - Subtítulos de sección / Brand */
+    --fs-2xl: 1.5rem;      /* 24px - Métricas medianas y Hero H2 */
+    --fs-3xl: 1.75rem;     /* 28px - Título principal de página (H1) */
+    --fs-4xl: 2.25rem;     /* 36px - Métricas KPI principales (.bento-metric) */
+
+    --lh-tight: 1.15;
+    --lh-snug:  1.30;
+    --lh-normal: 1.50;
+    --lh-relaxed: 1.60;
+
+    /* 7. Escala Espacial Armónica (Base 4px / 0.25rem para Padding, Margin y Gap) */
+    --space-1:  0.25rem;   /*  4px */
+    --space-2:  0.5rem;    /*  8px */
+    --space-3:  0.75rem;   /* 12px */
+    --space-4:  1rem;      /* 16px */
+    --space-5:  1.25rem;   /* 20px */
+    --space-6:  1.5rem;    /* 24px */
+    --space-7:  1.75rem;   /* 28px */
+    --space-8:  2rem;      /* 32px */
+    --space-10: 2.5rem;    /* 40px */
+
+    /* 8. Sistema Unificado de Radios (Escala Geométrica Consistente) */
+    --radius-xs: 8px;
+    --radius-sm: 10px;
+    --radius-md: 14px;
+    --radius-lg: 18px;
+    --radius-xl: 24px;
+    --radius-pill: 999px;
+
+    --bento-radius: var(--radius-xl);
+    --bento-radius-xl: var(--radius-xl);
+    --bento-radius-md: var(--radius-md);
+    --bento-radius-sm: var(--radius-sm);
+
+    /* 9. Geometría Estructural Shell (Header, Sidebar, Footer, Contenedores) */
+    --header-h: 72px;
+    --topbar-h: var(--header-h);
+    --sidebar-w: 272px;
+    --sidebar-w-collapsed: 84px;
+    --control-h-sm: 34px;
+    --control-h-md: 38px;
+    --control-h-lg: 42px;
+    --icon-box-sm: 36px;
+    --icon-box-md: 44px;
+    --icon-box-lg: 52px;
+
+    /* Dimensiones Armónicas del Footer Corporativo */
+    --footer-sla-h: 48px;
+    --footer-legal-h: 56px;
+    --footer-pad-x: var(--space-8);
+    --footer-pad-y: var(--space-7);
+
+    /* Espaciado de Layout Principal */
+    --bento-gap: var(--space-5);
+    --page-pad-x: var(--space-8);
+    --page-pad-y: var(--space-6);
+    --tile-pad: var(--space-6);
+    --content-max-w: 1680px;
+
+    /* Transiciones y Elevación */
+    --shell-transition: 0.28s cubic-bezier(0.25, 0.8, 0.25, 1);
+    --shadow-bento: 0 10px 30px -8px rgba(20, 40, 80, 0.06), 0 2px 6px -1px rgba(20, 40, 80, 0.03);
+    --shadow-bento-hover: 0 18px 38px -10px rgba(20, 40, 80, 0.12);
+    --shadow-dropdown: 0 16px 40px rgba(20, 40, 80, 0.14);
+}
+
+/* ==========================================================================
+   MODO OSCURO (Bootstrap 5.3+ data-bs-theme="dark")
+   ========================================================================== */
+[data-bs-theme="dark"] {
+    color-scheme: dark;
+
+    --agro-verde: #388e3c;
+    --agro-verde-oscuro: #1b5e20;
+    --agro-verde-suave: rgba(56, 142, 60, 0.18);
+
+    --p1-rosa: #e87a98;
+    --p1-rosa-fondo: rgba(205, 93, 125, 0.16);
+    --p1-rosa-suave: rgba(205, 93, 125, 0.16);
+    --p1-cielo: #8ab4f8;
+    --p1-lavanda: #a5acf0;
+
+    --p2-marino: #e2e8f0;
+    --p2-acero: #cbd5e1;
+    --p2-cian-oscuro: #22b8cf;
+    --p2-cian: #3bc9db;
+
+    --p3-turquesa: #15d4e0;
+    --p3-menta: rgba(17, 203, 215, 0.18);
+    --p3-menta-fondo: rgba(46, 125, 50, 0.14);
+    --p3-coral: #ff5c6c;
+
+    --bg-canvas: #0b1116;
+    --bg-surface: #121a22;
+    --bg-card: #151f28;
+    --bg-subtle: #1b2733;
+    --bg-elevated: #1e2b38;
+    --bg-navbar: rgba(18, 26, 34, 0.92);
+    --text-main: #e6edf3;
+    --text-heading: #f1f5f9;
+    --text-muted: #94a3b8;
+    --text-light: #7c8d9e;
+    --border-subtle: rgba(148, 163, 184, 0.14);
+    --border-strong: rgba(148, 163, 184, 0.24);
+
+    --tile-mint-bg: linear-gradient(180deg, rgba(46, 125, 50, 0.18) 0%, #151f28 100%);
+    --tile-mint-border: rgba(56, 142, 60, 0.34);
+    --tile-rose-bg: linear-gradient(180deg, rgba(205, 93, 125, 0.18) 0%, #151f28 100%);
+    --tile-rose-border: rgba(232, 122, 152, 0.3);
+    --tile-sky-bg: linear-gradient(180deg, rgba(12, 123, 147, 0.2) 0%, #151f28 100%);
+    --tile-sky-border: rgba(34, 184, 207, 0.3);
+
+    --shadow-bento: 0 10px 30px -8px rgba(0, 0, 0, 0.45), 0 2px 6px -1px rgba(0, 0, 0, 0.3);
+    --shadow-bento-hover: 0 18px 38px -10px rgba(0, 0, 0, 0.6);
+    --shadow-dropdown: 0 18px 44px rgba(0, 0, 0, 0.65);
+}

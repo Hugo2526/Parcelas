@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<!-- ===================== START HEAD ===================== -->
+<head th:replace="~{fragmentos/base :: head('Sensores')}"></head>
+<!-- ===================== END HEAD ===================== -->
+
+<!-- ===================== START BODY ===================== -->
+<body>
+
+
+<!-- ===================== START SIDEBAR ===================== -->
+<aside th:replace="~{fragmentos/base :: sidebar('sensores')}"></aside>
+
+<!-- ===================== END SIDEBAR ===================== -->
+
+
+<!-- ===================== START HEADER ===================== -->
+<header th:replace="~{fragmentos/base :: barraSuperior( 'Sensores')}"></header>
+<!-- ===================== END HEADER ===================== -->
+
+
+<!-- ===================== START MAIN ===================== -->
+<main class="main-content">
+    <!-- ===================== START MODAL ELIMINAR ===================== -->
+    <th:block th:replace="~{fragmentos/comunes :: modalEliminar}"></th:block>
+    <!-- ===================== END MODAL ELIMINAR ===================== -->
+
+    <th:block th:replace="~{fragmentos/comunes :: mensaje('success')}"></th:block>
+
+
+    <div class="main-content-inner">
+
+        <div th:if="${sensor.getId() != null}">
+            <th:block  th:replace="~{fragmentos/comunes :: headerPanel('Editar Sensor', 'Edición de los datos de la sensor')}">
+
+                <div id="body" class="d-flex flex-wrap gap-2">
+                    <a th:href="@{/sensors}" class="btn btn-agro-outline btn-sm">
+                        <i class="bi bi-arrow-left me-1"></i>Cancelar y volver
+                    </a>
+
+                </div>
+
+            </th:block>
+        </div>
+
+
+        <div th:unless="${sensor.getId() != null}">
+            <th:block  th:replace="~{fragmentos/comunes :: headerPanel('Nueva Sensor', 'añadir una nueva sensor')}">
+
+            </th:block>
+        </div>
+
+
+
+        <div class="bento-tile" >
+            <form th:object="${sensor}" th:action="@{/sensors}" th:method="post">
+                <input type="hidden" th:field="*{id}" name="id">
+
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label for="name" class="form-label fw-semibold small">Nombre </label>
+                        <input type="text" class="form-control" id="name" th:field="*{name}" >
+                        <div class="text-danger small mt-1" th:if="${#fields != null && #fields.hasErrors('name')}" th:errors="*{name}"></div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label for="model" class="form-label fw-semibold small">Modelo</label>
+                        <input type="text" class="form-control" id="model" th:field="*{model}"  >
+                        <div class="text-danger small mt-1" th:if="${#fields != null && #fields.hasErrors('model')}" th:errors="*{model}"></div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label for="tipo" class="form-label fw-semibold small">Tipo de Sensor </label>
+                        <select class="form-select" id="tipo"  th:field="*{tipo}" >
+
+                            <option value="" selected></option>
+                            <option th:each="tipo : ${tipos}" th:value="${tipo}" th:text="${tipo}"></option>
+
+                        </select>
+                        <div class="text-danger small mt-1" th:if="${#fields != null && #fields.hasErrors('tipo')}" th:errors="*{tipo}"></div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label for="unidadMedida" class="form-label fw-semibold small">Unidad de Medida</label>
+                        <input type="text" class="form-control" id="unidadMedida"  th:field="*{unidadMedida}"  >
+                        <div class="text-danger small mt-1" th:if="${#fields != null && #fields.hasErrors('unidadMedida')}" th:errors="*{unidadMedida}"></div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label for="estado" class="form-label fw-semibold small">Estado </label>
+                        <input type="text" class="form-control" id="estado"  th:field="*{estado}" >
+                        <div class="text-danger small mt-1" th:if="${#fields != null && #fields.hasErrors('estado')}" th:errors="*{estado}"></div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label for="latitud" class="form-label fw-semibold small">Latitud </label>
+                        <input type="number"   class="form-control" id="latitud" name="latitud" th:field="*{latitud}"  >
+                        <div class="text-danger small mt-1" th:if="${#fields != null && #fields.hasErrors('latitud')}" th:errors="*{latitud}"></div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label for="longitud" class="form-label fw-semibold small">Longitud </label>
+                        <input type="number"   class="form-control" id="longitud" name="longitud" th:field="*{longitud}"  >
+                        <div class="text-danger small mt-1" th:if="${#fields != null && #fields.hasErrors('longitud')}" th:errors="*{longitud}"></div>
+                    </div>
+
+
+                </div>
+
+                <hr class="my-4">
+
+                <div class="d-flex justify-content-end gap-2">
+                    <a th:href="@{/sensores}" class="btn btn-agro-outline">Cancelar</a>
+                    <button type="submit" class="btn btn-agro">
+                        <i class="bi bi-check2-circle me-1"></i>Guardar Sensor
+                    </button>
+                </div>
+            </form>
+        </div>
+
+
+    </div>
+
+</main>
+<!-- ===================== END MAIN ===================== -->
+
+
+<!-- ===================== START FOOTER ===================== -->
+<footer th:replace="~{fragmentos/base :: footer}" class="agro-footer-enterprise">
+</footer>
+<!-- ===================== END FOOTER ===================== -->
+
+<th:block th:replace="~{fragmentos/base :: scripts}"></th:block>
+</body>
+</html>

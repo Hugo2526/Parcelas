@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<!-- ===================== START HEAD ===================== -->
+<head th:replace="~{fragmentos/base :: head('Producciones')}"></head>
+<!-- ===================== END HEAD ===================== -->
+
+<!-- ===================== START BODY ===================== -->
+<body>
+
+
+<!-- ===================== START SIDEBAR ===================== -->
+<aside th:replace="~{fragmentos/base :: sidebar('producciones')}"></aside>
+
+<!-- ===================== END SIDEBAR ===================== -->
+
+
+<!-- ===================== START HEADER ===================== -->
+<header th:replace="~{fragmentos/base :: barraSuperior( 'Producciones')}"></header>
+<!-- ===================== END HEADER ===================== -->
+
+
+<!-- ===================== START MAIN ===================== -->
+<main class="main-content">
+    <!-- ===================== START MODAL ELIMINAR ===================== -->
+    <th:block th:replace="~{fragmentos/comunes :: modalEliminar}"></th:block>
+    <!-- ===================== END MODAL ELIMINAR ===================== -->
+
+    <th:block th:replace="~{fragmentos/comunes :: mensaje('success')}"></th:block>
+
+
+    <div class="main-content-inner">
+
+        <div th:if="${produccion.getId() != null}">
+            <th:block  th:replace="~{fragmentos/comunes :: headerPanel('Editar Producción', 'Edición de los datos de la producción')}">
+
+                <div id="body" class="d-flex flex-wrap gap-2">
+                    <a th:href="@{/producciones}" class="btn btn-agro-outline btn-sm">
+                        <i class="bi bi-arrow-left me-1"></i>Cancelar y volver
+                    </a>
+
+                </div>
+
+            </th:block>
+        </div>
+
+
+        <div th:unless="${produccion.getId() != null}">
+            <th:block  th:replace="~{fragmentos/comunes :: headerPanel('Nueva Producción', 'añadir una nueva producción')}">
+
+            </th:block>
+        </div>
+
+
+
+        <div class="bento-tile" >
+
+            <form th:action="@{/producciones}"
+                  th:object="${produccion}"
+                  th:method="post">
+
+                <input type="hidden" th:field="*{id}">
+
+                <div class="row g-3">
+
+                    <div class="col-md-6">
+
+                        <label for="producto" class="form-label fw-semibold small">
+                            Producto
+                        </label>
+
+                        <select class="form-select"
+                                id="producto"
+                                th:field="*{producto}">
+
+                            <option value="">Seleccione un producto</option>
+
+                            <option th:each="producto : ${productos}"
+                                    th:value="${producto}"
+                                    th:text="${producto?.etiqueta}">
+                            </option>
+
+                        </select>
+
+                        <div class="text-danger small"
+                             th:if="${#fields.hasErrors('producto')}"
+                             th:errors="*{producto}">
+                        </div>
+
+                    </div>
+
+                    <div class="col-md-6">
+
+                        <label for="cantidadKg" class="form-label fw-semibold small">
+                            Cantidad Recolectada (kg)
+                        </label>
+
+                        <div class="input-group">
+
+                            <input type="number"
+                                   class="form-control"
+                                   id="cantidadKg"
+                                   th:field="*{cantidadKg}">
+
+                            <span class="input-group-text">kg</span>
+
+                        </div>
+
+                        <div class="text-danger small"
+                             th:if="${#fields.hasErrors('cantidadKg')}"
+                             th:errors="*{cantidadKg}">
+                        </div>
+
+                    </div>
+
+                    <div class="col-md-6">
+
+                        <label for="fechaRecoleccion"
+                               class="form-label fw-semibold small">
+                            Fecha de Recolección
+                        </label>
+
+                        <input type="date"
+                               class="form-control"
+                               id="fechaRecoleccion"
+                               th:field="*{fechaRecoleccion}">
+
+                        <div class="text-danger small"
+                             th:if="${#fields.hasErrors('fechaRecoleccion')}"
+                             th:errors="*{fechaRecoleccion}">
+                        </div>
+
+                    </div>
+
+                    <div class="col-md-6">
+
+                        <label for="calidad" class="form-label fw-semibold small">
+                            Calidad
+                        </label>
+
+                        <select class="form-select"
+                                id="calidad"
+                                th:field="*{calidad}">
+
+                            <option value="">Seleccione una calidad</option>
+
+                            <option th:each="calidad : ${calidades}"
+                                    th:value="${calidad}"
+                                    th:text="${calidad?.etiqueta}">
+                            </option>
+
+                        </select>
+
+
+                    </div>
+
+                </div>
+
+                <hr class="my-4">
+
+                <div class="d-flex justify-content-end gap-2">
+
+                    <a th:href="@{/producciones}"
+                       class="btn btn-agro-outline">
+                        Cancelar
+                    </a>
+
+                    <button type="submit" class="btn btn-agro">
+                        <i class="bi bi-check2-circle me-1"></i>
+                        Guardar Producción
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+
+    </div>
+
+</main>
+<!-- ===================== END MAIN ===================== -->
+
+
+<!-- ===================== START FOOTER ===================== -->
+<footer th:replace="~{fragmentos/base :: footer}" class="agro-footer-enterprise">
+</footer>
+<!-- ===================== END FOOTER ===================== -->
+
+<th:block th:replace="~{fragmentos/base :: scripts}"></th:block>
+</body>
+</html>

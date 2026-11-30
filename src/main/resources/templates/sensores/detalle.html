@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<!-- ===================== START HEAD ===================== -->
+<head th:replace="~{fragmentos/base :: head('Producciones')}"></head>
+<!-- ===================== END HEAD ===================== -->
+
+<!-- ===================== START BODY ===================== -->
+<body>
+
+
+<!-- ===================== START SIDEBAR ===================== -->
+<aside th:replace="~{fragmentos/base :: sidebar('producciones')}"></aside>
+
+<!-- ===================== END SIDEBAR ===================== -->
+
+
+<!-- ===================== START HEADER ===================== -->
+<header th:replace="~{fragmentos/base :: barraSuperior( 'Producciones')}"></header>
+<!-- ===================== END HEADER ===================== -->
+
+
+<!-- ===================== START MAIN ===================== -->
+<main class="main-content">
+    <!-- ===================== START MODAL ELIMINAR ===================== -->
+    <th:block th:replace="~{fragmentos/comunes :: modalEliminar}"></th:block>
+    <!-- ===================== END MODAL ELIMINAR ===================== -->
+
+    <th:block th:replace="~{fragmentos/comunes :: mensaje('success')}"></th:block>
+
+
+    <div class="main-content-inner">
+
+        <th:block
+                th:replace="~{fragmentos/comunes :: headerPanel('Parcelas', 'Gestión de las parcelas')}">
+
+            <div id="body" class="d-flex flex-wrap gap-2">
+
+                <a th:href="@{/parcelas}" class="btn btn-agro-outline btn-sm">
+                    <i class="bi bi-arrow-left me-1"></i>Cancelar y volver
+                </a>
+
+            </div>
+
+        </th:block>
+
+
+        <div class="bento-mosaic">
+            <div class="bento-tile span-7">
+                <div class="tile-header">
+                    <div>
+                        <h3 class="tile-title">Dispositivo</h3>
+                    </div>
+                    <div class="tile-icon ic-lavanda"><i class="bi bi-cpu-fill"></i></div>
+                </div>
+
+                <div class="row g-3 mt-1">
+                    <div class="col-sm-6">
+                        <div class="bento-subbox">
+                            <div class="small text-muted">ID</div>
+                            <div class="fw-bold fs-5" th:text="${sensor.id}"></div>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="bento-subbox">
+                            <div class="small text-muted">Nombre (name)</div>
+                            <div class="fw-bold fs-5" th:text="${sensor.name}"></div>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="bento-subbox">
+                            <div class="small text-muted">Modelo (model)</div>
+                            <div class="fw-bold" th:text="${sensor.model}"></div>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="bento-subbox">
+                            <div class="small text-muted">Tipo de Sensor (tipo)</div>
+                            <div class="fw-bold" th:text="${sensor.tipo}"></div>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="bento-subbox">
+                            <div class="small text-muted">Unidad de Medida (unidadMedida)</div>
+                            <div class="fw-bold text-primary" th:text="${sensor.unidadMedida}">%</div>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="bento-subbox">
+                            <div class="small text-muted">Estado</div>
+                            <span class="agro-pill pill-optimo" th:text="${sensor.estado}"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bento-tile tile-navy-tech span-5 justify-content-between">
+                <div>
+                    <div class="tile-header">
+                        <div>
+                            <h3 class="tile-title">GPS</h3>
+                        </div>
+                        <div class="tile-icon" style="background:rgba(17,203,215,0.2);color:#11CBD7"><i class="bi bi-geo-alt-fill"></i></div>
+                    </div>
+
+                    <div class="d-flex flex-column gap-2 my-3">
+                        <div class="bento-subbox-glass d-flex justify-content-between align-items-center">
+                            <span class="small opacity-75">Latitud</span>
+                            <span class="fw-bold font-monospace" th:text="${sensor.latitud}"></span>
+                        </div>
+                        <div class="bento-subbox-glass d-flex justify-content-between align-items-center">
+                            <span class="small opacity-75">Longitud</span>
+                            <span class="fw-bold font-monospace" th:text="${sensor.longitud}"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <a href="#"  target="_blank" rel="noopener" class="btn w-100 fw-bold" style="background:#00A8CC;color:#fff;border-radius:14px">
+                    <i class="bi bi-map me-1"></i>Abrir ubicación en mapa
+                </a>
+            </div>
+        </div>
+
+
+    </div>
+
+</main>
+<!-- ===================== END MAIN ===================== -->
+
+
+<!-- ===================== START FOOTER ===================== -->
+<footer th:replace="~{fragmentos/base :: footer}" class="agro-footer-enterprise">
+</footer>
+<!-- ===================== END FOOTER ===================== -->
+
+<th:block th:replace="~{fragmentos/base :: scripts}"></th:block>
+</body>
+</html>
