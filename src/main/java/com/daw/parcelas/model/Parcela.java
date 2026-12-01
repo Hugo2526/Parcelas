@@ -20,12 +20,15 @@ public class Parcela {
     private Long id;
 
     @NotBlank(message = "El nombre no puede estar vacío")
+    @Column(nullable = false)
     private String nombre;
 
     @NotBlank(message = "El ubicacion no puede estar vacío")
+    @Column(nullable = false)
     private String ubicacion;
 
     @NotNull(message = "superficie no puede estar vacío")
+    @Column(nullable = false)
     private Double superficie;
 
     @NotNull(message = "El tipo cultivo no puede estar vacío")
