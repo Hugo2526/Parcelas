@@ -22,21 +22,29 @@ public class Produccion {
 
     @NotNull(message = "El producto no puede estar vacio")
     @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
     private Producto producto;
 
     @NotNull(message = "Debe tener una cantidad")
     @Positive(message = "La cantidad debe ser mayor que 0")
     @DecimalMax(value = "1000000", message = "La cantidad no puede ser superior a 1 millon")
+    @Column(nullable = false)
     private Double cantidadKg;
 
     @NotNull(message = "{produccion.fecha.obligatoria}")
     @PastOrPresent(message = "{produccion.fecha.futura}")
     @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
+    @Column(nullable = false)
     private LocalDate fechaRecoleccion;
 
     @NotNull(message = "La calidad no puede estar vacia")
     @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
     private Calidad calidad;
 
+    @NotNull(message = "{produccion .parcela.obligatoria}")
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "parcela_id", nullable = false)
+    private Parcela parcela;
 
 }
