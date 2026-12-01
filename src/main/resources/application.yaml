@@ -7,17 +7,13 @@ spring:
     password: "${SPRING_DATASOURCE_PASSWORD:usuario}"
   jpa:
     hibernate:
-      ddl-auto: "${SPRING_JPA_HIBERNATE_DDL_AUTO:update}"
-server:
-  port: 8080
-  sql:
-    init:
-      mode: never
-
-  jpa:
-    hibernate:
-      ddl-auto: update
+      ddl-auto: "${SPRING_JPA_HIBERNATE_DDL_AUTO:create-drop}"
     show-sql: true
     properties:
       hibernate:
         format_sql: true
+server:
+  port: 8080
+  sql:
+    init:
+      mode: always
