@@ -6,4 +6,5 @@ public enum TipoSensor {
     PH,
     AGUA,
     LUZ,
+    CONDUCTIVIDAD,
 }
