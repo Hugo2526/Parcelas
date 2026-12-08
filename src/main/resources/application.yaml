@@ -6,14 +6,15 @@ spring:
     username: "${SPRING_DATASOURCE_USERNAME:usuario}"
     password: "${SPRING_DATASOURCE_PASSWORD:usuario}"
   jpa:
+    defer-datasource-initialization: true
     hibernate:
       ddl-auto: "${SPRING_JPA_HIBERNATE_DDL_AUTO:create-drop}"
     show-sql: true
     properties:
       hibernate:
         format_sql: true
-server:
-  port: 8080
   sql:
     init:
       mode: always
+server:
+  port: 8080
