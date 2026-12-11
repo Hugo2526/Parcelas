@@ -5,6 +5,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Optional;
 
 public interface LecturaRepository extends JpaRepository<Lectura, Long> {
 
@@ -13,4 +14,6 @@ public interface LecturaRepository extends JpaRepository<Lectura, Long> {
                                                        LocalDateTime fechaHoraBefore);
 
     List<Lectura> findAllBySensorId(Long sensorId);
+    Optional<Lectura> findFirstBySensorIdOrderByFechaHoraDesc(Long sensorId);
+    long countBySensorId(Long sensorId);
 }

@@ -6,10 +6,12 @@ import com.daw.parcelas.model.Produccion;
 import com.daw.parcelas.model.Producto;
 import com.daw.parcelas.repository.ProduccionRepository;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
 @Service
+@Transactional(readOnly = true)
 public class ProduccionServiceImpl implements ProduccionService {
 
     private final ProduccionRepository produccionRepository;
@@ -32,11 +34,13 @@ public class ProduccionServiceImpl implements ProduccionService {
     }
 
     @Override
+    @Transactional
     public Produccion guardar(Produccion produccion) {
         return produccionRepository.save(produccion);
     }
 
     @Override
+    @Transactional
     public void eliminar(Long id) {
         produccionRepository.deleteById(id);
     }
