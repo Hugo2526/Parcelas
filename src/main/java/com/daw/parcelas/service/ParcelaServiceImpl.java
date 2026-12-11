@@ -5,14 +5,13 @@ import com.daw.parcelas.model.Parcela;
 import com.daw.parcelas.model.TipoCultivo;
 import com.daw.parcelas.repository.ParcelaRepository;
 
-import org.springframework.data.domain.Page;
-import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
-import org.springframework.web.server.ResponseStatusException;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
 @Service
+@Transactional(readOnly = true)
 public class ParcelaServiceImpl implements ParcelaService {
 
     private final ParcelaRepository parcelaRepository;
@@ -41,6 +40,7 @@ public class ParcelaServiceImpl implements ParcelaService {
 
     // Guarda una parcela
     @Override
+    @Transactional
     public Parcela guardar(Parcela parcela) {
 
         return parcelaRepository.save(parcela);
@@ -49,6 +49,7 @@ public class ParcelaServiceImpl implements ParcelaService {
 
     // Borrar parcela por id
     @Override
+    @Transactional
     public void eliminar(Long id) {
 
         parcelaRepository.deleteById(id);
