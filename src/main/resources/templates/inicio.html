@@ -1,81 +1,89 @@
 <!DOCTYPE html>
-<html lang="es" xmlns:th="http://www.thymeleaf.org">
-<!-- ===================== START HEAD ===================== -->
-<head th:replace="~{fragmentos/base :: head('Inicio')}"></head>
-<!-- ===================== END HEAD ===================== -->
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragmentos/base :: pagina('Panel', 'inicio', ~{::section})}">
 
-<!-- ===================== START BODY ===================== -->
-<body>
+<section class="panel-datos resumen-inicio my-3">
 
 
-<!-- ===================== START SIDEBAR ===================== -->
-<aside th:replace="~{fragmentos/base :: sidebar('inicio')}"></aside>
+    <!--/* Las tarjetas  */-->
+    <dl class="metricas" th:with="kilos=${#numbers.formatDecimal(totalKg,1,'POINT',2,'COMMA')}, hectareas=${#numbers.formatDecimal(superficieTotal,1,'POINT',2,'COMMA')}">
+        <div th:replace="~{fragmentos/comunes :: tarjetaStyle1('Total recolectado',${kilos},'bi-basket','kg')}"></div>
+        <div th:replace="~{fragmentos/comunes :: tarjetaStyle1('Parcelas',${#numbers.formatInteger(totalParcelas,1,'POINT')},'bi-map','')}"></div>
+        <div th:replace="~{fragmentos/comunes :: tarjetaStyle1('Superficie total',${hectareas},'bi-bounding-box','ha')}"></div>
+        <div th:replace="~{fragmentos/comunes :: tarjetaStyle1('Sensores',${#numbers.formatInteger(totalSensores,1,'POINT')},'bi-broadcast','')}"></div>
+        <div th:replace="~{fragmentos/comunes :: tarjetaStyle1('Partidas Extra',${#numbers.formatInteger(totalExtra,1,'POINT')},'bi-star-fill','')}"></div>
+        <div th:replace="~{fragmentos/comunes :: tarjetaStyle1('Producciones',${totalProducciones},'bi-box-seam','')}"></div>
+        <div th:replace="~{fragmentos/comunes :: tarjetaStyle1('Partidas Segunda',${totalSegunda},'bi-award','')}"></div>
+    </dl>
 
-<!-- ===================== END SIDEBAR ===================== -->
+</section>
 
+<section class="panel-bloque inicio-recientes" >
 
+    <div class="bloque-cabecera my-2">
 
-<!-- ===================== START HEADER ===================== -->
-<header th:replace="~{fragmentos/base :: barraSuperior( 'Inicio')}"></header>
-<!-- ===================== END HEADER ===================== -->
-
-
-<!-- ===================== START MAIN ===================== -->
-<main class="main-content">
-    <!-- ===================== START MODAL ELIMINAR ===================== -->
-    <th:block th:replace="~{fragmentos/comunes :: modalEliminar}"></th:block>
-    <!-- ===================== END MODAL ELIMINAR ===================== -->
-
-    <th:block th:replace="~{fragmentos/comunes :: mensaje('success')}"></th:block>
-
-
-    <div class="main-content-inner">
-
-        <th:block th:replace="~{fragmentos/comunes :: headerPanel('Dashboard', 'Panel de control de AgroTech')}">
-
-            <div id="body" class="d-flex flex-wrap gap-2">
-            </div>
-
-        </th:block>
-
-        <div class="bento-mosaic mb-4">
-            <! -- ===================== START TARJETAS ===================== -->
-            <div th:replace="~{fragmentos/comunes :: tarjetaStyle1('totalKg', ${totalKg}, 'bi bi-basket3-fill', 'lila', '')}"></div>
-            <div th:replace="~{fragmentos/comunes :: tarjetaStyle1('Superficie', ${superficieTotal}, 'bi bi-tree-fill', 'verde', '')}"></div>
-            <div th:replace="~{fragmentos/comunes :: tarjetaStyle1('Producciones Extra', ${totalExtra}, 'bi bi-award-fill', 'amarillo', '')}"></div>
-            <div th:replace="~{fragmentos/comunes :: tarjetaStyle1('Producciones Segunda', ${totalSegunda}, 'bi bi-award-fill', 'rojo', '')}"></div>
-
-            <!-- ===================== END TARJETAS ===================== -->
-        </div>
-
-
-        <div class="bento-mosaic mb-4">
-            <! -- ===================== START TARJETAS ===================== -->
-            <div th:replace="~{fragmentos/comunes :: tarjetaStyle2('totalParcelas', ${totalParcelas}, 'bi bi-geo-alt', 'verde', '')}"></div>
-            <div th:replace="~{fragmentos/comunes :: tarjetaStyle2('totalProducciones', ${totalProducciones}, 'bi bi-box-seam-fill', 'azul', '')}"></div>
-            <div th:replace="~{fragmentos/comunes :: tarjetaStyle2('totalSensores', ${totalSensores}, 'bi bi-cpu-fill', 'naranja', '')}"></div>
-
-            <!-- ===================== END TARJETAS ===================== -->
-        </div>
-
-
-        <div th:replace="~{fragmentos/comunes :: panelBase1(${ultimas},'Últimas 5 Recolecciones',  'producciones')}">
-            <div id="table">
-                <table th:replace="~{fragmentos/comunes :: tableProducto(${ultimas},false)}"></table>
-            </div>
-        </div>
+        <h2 class="titulo-widget" th:text="'Últimas 5 recolecciones'"></h2>
+        <a class="ms-auto" th:href="@{/producciones}">Ver todas <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
 
     </div>
 
-</main>
-<!-- ===================== END MAIN ===================== -->
+
+    <div class="table-responsive tabla-panel">
+        <table class="table align-middle">
+
+            <thead>
+
+            <tr>
+                <th class="numero-fila" scope="col">N.º</th>
+                <th scope="col">Fecha</th>
+                <th scope="col">Producto</th>
+                <th scope="col" class="text-md-end">Kg</th>
+                <th scope="col">Calidad</th>
+                <th class="text-end" scope="col">Acciones</th>
+
+            </tr></thead>
+            <tbody>
+            <tr th:unless="${#lists.isEmpty(ultimas)}"  th:each="r : ${ultimas}">
+
+                <td class="numero-fila" th:text="${r.id}"></td>
+
+                <td th:text="${#temporals.format(r.fechaRecoleccion,'dd/MM/yyyy')}"></td>
+
+                <td  class="registro-titulo">
+                    <a th:href="@{/producciones/{id}(id=${r.id})}">
+                        <span th:replace="~{fragmentos/comunes :: iconoProducto(${r.producto})}"></span>
+                        <span th:text="${r.producto?.etiqueta}"></span>
+                    </a>
+                </td>
+
+                <td class="medida text-md-end" th:text="|${#numbers.formatDecimal(r.cantidadKg,1,'POINT',2,'COMMA')} kg|"></td>
+
+                <td >
+                    <span th:replace="~{fragmentos/comunes :: badgeCalidad(${r.calidad})}"></span>
+                </td>
+
+                <td class="text-end"><div class="acciones-tabla">
+
+                    <a class="panel-control" th:href="@{/producciones/{id}(id=${r.id})}" >
+                        <i class="bi bi-eye"></i>
+                    </a>
+
+                    <a class="panel-control" th:href="@{/producciones/update/{id}(id=${r.id})}">
+                        <i class="bi bi-pencil"></i>
+                    </a>
+                </div>
+                </td>
+
+            </tr>
+
+            <tr th:if="${#lists.isEmpty(ultimas)}" class="px-3 pb-3 mb-0">
+                <td colspan="6">No hay partidas registradas.</td>
+            </tr>
+
+            </tbody>
+        </table>
+    </div>
+</section>
 
 
-<!-- ===================== START FOOTER ===================== -->
-<footer th:replace="~{fragmentos/base :: footer}" class="agro-footer-enterprise">
-</footer>
-<!-- ===================== END FOOTER ===================== -->
-
-<th:block th:replace="~{fragmentos/base :: scripts}"></th:block>
-</body>
 </html>
