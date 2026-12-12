@@ -6,84 +6,85 @@
 
 
     <!--/* Las tarjetas  */-->
-    <dl class="metricas" th:with="kilos=${#numbers.formatDecimal(totalKg,1,'POINT',2,'COMMA')}, hectareas=${#numbers.formatDecimal(superficieTotal,1,'POINT',2,'COMMA')}">
-        <div th:replace="~{fragmentos/comunes :: tarjetaStyle1('Total recolectado',${kilos},'bi-basket','kg')}"></div>
-        <div th:replace="~{fragmentos/comunes :: tarjetaStyle1('Parcelas',${#numbers.formatInteger(totalParcelas,1,'POINT')},'bi-map','')}"></div>
-        <div th:replace="~{fragmentos/comunes :: tarjetaStyle1('Superficie total',${hectareas},'bi-bounding-box','ha')}"></div>
-        <div th:replace="~{fragmentos/comunes :: tarjetaStyle1('Sensores',${#numbers.formatInteger(totalSensores,1,'POINT')},'bi-broadcast','')}"></div>
-        <div th:replace="~{fragmentos/comunes :: tarjetaStyle1('Partidas Extra',${#numbers.formatInteger(totalExtra,1,'POINT')},'bi-star-fill','')}"></div>
-        <div th:replace="~{fragmentos/comunes :: tarjetaStyle1('Producciones',${totalProducciones},'bi-box-seam','')}"></div>
-        <div th:replace="~{fragmentos/comunes :: tarjetaStyle1('Partidas Segunda',${totalSegunda},'bi-award','')}"></div>
-    </dl>
+    <dl class="metricas cinco-datos" >
+        <div th:replace="~{fragmentos/comunes :: tarjetaStyle1('Total recolectado',${totalKg},'bi-basket','kg')}"></div>
+        <div th:replace="~{fragmentos/comunes :: tarjetaStyle1('Superficie total',${superficieTotal},'bi-bounding-box','ha')}"></div>
+        <div th:replace="~{fragmentos/comunes :: tarjetaStyle1('Parcelas',${totalParcelas},'bi-map','')}"></div>
+        <div th:replace="~{fragmentos/comunes :: tarjetaStyle1('Sensores',${totalSensores},'bi-broadcast','')}"></div>
+        <div th:replace="~{fragmentos/comunes :: tarjetaStyle1('Sensores',${totalSensores},'bi-broadcast','')}"></div>
 
-</section>
+        <!--/* <div th:replace="~{fragmentos/comunes :: tarjetaStyle1('Partidas Extra',${totalExtra},'bi-star-fill','')}"></div> */-->
+     </dl>
+     </div>
 
-<section class="panel-bloque inicio-recientes" >
+ </section>
 
-    <div class="bloque-cabecera my-2">
+ <section class="panel-bloque inicio-recientes" >
 
-        <h2 class="titulo-widget" th:text="'Últimas 5 recolecciones'"></h2>
-        <a class="ms-auto" th:href="@{/producciones}">Ver todas <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+     <div class="bloque-cabecera my-2">
 
-    </div>
+         <h2 class="titulo-widget" th:text="'Últimas 5 recolecciones'"></h2>
+         <a class="ms-auto" th:href="@{/producciones}">Ver todas <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
 
-
-    <div class="table-responsive tabla-panel">
-        <table class="table align-middle">
-
-            <thead>
-
-            <tr>
-                <th class="numero-fila" scope="col">N.º</th>
-                <th scope="col">Fecha</th>
-                <th scope="col">Producto</th>
-                <th scope="col" class="text-md-end">Kg</th>
-                <th scope="col">Calidad</th>
-                <th class="text-end" scope="col">Acciones</th>
-
-            </tr></thead>
-            <tbody>
-            <tr th:unless="${#lists.isEmpty(ultimas)}"  th:each="r : ${ultimas}">
-
-                <td class="numero-fila" th:text="${r.id}"></td>
-
-                <td th:text="${#temporals.format(r.fechaRecoleccion,'dd/MM/yyyy')}"></td>
-
-                <td  class="registro-titulo">
-                    <a th:href="@{/producciones/{id}(id=${r.id})}">
-                        <span th:replace="~{fragmentos/comunes :: iconoProducto(${r.producto})}"></span>
-                        <span th:text="${r.producto?.etiqueta}"></span>
-                    </a>
-                </td>
-
-                <td class="medida text-md-end" th:text="|${#numbers.formatDecimal(r.cantidadKg,1,'POINT',2,'COMMA')} kg|"></td>
-
-                <td >
-                    <span th:replace="~{fragmentos/comunes :: badgeCalidad(${r.calidad})}"></span>
-                </td>
-
-                <td class="text-end"><div class="acciones-tabla">
-
-                    <a class="panel-control" th:href="@{/producciones/{id}(id=${r.id})}" >
-                        <i class="bi bi-eye"></i>
-                    </a>
-
-                    <a class="panel-control" th:href="@{/producciones/update/{id}(id=${r.id})}">
-                        <i class="bi bi-pencil"></i>
-                    </a>
-                </div>
-                </td>
-
-            </tr>
-
-            <tr th:if="${#lists.isEmpty(ultimas)}" class="px-3 pb-3 mb-0">
-                <td colspan="6">No hay partidas registradas.</td>
-            </tr>
-
-            </tbody>
-        </table>
-    </div>
-</section>
+     </div>
 
 
-</html>
+     <div class="table-responsive tabla-panel">
+         <table class="table align-middle">
+
+             <thead>
+
+             <tr>
+                 <th class="numero-fila" scope="col">N.º</th>
+                 <th scope="col">Fecha</th>
+                 <th scope="col">Producto</th>
+                 <th scope="col" class="text-md-end">Kg</th>
+                 <th scope="col">Calidad</th>
+                 <th class="text-end" scope="col">Acciones</th>
+
+             </tr></thead>
+             <tbody>
+             <tr th:unless="${#lists.isEmpty(ultimas)}"  th:each="r : ${ultimas}">
+
+                 <td class="numero-fila" th:text="${r.id}"></td>
+
+                 <td th:text="${#temporals.format(r.fechaRecoleccion,'dd/MM/yyyy')}"></td>
+
+                 <td  class="registro-titulo">
+                     <a th:href="@{/producciones/{id}(id=${r.id})}">
+                         <span th:replace="~{fragmentos/comunes :: iconoProducto(${r.producto})}"></span>
+                         <span th:text="${r.producto?.etiqueta}"></span>
+                     </a>
+                 </td>
+
+                 <td class="medida text-md-end" th:text="|${#numbers.formatDecimal(r.cantidadKg,1,'POINT',2,'COMMA')} kg|"></td>
+
+                 <td >
+                     <span th:replace="~{fragmentos/comunes :: badgeCalidad(${r.calidad})}"></span>
+                 </td>
+
+                 <td class="text-end"><div class="acciones-tabla">
+
+                     <a class="panel-control" th:href="@{/producciones/{id}(id=${r.id})}" >
+                         <i class="bi bi-eye"></i>
+                     </a>
+
+                     <a class="panel-control" th:href="@{/producciones/update/{id}(id=${r.id})}">
+                         <i class="bi bi-pencil"></i>
+                     </a>
+                 </div>
+                 </td>
+
+             </tr>
+
+             <tr th:if="${#lists.isEmpty(ultimas)}" class="px-3 pb-3 mb-0">
+                 <td colspan="6">No hay partidas registradas.</td>
+             </tr>
+
+             </tbody>
+         </table>
+     </div>
+ </section>
+
+
+ </html>
