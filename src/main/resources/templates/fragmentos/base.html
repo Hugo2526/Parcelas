@@ -71,6 +71,12 @@
             <i class="bi bi-broadcast fs-5" aria-hidden="true"></i>
             <span>Sensores</span>
         </a>
+
+        <a class="nav-link" th:href="@{/lecturas}" title="Lecturas"
+           th:aria-current="${seccion == 'lecturas' ? 'page' : null}">
+            <i class="bi bi-graph-up  fs-5" aria-hidden="true"></i>
+            <span>Lecturas</span>
+        </a>
     </nav>
 </aside>
 <!-- ----------------------- end sidebar ------------------------ -->
@@ -149,7 +155,9 @@
 <!-- ----------------------- start footer ------------------------ -->
 <footer class="agro-footer-enterprise">
     <div class="footer-legal-bar">
-        <div>&copy; <span th:text="${#temporals.year(#temporals.createToday())}"></span> <strong>AgroTech Smart Farming S.L.</strong> · Todos los derechos reservados.</div>
+        <div>&copy; <span th:text="${#temporals.year(#temporals.createToday())}"></span>
+            <strong>AgroTech </strong> · Todos los derechos reservados.</div>
+
         <div class="footer-legal-links">
             <a th:href="@{/}" >Inicio</a>
             <a th:href="@{/parcelas}" >Parcelas</a>
