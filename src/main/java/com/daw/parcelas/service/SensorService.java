@@ -17,5 +17,7 @@ public interface SensorService {
 
     Sensor saveSensor(Sensor sensor);
 
-    void deleteSensorById(Long id);
+    int deleteSensorById(Long id);
+
+    boolean codigoEnUso(String codigo, Long id);
 }
