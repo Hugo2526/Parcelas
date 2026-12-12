@@ -1,104 +1,67 @@
 <!DOCTYPE html>
-<html lang="es" xmlns:th="http://www.thymeleaf.org">
-<!-- ===================== START HEAD ===================== -->
-<head th:replace="~{fragmentos/base :: head('Parcelas')}"></head>
-<!-- ===================== END HEAD ===================== -->
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragmentos/base :: pagina(${parcela.nombre}, 'parcelas', ~{::contenido})}">
+<th:block th:fragment="contenido">
 
-<!-- ===================== START BODY ===================== -->
-<body>
+<header th:replace="~{fragmentos/comunes :: headerDetalle(
+        nombre='Parcelas',
+        ruta='/parcelas',
+        titulo=${parcela.nombre},
+        referencia=|Parcela n.º ${parcela.id}|,
+        icono='bi-map',
+        editar=@{/parcelas/{id}/editar(id=${parcela.id})},
+        grado=null)}">
 
+</header>
+    <article class="panel-bloque ficha" th:object="${parcela}">
+        <section>
+            <h2>Superficie registrada</h2>
+            <p class="detalle-medida">
+                <strong th:text="*{#numbers.formatDecimal(superficie,1,'POINT',2,'COMMA')}"></strong>
+                <span>ha</span>
+            </p>
+            <dl class="ficha-panel">
+                <div><dt>Cultivo</dt><dd><span th:replace="~{fragmentos/comunes :: badgeCultivo(*{tipoCultivo})}"></span></dd></div>
+                <div><dt><i class="bi bi-geo-alt" aria-hidden="true"></i> Ubicación</dt><dd th:text="*{ubicacion ?: 'Sin especificar'}"></dd></div>
+            </dl>
 
-<!-- ===================== START SIDEBAR ===================== -->
-<aside th:replace="~{fragmentos/base :: sidebar('parcelas')}"></aside>
-
-<!-- ===================== END SIDEBAR ===================== -->
-
-
-<!-- ===================== START HEADER ===================== -->
-<header th:replace="~{fragmentos/base :: barraSuperior( 'Parcelas')}"></header>
-<!-- ===================== END HEADER ===================== -->
-
-
-<!-- ===================== START MAIN ===================== -->
-<main class="main-content">
-    <!-- ===================== START MODAL ELIMINAR ===================== -->
-    <th:block th:replace="~{fragmentos/comunes :: modalEliminar}"></th:block>
-    <!-- ===================== END MODAL ELIMINAR ===================== -->
-
-    <th:block th:replace="~{fragmentos/comunes :: mensaje('success')}"></th:block>
-
-
-    <div class="main-content-inner">
-
-        <th:block
-                th:replace="~{fragmentos/comunes :: headerPanel('Parcelas', 'Gestión de las parcelas')}">
-
-            <div id="body" class="d-flex flex-wrap gap-2">
-
-                <a th:href="@{/parcelas}" class="btn btn-agro-outline btn-sm">
-                    <i class="bi bi-arrow-left me-1"></i>Cancelar y volver
-                </a>
-
+            <div class="pie-ficha">
+                <button th:replace="~{fragmentos/comunes :: botonEliminar(@{/parcelas/{id}/eliminar(id=*{id})}, *{nombre}, true)}"></button>
             </div>
+        </section>
+        <figure>
+            <svg aria-hidden="true" class="ilustracion" fill="none" viewBox="0 0 320 260">
 
-        </th:block>
+                <g opacity="0.14" stroke="currentColor" stroke-dasharray="3 4" stroke-width="1">
+                    <line x1="20" x2="300" y1="50" y2="50"></line>
+                    <line x1="20" x2="300" y1="130" y2="130"></line>
+                    <line x1="20" x2="300" y1="210" y2="210"></line>
+                    <line x1="80" x2="80" y1="20" y2="240"></line>
+                    <line x1="160" x2="160" y1="20" y2="240"></line>
+                    <line x1="240" x2="240" y1="20" y2="240"></line>
+                </g>
 
+                <g opacity="0.28" stroke="var(--menta)" stroke-width="1">
+                    <path d="M58 175 C 110 150, 195 162, 255 128"></path>
+                    <path d="M66 196 C 120 174, 195 184, 248 156"></path>
+                </g>
 
-        <div class="bento-tile span-7">
-            <div class="tile-header">
-                <div>
-                    <h3 class="tile-title">Datos de la Parcela</h3>
-                </div>
-                <div class="tile-icon ic-verde"><i class="bi bi-flower1"></i></div>
-            </div>
+                <g opacity="0.45" stroke="currentColor" stroke-dasharray="6 4" stroke-width="1.2">
+                    <line x1="88" x2="228" y1="86" y2="72"></line>
+                    <line x1="80" x2="236" y1="108" y2="94"></line>
+                    <line x1="72" x2="244" y1="130" y2="116"></line>
+                    <line x1="68" x2="242" y1="152" y2="138"></line>
+                </g>
 
-            <div class="row g-3 mt-1">
-                <div class="col-sm-6">
-                    <div class="bento-subbox">
-                        <div class="small text-muted">ID</div>
-                        <div class="fw-bold fs-5" th:text="${parcela.id}">PAR-101</div>
-                    </div>
-                </div>
-                <div class="col-sm-6">
-                    <div class="bento-subbox">
-                        <div class="small text-muted">Nombre</div>
-                        <div class="fw-bold fs-5" th:text="${parcela.nombre}"></div>
-                    </div>
-                </div>
-                <div class="col-sm-6">
-                    <div class="bento-subbox">
-                        <div class="small text-muted">Ubicación</div>
-                        <div class="fw-bold" th:text="${ parcela.ubicacion}"></div>
-                    </div>
-                </div>
-                <div class="col-sm-6">
-                    <div class="bento-subbox bento-subbox-mint">
-                        <div class="small text-muted">Superficie Registrada</div>
-                        <div class="fw-bold text-success fs-5" th:text="${parcela.superficie + ' ha'}"></div>
-                    </div>
-                </div>
-                <div class="col-sm-6">
-                    <div class="bento-subbox">
-                        <div class="small text-muted">Tipo de Cultivo</div>
-                        <div class="fw-bold"  th:text="${parcela.tipoCultivo?.etiqueta}"></div>
-                    </div>
-                </div>
+                <polygon fill="rgba(52,211,153,0.06)" points="78,62 238,48 262,148 214,208 58,186" stroke="currentColor" stroke-linejoin="round" stroke-width="2"></polygon>
 
-            </div>
-        </div>
-
-
-    </div>
-
-</main>
-<!-- ===================== END MAIN ===================== -->
-
-
-<!-- ===================== START FOOTER ===================== -->
-<footer th:replace="~{fragmentos/base :: footer}" class="agro-footer-enterprise">
-</footer>
-<!-- ===================== END FOOTER ===================== -->
-
-<th:block th:replace="~{fragmentos/base :: scripts}"></th:block>
-</body>
+                <circle cx="78" cy="62" fill="var(--panel)" r="4.5" stroke="currentColor" stroke-width="2"></circle>
+                <circle cx="238" cy="48" fill="var(--panel)" r="4.5" stroke="currentColor" stroke-width="2"></circle>
+                <circle cx="262" cy="148" fill="var(--panel)" r="4.5" stroke="currentColor" stroke-width="2"></circle>
+                <circle cx="214" cy="208" fill="var(--panel)" r="4.5" stroke="currentColor" stroke-width="2"></circle>
+                <circle cx="58" cy="186" fill="var(--panel)" r="4.5" stroke="currentColor" stroke-width="2"></circle>
+            </svg>
+        </figure>
+    </article>
+</th:block>
 </html>

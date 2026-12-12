@@ -1,123 +1,65 @@
 <!DOCTYPE html>
-<html lang="es" xmlns:th="http://www.thymeleaf.org">
-<!-- ===================== START HEAD ===================== -->
-<head th:replace="~{fragmentos/base :: head('Parcelas')}"></head>
-<!-- ===================== END HEAD ===================== -->
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragmentos/base :: pagina('Parcela', 'parcelas', ~{::contenido})}">
+<th:block th:fragment="contenido">
+    <div th:replace="~{fragmentos/comunes :: headerFormulario('Parcelas','/parcelas',${parcela.id == null ? 'Nueva parcela' : 'Editar parcela'})}"></div>
 
-<!-- ===================== START BODY ===================== -->
-<body>
+    <section class="panel-bloque  my-3">
+        <div class="edicion-campos">
 
+            <form th:action="@{/parcelas}" th:object="${parcela}" method="post" class="needs-validation">
 
-<!-- ===================== START SIDEBAR ===================== -->
-<aside th:replace="~{fragmentos/base :: sidebar('parcelas')}"></aside>
+                <div th:replace="~{fragmentos/comunes :: erroresFormulario}"></div>
 
-<!-- ===================== END SIDEBAR ===================== -->
-
-
-<!-- ===================== START HEADER ===================== -->
-<header th:replace="~{fragmentos/base :: barraSuperior( 'Parcelas')}"></header>
-<!-- ===================== END HEADER ===================== -->
-
-
-<!-- ===================== START MAIN ===================== -->
-<main class="main-content">
-    <!-- ===================== START MODAL ELIMINAR ===================== -->
-    <th:block th:replace="~{fragmentos/comunes :: modalEliminar}"></th:block>
-    <!-- ===================== END MODAL ELIMINAR ===================== -->
-
-    <th:block th:replace="~{fragmentos/comunes :: mensaje('success')}"></th:block>
-
-
-    <div class="main-content-inner">
-
-        <div th:if="${parcela.getId() != null}">
-            <th:block  th:replace="~{fragmentos/comunes :: headerPanel('Editar Parcela', 'Edición de los datos de la parcela')}">
-
-                <div id="body" class="d-flex flex-wrap gap-2">
-                    <a th:href="@{/parcelas}" class="btn btn-agro-outline btn-sm">
-                        <i class="bi bi-arrow-left me-1"></i>Cancelar y volver
-                    </a>
-
-                </div>
-
-            </th:block>
-        </div>
-
-
-        <div th:unless="${parcela.getId() != null}">
-            <th:block  th:replace="~{fragmentos/comunes :: headerPanel('Nueva Parcela', 'añadir una nueva parcela')}">
-
-            </th:block>
-        </div>
-
-
-
-        <div class="bento-tile" >
-
-            <form th:action="@{/parcelas}" th:object="${parcela}"  method="post" class="needs-validation">
-
-                <input type="hidden" th:field="*{id}" name="id">
+                <input type="hidden" th:field="*{id}">
 
                 <div class="row g-3">
+
                     <div class="col-md-6">
-                        <label for="nombre" class="form-label fw-semibold small">Nombre <span class="text-danger">*</span></label>
-                        <input type="text" id="nombre" class="form-control" th:field="*{nombre}"  >
-                        <div class="text-danger small mt-1" th:if="${#fields != null && #fields.hasErrors('nombre')}" th:errors="*{nombre}"></div>
+                        <label for="nombre" class="form-label">Nombre</label>
+                        <input type="text" maxlength="60" class="form-control" th:field="*{nombre}"
+                               th:errorclass="is-invalid" th:attr="aria-invalid=${#fields.hasErrors('nombre')}"
+                               required>
+                        <div>
+                            <span class="text-danger small" th:errors="*{nombre}"></span>
+                        </div>
                     </div>
 
                     <div class="col-md-6">
-                        <label for="ubicacion" class="form-label fw-semibold small">Ubicación  <span class="text-danger">*</span></label>
-                        <input type="text" class="form-control" id="ubicacion" th:field="*{ubicacion}"  >
-                        <div class="text-danger small mt-1" th:if="${#fields != null && #fields.hasErrors('ubicacion')}" th:errors="*{ubicacion}"></div>
+                        <label for="ubicacion" class="form-label">Ubicación</label>
+                        <input type="text" class="form-control" maxlength="80" th:field="*{ubicacion}"
+                               th:errorclass="is-invalid" th:attr="aria-invalid=${#fields.hasErrors('ubicacion')} " required>
+                        <div><span class="text-danger small" th:errors="*{ubicacion}"></span></div>
                     </div>
 
                     <div class="col-md-6">
-                        <label for="superficie" class="form-label fw-semibold small">Superficie (hectáreas) <span class="text-danger">*</span></label>
+                        <label for="superficie" class="form-label">Superficie (hectáreas)</label>
                         <div class="input-group">
-                            <input type="number" id="superficie" class="form-control" th:field="*{superficie}"  >
+                            <input type="number" class="form-control" th:field="*{superficie}"
+                                   inputmode="decimal" min="0.01" max="5000" step="0.01" required
+                                   th:errorclass="is-invalid" th:attr="aria-invalid=${#fields.hasErrors('superficie')}">
                             <span class="input-group-text">ha</span>
                         </div>
-                        <div class="text-danger small mt-1" th:if="${#fields != null && #fields.hasErrors('superficie')}" th:errors="*{superficie}"></div>
+                        <small id="ayuda-superficie" class="ayuda">Ejemplo: 3,14</small>
+                        <div><span class="text-danger small" th:errors="*{superficie}"></span></div>
                     </div>
 
                     <div class="col-md-6">
-                        <label for="tipoCultivo" class="form-label fw-semibold small">Tipo de Cultivo <span class="text-danger">*</span></label>
-                        <select class="form-select"  id="tipoCultivo" th:field="*{tipoCultivo}" >
+                        <label for="tipoCultivo" class="form-label">Tipo de cultivo</label>
+                        <select class="form-select" th:field="*{tipoCultivo}" required
+                                th:errorclass="is-invalid" th:attr="aria-invalid=${#fields.hasErrors('tipoCultivo')}">
 
-                            <option value="" selected></option>
+                            <option value="">Selecciona un tipo</option>
                             <option th:each="tipo : ${tipos}" th:value="${tipo}" th:text="${tipo.etiqueta}"></option>
 
                         </select>
-                        <div class="text-danger small mt-1" th:if="${#fields != null && #fields.hasErrors('tipoCultivo')}" th:errors="*{tipoCultivo}"></div>
+                        <div><span class="text-danger small" th:errors="*{tipoCultivo}"></span></div>
                     </div>
-
-
-
                 </div>
 
-                <hr class="my-4">
-
-                <div class="d-flex justify-content-end gap-2">
-                    <a th:href="@{/parcelas}" class="btn btn-agro-outline">Cancelar</a>
-                    <button type="submit" class="btn btn-agro">
-                        <i class="bi bi-check2-circle me-1"></i>Guardar Parcela
-                    </button>
-                </div>
+                <div th:replace="~{fragmentos/comunes :: botonesFormulario(*{id == null} ? @{/parcelas} : @{/parcelas/{id}(id=*{id})})}"></div>
             </form>
         </div>
-
-
-    </div>
-
-</main>
-<!-- ===================== END MAIN ===================== -->
-
-
-<!-- ===================== START FOOTER ===================== -->
-<footer th:replace="~{fragmentos/base :: footer}" class="agro-footer-enterprise">
-</footer>
-<!-- ===================== END FOOTER ===================== -->
-
-<th:block th:replace="~{fragmentos/base :: scripts}"></th:block>
-</body>
+    </section>
+</th:block>
 </html>
