@@ -1,73 +1,59 @@
 <!DOCTYPE html>
-<html lang="es" xmlns:th="http://www.thymeleaf.org">
-<!-- ===================== START HEAD ===================== -->
-<head th:replace="~{fragmentos/base :: head('Sensors')}"></head>
-<!-- ===================== END HEAD ===================== -->
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+          th:replace="~{fragmentos/base :: pagina('Sensores', 'sensors', ~{::contenido})}">
+<th:block th:fragment="contenido">
 
-<!-- ===================== START BODY ===================== -->
-<body>
+    <section class="w-full">
 
 
-<!-- ===================== START SIDEBAR ===================== -->
-<aside th:replace="~{fragmentos/base :: sidebar('sensors')}"></aside>
+        <div th:replace="~{fragmentos/comunes :: headerPanel('Sensores','/sensors/new','Nuevo sensor')}"></div>
+        <div th:replace="~{fragmentos/comunes :: filterNombreTipo(@{/sensors}, @{/sensors/buscar}, 'Buscar nombre del sensor…', 'Todos los tipos')}"></div>
 
-<!-- ===================== END SIDEBAR ===================== -->
+        <div id="resultados">
+            <!--/* El fragmento se actualiza al filtrar los sensores. */-->
+            <div th:fragment="tableSensores" class="panel-resultados">
 
-
-<!-- ===================== START HEADER ===================== -->
-<header th:replace="~{fragmentos/base :: barraSuperior( 'Sensors')}"></header>
-<!-- ===================== END HEADER ===================== -->
-
-
-<!-- ===================== START MAIN ===================== -->
-<main class="main-content">
-    <!-- ===================== START MODAL ELIMINAR ===================== -->
-    <th:block th:replace="~{fragmentos/comunes :: modalEliminar}"></th:block>
-    <!-- ===================== END MODAL ELIMINAR ===================== -->
-
-    <th:block th:replace="~{fragmentos/comunes :: mensaje('success')}"></th:block>
-
-
-    <div class="main-content-inner">
-
-        <th:block  th:replace="~{fragmentos/comunes :: headerPanel('Sensors', 'Gestión de las sensors')}">
-
-            <div id="body" class="d-flex flex-wrap gap-2">
-                <a th:href="@{/sensors/new}" class="btn btn-agro-outline btn-sm">
-                    <i class="bi bi-plus-lg me-1"></i>Nueva Sensor
-                </a>
-
-            </div>
-
-        </th:block>
-
-
-
-
-        <div th:replace="~{fragmentos/comunes :: filterNombreTipo(${tipos},@{/sensors/buscar},'Filtrar por nombre, ubicación o cultivo...')}">
-            <div id="table">
-                <div id="resultados">
-
-                    <div th:fragment="tableSensores" class="agro-enterprise-table">
-                        <table th:replace="~{fragmentos/comunes :: tableSensor(${sensors},true)}"></table>
+                <div class="panel-bloque directorio-registros">
+                    <div class="bloque-cabecera">
+                        <h2 id="directorio-titulo" class="titulo-widget"><i class="bi bi-broadcast" aria-hidden="true"></i> Inventario de sensores</h2>
                     </div>
-
+                    <div th:replace="~{fragmentos/comunes :: sinResultados(${sensors},@{/sensors})}"></div>
+                    <div th:unless="${#lists.isEmpty(sensors)}" class="table-responsive tabla-panel">
+                        <table class="table align-middle">
+                            <caption class="visually-hidden">Inventario de sensores</caption>
+                            <thead>
+                            <tr>
+                                <th class="numero-fila" scope="col">N.º</th>
+                                <th scope="col">Nombre</th>
+                                <th scope="col">Modelo</th>
+                                <th scope="col">Tipo / Unidad</th>
+                                <th scope="col">Estado</th>
+                                <th scope="col">Latitud</th>
+                                <th scope="col">Longitud</th>
+                                <th scope="col" class="text-end">Acciones</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <!--/* El contador sigue el orden de los resultados filtrados. */-->
+                            <tr th:each="r, estado : ${sensors}">
+                                <td class="numero-fila" th:text="${estado.count}"></td>
+                                <td data-etiqueta="Nombre" class="registro-titulo" th:data-numero="${estado.count}"><a th:href="@{/sensors/{id}(id=${r.id})}"><i class="bi bi-broadcast" aria-hidden="true"></i><span th:text="${r.name}"></span></a></td>
+                                <td data-etiqueta="Modelo" th:text="${r.model}"></td>
+                                <td data-etiqueta="Tipo / Unidad"><span th:text="${r.tipo.name() == 'PH' ? 'pH' : #strings.capitalize(#strings.toLowerCase(r.tipo.name()))}"></span>
+                                    <small th:unless="${#strings.isEmpty(r.unidadMedida)}" th:text="| (${r.unidadMedida})|"></small></td>
+                                <td data-etiqueta="Estado" th:text="${r.estado ?: 'Sin especificar'}"></td>
+                                <td data-etiqueta="Latitud" th:text="${r.latitud != null ? #numbers.formatDecimal(r.latitud,1,2,'COMMA') : '—'}"></td>
+                                <td data-etiqueta="Longitud" th:text="${r.longitud != null ? #numbers.formatDecimal(r.longitud,1,2,'COMMA') : '—'}"></td>
+                                <td class="text-end"><div th:replace="~{fragmentos/comunes :: botonesTabla(@{/sensors/{id}(id=${r.id})},@{/sensors/update/{id}(id=${r.id})},@{/sensors/delete/{id}(id=${r.id})}, ${r.name})}"></div></td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
                 </div>
             </div>
         </div>
 
-    </div>
+    </section>
+</th:block>
 
-</main>
-<!-- ===================== END MAIN ===================== -->
-
-
-<!-- ===================== START FOOTER ===================== -->
-<footer th:replace="~{fragmentos/base :: footer}" class="agro-footer-enterprise">
-
-</footer>
-<!-- ===================== END FOOTER ===================== -->
-
-<th:block th:replace="~{fragmentos/base :: scripts}"></th:block>
-</body>
 </html>

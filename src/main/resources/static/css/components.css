@@ -1,508 +1,840 @@
-
-.bento-mosaic {
-    display: grid;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    grid-auto-flow: dense;
-    gap: var(--bento-gap);
-    align-items: stretch;
+/* Indicadores y gráficos */
+.panel-bloque, .panel-datos {
+    background: var(--panel);
+    border: 1px solid var(--linea);
+    border-radius: var(--radio);
+    box-shadow: var(--sombra);
+    min-width: 0
 }
 
-/* Spans Horizontales */
-.span-12 { grid-column: span 12; }
-.span-8  { grid-column: span 8; }
-.span-7  { grid-column: span 7; }
-.span-6  { grid-column: span 6; }
-.span-5  { grid-column: span 5; }
-.span-4  { grid-column: span 4; }
-.span-3  { grid-column: span 3; }
+.panel-datos, .ficha, .edicion .panel-bloque {
+    border-color: color-mix(in srgb, var(--menta) 24%, var(--linea))
+}
 
-/* Spans Verticales */
-.row-span-2 { grid-row: span 2; }
-
-/* Tarjeta Base Bento */
-.bento-tile {
-    background: var(--bg-card);
-    border-radius: var(--radius-xl);
-    padding: var(--tile-pad);
-    margin: 0;
-    border: 1px solid var(--border-subtle);
-    box-shadow: var(--shadow-bento);
-    display: flex;
-    flex-direction: column;
+.panel-datos {
+    background: var(--banda);
     position: relative;
     overflow: hidden;
-    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+    padding: var(--relleno);
 }
 
-.bento-tile:hover {
-    transform: translateY(-3px);
-    box-shadow: var(--shadow-bento-hover);
-    border-color: rgba(46, 125, 50, 0.35);
+.terrazas {
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: min(384px, 100%);
+    height: 100%;
+    color: var(--menta);
+    opacity: .2;
+    pointer-events: none
 }
 
-/* Variantes Cromáticas Bento */
-.tile-hero-agro {
-    background: radial-gradient(circle at 92% 12%, rgba(17, 203, 215, 0.28) 0%, transparent 45%),
-                linear-gradient(135deg, var(--agro-verde-oscuro) 0%, #2e7d32 62%, #236b27 100%);
-    color: #ffffff;
-    border: none;
-}
-
-.tile-navy-tech {
-    background: radial-gradient(circle at 100% 100%, rgba(0, 168, 204, 0.32) 0%, transparent 55%),
-                linear-gradient(145deg, #142850 0%, #27496D 100%);
-    color: #ffffff;
-    border: none;
-}
-
-.tile-mint-soft {
-    background: var(--tile-mint-bg);
-    border-color: var(--tile-mint-border);
-}
-
-.tile-rose-soft {
-    background: var(--tile-rose-bg);
-    border-color: var(--tile-rose-border);
-}
-
-.tile-sky-soft {
-    background: var(--tile-sky-bg);
-    border-color: var(--tile-sky-border);
-}
-
-/* Cabecera de Tarjeta Bento */
-.tile-header {
+.resumen-inicio, .metricas {
     display: flex;
+    align-items: center;
     justify-content: space-between;
-    align-items: flex-start;
-    gap: var(--space-3);
-    margin-bottom: var(--space-4);
+    gap: 16px
 }
 
-.tile-eyebrow {
-    font-size: var(--fs-2xs);
-    font-weight: 700;
-    line-height: var(--lh-tight);
+.metricas dt, .ficha h2, .estado-error strong {
+    font: 600 11px Inter;
     text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: var(--text-light);
-    display: block;
-    margin-bottom: var(--space-1);
+    letter-spacing: .09em;
+    color: var(--menta)
 }
 
-.tile-hero-agro .tile-eyebrow,
-.tile-navy-tech .tile-eyebrow {
-    color: rgba(198, 241, 231, 0.88);
+.metricas {
+    position: relative;
+    align-items: stretch
 }
 
-.tile-title {
-    font-size: var(--fs-lg);
+.metricas > div {
+    flex: 1;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 3px;
+    padding: 10px 16px 10px 68px;
+    background: color-mix(in srgb, var(--panel) 76%, transparent);
+    border: 1px solid color-mix(in srgb, var(--texto) 12%, transparent);
+    border-radius: 12px
+}
+
+.metricas dt {
+    color: var(--suave)
+}
+
+.metricas dt :is(i,svg) {
+    position: absolute;
+    top: 50%;
+    left: 15px;
+    transform: translateY(-50%);
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    padding: 8px;
+    border-radius: 9px;
+    background: color-mix(in srgb, var(--menta) 13%, transparent);
+    border: 1px solid color-mix(in srgb, var(--menta) 32%, transparent);
+    color: var(--menta);
+    font-size: 19px
+}
+
+.metricas dd {
+    font-size: 22px;
     font-weight: 700;
-    line-height: var(--lh-snug);
-    color: var(--text-heading);
-    margin: 0;
+    letter-spacing: -.02em;
+    overflow-wrap: anywhere
 }
 
-.tile-hero-agro .tile-title,
-.tile-navy-tech .tile-title {
-    color: #ffffff;
+.metricas dd small {
+    font-size: 16px;
+    margin-left: 6px
 }
 
-.tile-subtitle {
-    font-size: var(--fs-sm);
-    line-height: var(--lh-snug);
-    color: var(--text-muted);
-    margin: var(--space-1) 0 0;
+.panel-datos.resumen-inicio, #resultados .panel-datos {
+    padding: 12px
 }
 
-/* Squircle Icon Badges */
-.tile-icon {
-    width: var(--icon-box-md);
-    height: var(--icon-box-md);
-    min-width: var(--icon-box-md);
-    border-radius: var(--radius-md);
+.resumen-inicio dt {
+    text-transform: none;
+    color: var(--suave);
+    letter-spacing: 0
+}
+
+.resumen-inicio dd {
+    font-size: 17px
+}
+
+.bloque-cabecera, .pie-resultados {
+    flex-wrap: wrap;
+    padding: 12px var(--relleno)
+}
+
+/* Un solo verde en tres intensidades. El azul y el amarillo se reservan para las etiquetas de calidad. */
+[data-grupo="Extra"] {
+    --color: var(--serie1)
+}
+
+[data-grupo="Primera"] {
+    --color: var(--serie2)
+}
+
+[data-grupo="Segunda"] {
+    --color: var(--serie3)
+}
+
+.calidad-panel--extra {
+    --color: var(--extra)
+}
+
+.calidad-panel--primera {
+    --color: var(--primera)
+}
+
+.calidad-panel--segunda {
+    --color: var(--segunda)
+}
+
+.inicio-recientes #resumen-busqueda[hidden] {
+    display: none
+}
+
+.inicio-recientes tbody tr {
+    position: relative
+}
+
+/* El enlace de la parcela queda por encima de la zona pulsable de la fila. */
+.inicio-recientes [data-etiqueta="Parcela"] a {
+    position: relative;
+    z-index: 1
+}
+
+.inicio-recientes .registro-titulo a::before {
+    content: "";
+    position: absolute;
+    inset: 0
+}
+
+.inicio-recientes tbody tr:focus-within {
+    outline: 2px solid var(--menta);
+    outline-offset: -3px
+}
+
+/* Listados. Los filtros quedan fuera del fragmento que se actualiza al buscar. */
+#resultados, .panel-resultados {
+    display: contents
+}
+
+#resultados .panel-datos {
+    grid-row: 1;
+    grid-column: 1/-1
+}
+
+.main-content-inner:has(#resultados) {
+    grid-template-columns:minmax(0, 1fr) minmax(270px, 27%);
+    align-items: start
+}
+
+.directorio-filtros, .main-content-inner > .alert {
+    grid-column: 1/-1
+}
+
+.directorio-registros {
+    grid-column: 1
+}
+
+.directorio-registros:has(.estado-vacio) {
+    grid-column: 1/-1
+}
+
+.panel-filtros {
+    padding: 12px var(--relleno)
+}
+
+.panel-filtros .row {
+    --bs-gutter-x: 12px
+}
+
+.panel-filtros .col-sm {
+    flex: 1 1 0;
+    min-width: 0
+}
+
+.panel-filtros .col-auto {
+    margin-left: auto
+}
+
+.panel-filtros .form-select {
+    text-overflow: ellipsis
+}
+
+.agro-panel :is(.form-control,.form-select,.input-group-text) {
+    background-color: var(--campo);
+    border: 1px solid var(--borde);
+    border-radius: var(--control);
+    color: var(--texto);
+    min-height: 40px;
+    font-size: 13px
+}
+
+.agro-panel input::placeholder {
+    color: var(--suave)
+}
+
+.agro-panel :is(.form-control,.form-select):focus {
+    border-color: var(--menta);
+    box-shadow: 0 0 0 3px #34d39930
+}
+
+.inicio-recientes .form-control {
+    width: 210px;
+    min-height: 40px
+}
+
+.inicio-recientes a {
+    font-size: 13px;
+    font-weight: 600
+}
+
+.tabla-panel {
+    border-radius: 0;
+    scrollbar-width: thin;
+    overflow-y: hidden
+}
+
+.tabla-panel .table {
+    position: relative
+}
+
+.tabla-panel caption {
+    top: 0;
+    left: 0
+}
+
+.titulo-widget .bi {
+    margin-right: 8px;
+    color: var(--menta)
+}
+
+.main-content-inner > div:has(>.alert) {
+    grid-column: 1/-1
+}
+
+
+.inicio-recientes td:last-child {
+    padding-right: 34px
+}
+
+.agro-panel .campo-buscar {
+    position: relative
+}
+
+.campo-buscar > i {
+    position: absolute;
+    top: 50%;
+    left: 13px;
+    transform: translateY(-50%);
+    color: var(--suave)
+}
+
+.campo-buscar .form-control {
+    padding-left: 36px
+}
+
+.agro-panel .panel-cabecera small b {
+    margin: 0
+}
+
+.agro-panel :is(.medida,.grafico-cifra,.pildora,.ficha-panel dd) {
+    font-variant-numeric: tabular-nums
+}
+
+.agro-panel .panel-cabecera h1 i {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    font-size: var(--fs-xl);
-    flex-shrink: 0;
-}
-
-.ic-verde    { background: var(--agro-verde-suave); color: var(--agro-verde); }
-.ic-cian     { background: rgba(12, 123, 147, 0.14); color: var(--p2-cian-oscuro); }
-.ic-turquesa { background: var(--p3-menta); color: #097178; }
-.ic-lavanda  { background: rgba(148, 156, 223, 0.22); color: #5b63c7; }
-.ic-rosa     { background: var(--p1-rosa-suave); color: var(--p1-rosa); }
-.ic-coral    { background: rgba(250, 70, 89, 0.16); color: var(--p3-coral); }
-
-[data-bs-theme="dark"] .ic-turquesa { color: #22d3ee; }
-[data-bs-theme="dark"] .ic-lavanda  { color: #a5b4fc; }
-
-/* Tipografía de Métricas Gigantes Bento */
-.bento-metric {
-    font-size: var(--fs-4xl);
-    font-weight: 800;
-    letter-spacing: -0.04em;
-    line-height: 1.08;
-    color: var(--text-heading);
-    margin: 0;
-}
-
-.bento-metric-sm {
-    font-size: var(--fs-2xl);
-    font-weight: 800;
-    letter-spacing: -0.03em;
-    line-height: 1.15;
-    color: var(--text-heading);
-    margin: var(--space-1) 0;
-}
-
-/* Sub-cajas internas */
-.bento-subbox {
-    background: var(--bg-subtle);
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-md);
-    padding: var(--space-3) var(--space-4);
-    transition: background-color 0.2s ease, border-color 0.2s ease;
-}
-
-.bento-subbox-rose {
-    background: var(--p1-rosa-suave);
-}
-
-.bento-subbox-mint {
-    background: var(--p3-menta-fondo);
-}
-
-.bento-subbox-glass {
-    background: rgba(255, 255, 255, 0.12);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    backdrop-filter: blur(8px);
-    border-radius: var(--radius-md);
-    padding: var(--space-3) var(--space-4);
-}
-
-/* Pills y Badges de Estado */
-.agro-pill {
-    min-height: 26px;
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-2);
-    padding: var(--space-1) var(--space-3);
-    border-radius: var(--radius-pill);
-    font-size: var(--fs-xs);
-    font-weight: 700;
-    line-height: 1;
-    white-space: nowrap;
-}
-
-.pill-optimo   { background: var(--p3-menta); color: var(--agro-verde-oscuro); }
-.pill-activo   { background: rgba(17, 203, 215, 0.18); color: #086e75; }
-.pill-info     { background: rgba(167, 197, 235, 0.35); color: var(--p2-marino); }
-.pill-aviso    { background: var(--p1-rosa-suave); color: var(--p1-rosa); }
-.pill-critico  { background: rgba(250, 70, 89, 0.16); color: var(--p3-coral); }
-.pill-inactivo { background: #eceff1; color: #546e7a; }
-
-[data-bs-theme="dark"] .pill-optimo   { background: rgba(46, 125, 50, 0.28); color: #86efac; }
-[data-bs-theme="dark"] .pill-activo   { background: rgba(17, 203, 215, 0.22); color: #67e8f9; }
-[data-bs-theme="dark"] .pill-info     { background: rgba(148, 163, 184, 0.2); color: #e2e8f0; }
-[data-bs-theme="dark"] .pill-inactivo { background: rgba(148, 163, 184, 0.15); color: #94a3b8; }
-
-.dot-live {
-    width: 8px;
-    height: 8px;
-    border-radius: var(--radius-pill);
-    display: inline-block;
-    flex-shrink: 0;
-}
-
-/* Barras de progreso */
-.agro-meter {
-    height: 10px;
-    width: 100%;
-    border-radius: var(--radius-pill);
-    background: var(--bg-subtle);
-    border: 1px solid var(--border-subtle);
-    overflow: hidden;
-}
-
-.agro-meter-fill {
-    height: 100%;
-    border-radius: var(--radius-pill);
-    transition: width 0.45s ease;
-}
-
-/* Contenedor de Gráficos */
-.bento-chart-box {
-    position: relative;
-    width: 100%;
-    height: 250px;
-    min-height: 240px;
-    flex-grow: 1;
-}
-
-/* Items de Feed / Alertas */
-.bento-feed {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-3);
-}
-
-.bento-feed-item {
-    display: flex;
-    align-items: flex-start;
-    gap: var(--space-3);
-    padding: var(--space-3) var(--space-4);
-    border-radius: var(--radius-md);
-    background: var(--bg-subtle);
-    border: 1px solid var(--border-subtle);
-    transition: background-color 0.2s ease, transform 0.2s ease;
-}
-
-.bento-feed-item:hover {
-    background: var(--p3-menta-fondo);
-    transform: translateX(2px);
-}
-
-/* Tablas Corporativas Armónicas */
-.table {
-    font-size: var(--fs-md);
-    margin-bottom: 0;
-}
-
-.table > thead > tr > th {
-    font-size: var(--fs-2xs);
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: var(--text-muted);
-    padding: var(--space-3) var(--space-4);
-    border-bottom: 1px solid var(--border-strong);
-}
-
-.table > tbody > tr > td {
-    padding: var(--space-3) var(--space-4);
     vertical-align: middle;
-    border-bottom: 1px solid var(--border-subtle);
+    margin-right: 6px
 }
 
-/* Formularios y Modales */
-.form-label {
-    font-size: var(--fs-sm);
-    font-weight: 700;
-    color: var(--text-heading);
-    margin-bottom: var(--space-1);
+.agro-panel .panel-cabecera h1 small {
+    font-family: "JetBrains Mono", monospace;
+    color: var(--menta);
+    letter-spacing: 0
 }
 
-.form-control, .form-select, .input-group-text {
-    min-height: var(--control-h-lg);
-    border-radius: var(--radius-sm);
-    border: 1.5px solid var(--border-subtle);
-    background-color: var(--bg-card);
-    color: var(--text-heading);
-    padding: var(--space-2) var(--space-3);
-    font-size: var(--fs-md);
-    line-height: var(--lh-snug);
+.tabla-panel .table {
+    --bs-table-bg: transparent;
+    --bs-table-color: var(--texto);
+    --bs-table-border-color: var(--linea);
+    margin: 0;
+    font-size: 14px
 }
 
-.form-control:focus, .form-select:focus {
-    background-color: var(--bg-card);
-    color: var(--text-heading);
-    border-color: var(--agro-verde);
-    box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.18);
+.tabla-panel :is(td,th) {
+    padding: var(--espacio-fila) 14px;
+    vertical-align: middle
 }
 
-.form-check-input:checked {
-    background-color: var(--agro-verde);
-    border-color: var(--agro-verde);
+.tabla-panel th {
+    padding-block: 10px;
+    background: var(--franja);
+    color: var(--suave);
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+    border-top: 1px solid var(--linea)
+}
+
+.tabla-panel tbody tr:last-child > * {
+    border: 0
+}
+
+.tabla-panel tr:is(:hover,:focus-within) td {
+    background: color-mix(in srgb, var(--menta) 6%, var(--panel))
+}
+
+.registro-titulo a, .acciones-tabla {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600
+}
+
+.registro-titulo a {
+    color: var(--texto)
+}
+
+.registro-titulo :is(i,svg) {
+    color: var(--menta);
+    width: 17px
+}
+
+.acciones-tabla {
+    justify-content: end;
+    gap: 4px
+}
+
+.acciones-tabla .panel-control {
+    min-width: 34px;
+    min-height: 34px;
+    padding: 4px;
+    border-color: transparent;
+    background: none;
+    color: var(--suave)
+}
+
+.acciones-tabla button:hover {
+    color: var(--rojo);
+    border-color: var(--rojo)
+}
+
+.medida, .grafico-cifra {
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums
+}
+
+.calidad-panel i {
+    font-size: 1em;
+    line-height: 1;
+    color: inherit;
+    margin: 0
+}
+
+.calidad-panel {
+    display: inline-flex;
+    gap: 4px;
+    align-items: center;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 3px 9px;
+    border-radius: 6px;
+    color: var(--color, var(--suave));
+    background: color-mix(in srgb, currentColor 10%, transparent);
+    border: 1px solid color-mix(in srgb, currentColor 26%, transparent)
+}
+
+.pie-resultados {
+    font-size: 12px;
+    color: var(--suave);
+    justify-content: space-between;
+    border-top: 1px solid var(--linea);
+    padding: 10px var(--relleno)
+}
+
+.pie-resultados strong {
+    color: var(--texto)
+}
+
+.pie-resultados .panel-control {
+    min-width: 34px;
+    min-height: 34px;
+    padding: 5px 9px;
+    font-size: 12px
+}
+
+.estado-vacio, .estado-error {
+    display: grid;
+    justify-items: center;
+    gap: 16px;
+    padding: 40px;
+    text-align: center
+}
+
+.estado-vacio i {
+    font-size: 26px;
+    color: var(--menta)
+}
+
+.distribucion-leyenda {
+    list-style: none;
+    padding: 0 var(--relleno) 16px
+}
+
+.distribucion-leyenda li {
+    display: grid;
+    grid-template-columns:1fr auto;
+    align-items: center;
+    gap: 9px 5px;
+    padding: 12px 0;
+    font-size: 13px
+}
+
+.distribucion-leyenda small {
+    color: var(--suave)
+}
+
+.distribucion-leyenda .barra-medida {
+    grid-area: 2/1/3/-1;
+    background: var(--alto);
+    height: 8px;
+    border-radius: 10px
+}
+
+.distribucion-leyenda i {
+    display: block;
+    height: 100%;
+    background: var(--color, var(--menta));
+    border-radius: inherit
 }
 
 .modal-content {
-    background-color: var(--bg-card);
-    color: var(--text-main);
-    border-radius: var(--radius-xl);
-    border: 1px solid var(--border-subtle);
-    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+    background: var(--panel);
+    color: var(--texto);
+    border-radius: var(--radio)
 }
 
-.modal-header, .modal-footer {
-    padding: var(--space-4) var(--space-6);
-    border-color: var(--border-subtle);
+/* Fichas y formularios */
+.ficha {
+    display: grid;
+    grid-template-columns:7fr 5fr;
+    overflow: hidden;
+    margin: 0
 }
 
-.modal-body {
-    padding: var(--space-6);
+.ficha section, .edicion-campos {
+    padding: var(--interior);
+    min-width: 0
 }
 
-.swatch-box {
-    border-radius: var(--radius-md);
-    padding: var(--space-4);
-    min-height: 112px;
+.ficha h3 {
+    font-size: 13px;
+    color: var(--suave);
+    margin: 16px 0 8px
+}
+
+.detalle-medida {
     display: flex;
-    flex-direction: column;
+    align-items: baseline;
+    gap: 12px;
+    font-size: 22px;
+    color: var(--menta)
+}
+
+.detalle-medida strong {
+    font-size: clamp(28px, 4vw, 48px);
+    letter-spacing: -.04em;
+    color: var(--texto);
+    overflow-wrap: anywhere
+}
+
+.detalle-equivalencia, .detalle-secundario, .ficha-panel dt, .detalle-parcela small, .ayuda, .estado-error p {
+    color: var(--suave)
+}
+
+.ficha-panel {
+    padding-top: 12px
+}
+
+.detalle-subgrupo .ficha-panel {
+    padding-top: 0
+}
+
+.ficha-panel time {
+    white-space: nowrap
+}
+
+.ficha-panel > div {
+    display: flex;
+    gap: 12px;
     justify-content: space-between;
-}
-
-
-/* ==========================================================================
-   Módulo Parcelas Enterprise: Tablas Avanzadas, Selector de Vista y Fichas (v3.7)
-   ========================================================================== */
-.agro-view-switcher {
-    display: inline-flex;
     align-items: center;
-    background: var(--bg-subtle);
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-sm);
-    padding: 3px;
-    gap: 2px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--linea)
 }
 
-.agro-view-btn {
-    border: none;
-    background: transparent;
-    color: var(--text-muted);
-    font-size: var(--fs-xs);
-    font-weight: 700;
-    padding: 6px 12px;
-    border-radius: var(--radius-xs);
-    display: inline-flex;
+.ficha-panel dt {
+    font-weight: 500
+}
+
+.ficha-panel i, .panel-cabecera b {
+    color: var(--menta);
+    margin-right: 8px
+}
+
+.ficha-panel dd {
+    font-weight: 600;
+    text-align: right;
+    overflow-wrap: anywhere
+}
+
+.detalle-parcela {
+    display: flex;
     align-items: center;
-    gap: 6px;
-    cursor: pointer;
-    transition: all 0.18s ease;
+    gap: 10px
 }
 
-.agro-view-btn:hover {
-    color: var(--text-heading);
+.detalle-parcela small {
+    display: block
 }
 
-.agro-view-btn.active {
-    background: var(--bg-card);
-    color: var(--agro-verde);
-    box-shadow: 0 2px 6px rgba(20, 40, 80, 0.08);
+.ficha figure {
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    gap: 14px;
+    padding: var(--interior);
+    background: var(--banda);
+    border-left: 1px solid var(--linea);
+    text-align: center
 }
 
-/* Tabla Corporativa Enterprise */
-.agro-table-wrapper {
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-lg);
-    overflow-x: auto;
-    background: var(--bg-card);
+.ilustracion {
+    width: min(100%, 320px);
+    height: auto;
+    color: var(--menta)
 }
 
-.agro-enterprise-table {
+.producto-grande {
+    display: grid;
+    place-items: center;
+    width: min(100%, 240px);
+    aspect-ratio: 1;
+    border: 1px dashed var(--menta);
+    border-radius: 50%;
+    color: var(--menta)
+}
+
+.producto-grande .icono, .producto-grande i {
+    width: 106px;
+    height: 106px;
+    font-size: 88px;
+    stroke-width: .8
+}
+
+.ficha figcaption {
+    color: var(--suave);
+    font-size: 13px
+}
+
+.agro-panel .edicion {
+    max-width: 960px;
     width: 100%;
-    border-collapse: separate;
-    border-spacing: 0;
-    margin: 0;
+    margin: 0 auto
 }
 
-.agro-enterprise-table thead th {
-    background: var(--bg-subtle);
-    color: var(--text-muted);
-    font-size: var(--fs-2xs);
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 0.07em;
-    padding: var(--space-3) var(--space-4);
-    border-bottom: 1.5px solid var(--border-strong);
-    white-space: nowrap;
-    user-select: none;
+.edicion .row {
+    --bs-gutter-x: 20px;
+    --bs-gutter-y: 18px
 }
 
-.agro-enterprise-table thead th.sortable-th {
-    cursor: pointer;
-    transition: color 0.15s ease, background-color 0.15s ease;
+.edicion .form-label {
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 6px;
+    display: block
 }
 
-.agro-enterprise-table thead th.sortable-th:hover {
-    color: var(--agro-verde);
-    background: var(--agro-verde-suave);
+.agro-panel .edicion :is(.is-invalid,:user-invalid) {
+    border-color: var(--rojo)
 }
 
-.agro-enterprise-table tbody tr {
-    transition: background-color 0.15s ease;
+.agro-panel .edicion :is(.is-invalid,:user-invalid):focus {
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--rojo) 20%, transparent)
 }
 
-.agro-enterprise-table tbody tr:hover {
-    background-color: var(--p3-menta-fondo);
+.edicion form > .d-flex {
+    flex-wrap: wrap
 }
 
-[data-bs-theme="dark"] .agro-enterprise-table tbody tr:hover {
-    background-color: rgba(46, 125, 50, 0.12);
+.edicion .row > div:has(#parcelaId) {
+    flex: 1 0 50%
 }
 
-.agro-enterprise-table tbody td {
-    padding: var(--space-3) var(--space-4);
-    border-bottom: 1px solid var(--border-subtle);
-    vertical-align: middle;
-    font-size: var(--fs-sm);
-    color: var(--text-main);
+@media (max-width: 767.98px) {
+    .edicion .row > div:has(#parcelaId) {
+        flex-basis: 100%
+    }
 }
 
-.agro-enterprise-table tbody tr:last-child td {
-    border-bottom: none;
+.edicion .form-label:has(+ [required],+ .input-group [required])::after {
+    content: " *";
+    color: var(--menta)
 }
 
-.agro-enterprise-table tfoot td {
-    background: var(--bg-subtle);
-    padding: var(--space-3) var(--space-4);
-    font-size: var(--fs-xs);
-    font-weight: 700;
-    color: var(--text-heading);
-    border-top: 1.5px solid var(--border-strong);
+.edicion :is(.form-control,.form-select) {
+    min-height: var(--alto-control);
+    font-size: 14px
 }
 
-/* Botones de acción en tabla */
-.btn-table-action {
-    width: 30px;
-    height: 30px;
-    border-radius: var(--radius-xs);
-    border: 1px solid var(--border-subtle);
-    background: var(--bg-card);
-    color: var(--text-muted);
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 0.85rem;
-    text-decoration: none;
-    cursor: pointer;
-    transition: all 0.16s ease;
+.edicion .input-group-text {
+    color: var(--suave);
+    font-size: 14px
 }
 
-.btn-table-action:hover {
-    border-color: var(--agro-verde);
-    color: var(--agro-verde);
-    background: var(--agro-verde-suave);
+.edicion form > .d-flex > * {
+    min-height: var(--alto-control)
 }
 
-.btn-table-action.action-danger:hover {
-    border-color: var(--p3-coral);
-    color: var(--p3-coral);
-    background: rgba(250, 70, 89, 0.12);
+.edicion .form-control, .edicion .form-select {
+    scroll-margin-block: 88px 24px
 }
 
-/* Barra de paginación y pie de tabla */
-.agro-table-footer {
+.edicion .text-danger {
+    display: block;
+    margin-top: 5px
+}
+
+.edicion .input-group .form-control {
+    border-start-end-radius: 0;
+    border-end-end-radius: 0
+}
+
+.edicion .input-group .input-group-text {
+    border-start-start-radius: 0;
+    border-end-start-radius: 0
+}
+
+.edicion .text-danger {
+    color: var(--rojo) !important
+}
+
+.ayuda {
+    display: block;
+    margin-top: 6px;
+    font-size: 12px
+}
+
+.estado-error {
+    margin: var(--espacio) auto;
+    max-width: 680px
+}
+
+.estado-error p {
+    max-width: 46ch
+}
+
+@media (max-width: 1150px) {
+    #nombreTema {
+        display: none
+    }
+
+    .agro-panel #modeDark {
+        width: 44px;
+        padding: 0
+    }
+}
+
+/* La barra queda visible al desplazarse. El título pertenece a cada página. */
+.barra-superior {
+    position: sticky;
+    top: 0;
+    z-index: 1020;
     display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
     align-items: center;
-    gap: var(--space-3);
-    padding-top: var(--space-4);
-    margin-top: var(--space-2);
-    font-size: var(--fs-xs);
-    color: var(--text-muted);
+    gap: 12px;
+    min-height: var(--alto-barra);
+    padding: 10px var(--margen);
+    background: var(--panel);
+    border-bottom: 1px solid var(--linea)
 }
 
-.parcela-code-badge {
-    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    font-size: var(--fs-xs);
-    font-weight: 700;
-    padding: 3px 8px;
-    border-radius: 6px;
-    background: var(--bg-subtle);
-    border: 1px solid var(--border-subtle);
-    color: var(--p2-cian-oscuro);
-    display: inline-block;
+.barra-superior .inicio-barra {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--texto);
+    font-weight: 700
+}
+
+.inicio-barra i {
+    color: var(--menta)
+}
+
+.barra-superior #atajos {
+    background: color-mix(in srgb, var(--menta) 10%, var(--panel));
+    color: var(--menta);
+    border-color: color-mix(in srgb, var(--menta) 32%, var(--linea));
+    min-height: 42px
+}
+
+.barra-superior #atajos:is(:hover,.show) {
+    border-color: var(--menta)
+}
+
+.menu-atajos {
+    padding: 6px;
+    min-width: 225px;
+    border: 1px solid var(--linea);
+    border-radius: 14px;
+    background: var(--panel);
+    box-shadow: 0 12px 30px #071a2a20
+}
+
+.menu-atajos a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+    padding: 12px;
+    color: var(--texto);
+    border-radius: 8px
+}
+
+.menu-atajos i {
+    color: var(--menta);
+    font-size: 16px
+}
+
+.menu-atajos a:is(:hover,:focus) {
+    color: var(--menta);
+    background: var(--franja);
+    text-decoration: none
+}
+
+.abrir-perfil {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    border: 0;
+    border-left: 1px solid var(--linea);
+    padding: 0 0 0 14px;
+    background: none;
+    color: var(--texto);
+    font-size: 13px;
+    font-weight: 600
+}
+
+.abrir-perfil i {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    font-size: 21px;
+    background: var(--accion);
+    color: var(--tinta)
+}
+
+.abrir-perfil:hover {
+    color: var(--menta)
+}
+
+#nombrePerfil {
+    max-width: 15ch;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap
+}
+
+.panel-cabecera {
+    flex-wrap: wrap
+}
+
+.panel-cabecera > div:first-child {
+    min-width: 0;
+    flex: 1
+}
+
+.acciones-ficha, .acciones-form {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin-left: auto
+}
+
+.acciones-form small {
+    margin-right: 8px
+}
+
+.agro-panel :focus-visible {
+    scroll-margin-top: 110px
+}
+
+.agro-panel .acciones-tabla .panel-control {
+    border-color: var(--linea);
+    color: var(--texto)
+}
+
+.agro-panel .acciones-tabla a:hover {
+    color: var(--menta);
+    border-color: var(--menta)
+}
+
+.agro-panel .acciones-tabla button:hover {
+    color: var(--rojo);
+    border-color: var(--rojo)
 }

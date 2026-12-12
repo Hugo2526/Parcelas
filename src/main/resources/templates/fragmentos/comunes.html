@@ -1,435 +1,397 @@
 <!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org">
+<body>
 
 
 
-<! -- ===================== START TARJETA STYLE 1 ===================== -->
-<div th:fragment="tarjetaStyle1(nombre, cantidad, icono, color,descripcion= '' )" class="bento-tile span-3 p-4">
-    <div class="d-flex justify-content-between align-items-start gap-2">
-        <div>
-            <span class="tile-eyebrow" th:text="${nombre}"></span>
-            <div class="bento-metric-sm mt-1" th:text="${cantidad}"></div>
-            <div class="tile-description" th:text="${descripcion}"></div>
-        </div>
-        <div th:classappend="${color}" class="tile-icon ic-verde"><i th:class="${icono}"></i></div>
-    </div>
+
+<!-- ----------------------- start nav ------------------------ -->
+<nav th:fragment="rutaPagina(modulo, ruta, actual)" class="ruta d-flex align-items-center">
+    <a class="volver-lista" th:href="@{${ruta}}" th:text="${modulo}"></a>
+    /
+    <span aria-current="page" th:text="${actual}"></span>
+</nav>
+<!-- ----------------------- end nav ------------------------ -->
+
+
+<!-- ----------------------- start menu ------------------------ -->
+<div th:fragment="headerPanel(titulo, ruta, accion)" class="panel-cabecera d-flex">
+    <h1 th:text="${titulo}"></h1>
+    <a th:if="${ruta != null}" class="btn panel-accion ms-auto volver-lista" th:href="@{${ruta}}">
+        <i class="bi bi-plus-lg"></i>
+        <span th:text="${accion}"></span>
+    </a>
 </div>
-<! -- ===================== END TARJETA STYLE 1 ===================== -->
+<!-- ----------------------- end menu ------------------------ -->
 
 
-<!-- ===================== START TARJETA STYLE 2 ===================== -->
-<div th:fragment="tarjetaStyle2(nombre, cantidad, icono, color,descripcion= '' )" class="bento-tile tile-navy-tech span-4 justify-content-between">
-    <div class="tile-header">
-        <div>
-            <span class="tile-eyebrow" th:text="${nombre}"></span>
-            <h3 class="tile-title" th:text="${descripcion}"></h3>
-        </div>
-        <div class="tile-icon" style="background:rgba(17,203,215,0.2);color:#11CBD7"><i class="bi bi-toggles"></i></div>
-    </div>
-    <div class="fs-2 fw-bold" th:text="${cantidad}">0</div>
-</div>
-<!-- ===================== END TARJETA STYLE 2 ===================== -->
-
-<! -- ===================== START SECTION PANEL 1 ===================== -->
-<div th:fragment="panelBase1(lista,nombre,link)" class="bento-tile span-8 p-4">
-    <div class="tile-header flex-wrap align-items-center gap-2">
-
-        <h3 class="tile-title" th:text="${nombre}"></h3>
-
-        <a th:href="@{/{link}(link=${link})}" class="btn btn-agro-outline btn-sm">
-            Ver todas <i class="bi bi-arrow-right ms-1"></i>
-        </a>
-
-    </div>
-
-    <div class="agro-table-wrapper">
-        <th:block th:insert="~{::#table}"></th:block>
-    </div>
-</div>
-<!-- ===================== END SECTION PANEL 1 ===================== -->
-
-<!-- ===================== START MENSAJE ===================== -->
-<div th:fragment="mensaje(tipoMensaje)" th:if="${mensaje != null}">
-
-    <div th:switch="${tipoMensaje}">
-
-        <div th:case="'success'" class="alert alert-success alert-dismissible fade show d-flex align-items-center" role="alert">
-            <i class="bi bi-check-circle-fill me-2 fs-5"></i>
-            <div th:text="${mensaje}"></div>
-            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
-        </div>
-
-        <div th:case="'danger'" class="alert alert-danger alert-dismissible fade show d-flex align-items-center" role="alert">
-            <i class="bi bi-exclamation-triangle-fill me-2 fs-5"></i>
-            <div th:text="${mensaje}"></div>
-            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
-        </div>
-
-        <div th:case="'warning'" class="alert alert-warning alert-dismissible fade show d-flex align-items-center" role="alert">
-            <i class="bi bi-exclamation-circle-fill me-2 fs-5"></i>
-            <div th:text="${mensaje}"></div>
-            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
-        </div>
-
-        <div th:case="*" class="alert alert-info alert-dismissible fade show d-flex align-items-center" role="alert">
-            <i class="bi bi-info-circle-fill me-2 fs-5"></i>
-            <div th:text="${mensaje}">Información.</div>
-            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
-        </div>
-
-    </div>
-
-</div>
-<!-- ===================== END MENSAJE ===================== -->
-
-<!-- ===================== START HEADER PANEL ===================== -->
-<div th:fragment="headerPanel(titulo,descripcion)" class="bento-page-header  align-items-center">
+<!-- ----------------------- start header ------------------------ -->
+<div th:fragment="headerDetalle(nombre, ruta, titulo, referencia, icono, editar, grado)"
+    class="panel-cabecera d-flex">
     <div>
-        <h1 class="bento-page-title" th:text="${titulo}"></h1>
-        <p class="bento-page-desc" th:text="${descripcion}"></p>
+        <nav th:replace="~{:: rutaPagina(${nombre},${ruta},${titulo})}"></nav>
+        <h1>
+            <i class="bi" th:classappend="${icono}"></i>
+            <span th:text="${titulo}"></span>
+            <small class="pildora" th:text="${referencia}"></small>
+            <th:block th:if="${grado != null}">
+                <span th:replace="~{:: badgeCalidad(${grado})}"></span>
+            </th:block>
+        </h1>
     </div>
-
-    <th:block  th:insert="~{::#body}"></th:block>
+    <div class="acciones-ficha d-flex align-items-center gap-2 ms-auto">
+        <a class="btn panel-control volver-lista" th:href="@{${ruta}}">
+            <i class="bi bi-arrow-left" aria-hidden="true"></i>
+            Volver
+        </a>
+        <a class="btn panel-accion volver-lista" th:href="${editar}">
+            <i class="bi bi-pencil"></i>
+            Editar
+        </a>
+    </div>
 </div>
-<!-- ===================== END HEADER PANEL ===================== -->
+<!-- ----------------------- end header ------------------------ -->
 
-<! -- ===================== START TABLE PARCELA ===================== -->
-<table th:fragment="tableParcela(lista,esBorrar)" class="agro-enterprise-table">
-    <thead id="thead">
-    <tr>
-        <th>N.º</th>
-        <th>NOMBRE</th>
-        <th>UBICACIÓN</th>
-        <th>TIPO</th>
-        <th>SUPERFICIE</th>
-        <th>ACCIONES</th>
-    </thead>
-    <tr th:each="p : ${lista}">
-        <td><span class="parcela-code-badge" th:text="${p.id}"></span></td>
-        <td>
-            <a th:href="@{/parcelas/{id}(id=${p.id})}"  class="fw-bold text-decoration-none"
-               style="color:var(--text-heading)" th:text="${p.nombre}"></a>
-        </td>
-        <td>
-            <i class="bi bi-geo-alt text-success me-1"></i><span th:text="${p.ubicacion}"></span>
-        </td>
+<!-- ----------------------- start main ------------------------ -->
+<div th:fragment="headerFormulario(modulo, ruta, titulo)" class="panel-cabecera d-flex">
+    <div>
+        <nav th:replace="~{:: rutaPagina(${modulo},${ruta},${titulo})}"></nav>
+        <h1 id="form-titulo" th:text="${titulo}"></h1>
+    </div>
+    <div class="acciones-form d-flex align-items-center gap-2 ms-auto">
 
-        <td>
-            <span class="agro-pill pill-info" th:text="${p.tipoCultivo}"></span>
-        </td>
+        <a class="btn panel-control volver-lista" th:href="@{${destino}}">
+            <i class="bi bi-arrow-left" aria-hidden="true"></i>
+            Volver
+        </a>
+    </div>
+</div>
+<!-- ----------------------- end main ------------------------ -->
 
-        <td><span class="fw-bold" th:text="${p.superficie} + ' ha'"></span></td>
+<!-- ----------------------- start errores formulario ------------------------ -->
+<div th:fragment="erroresFormulario" class="alert alert-danger" role="alert"
+    th:if="${#fields.hasAnyErrors()}">
+    <strong>Revisa los datos del formulario.</strong>
+    <div th:each="error : ${#fields.globalErrors()}" th:text="${error}"></div>
+</div>
+<!-- ----------------------- end errores formulario ------------------------ -->
 
-        <td>
-            <div class="d-inline-flex gap-1">
-                <a th:href="@{/parcelas/{id}(id=${p.id})}" class="btn-table-action" title="Ver detalle"><i class="bi bi-eye"></i></a>
-                <a th:href="@{/parcelas/{id}/editar(id=${p.id})}"  class="btn-table-action" title="Editar"><i class="bi bi-pencil"></i></a>
+<!-- ----------------------- start botones formulario ------------------------ -->
+<th:block th:fragment="botonesFormulario(destino)">
+    <hr class="my-3">
+    <div class="d-flex justify-content-end gap-2">
+        <a class="btn panel-control volver-lista" th:href="${destino}">Cancelar</a>
+        <button type="submit" class="btn panel-accion"
+            th:text="*{id == null ? 'Guardar' : 'Guardar cambios'}"></button>
+    </div>
+</th:block>
+<!-- ----------------------- end botones formulario ------------------------ -->
 
-                <button th:if="${esBorrar}" type="button"
-                        class="btn-table-action action-danger"
-                        title="Eliminar"
-                        th:data-modal-url="@{/parcelas/{id}/eliminar(id=${p.id})}"
-                        data-bs-toggle="modal"
-                        data-bs-target="#deleteModal">
-                    <i class="bi bi-trash"></i>
-                </button>
-
-
-
+<!-- ----------------------- start filter nombre 2 tipo ------------------------ -->
+<div th:fragment="filterNombreTipo(ruta, buscar, texto, tipoTexto)" class="my-3 panel-bloque directorio-filtros">
+    <form id="filtros" class="panel-filtros" method="get"
+          th:action="${ruta}" th:data-url-buscar="${buscar}">
+        <div class="row g-2 align-items-end">
+            <div class="col-12 col-sm">
+                <label class="visually-hidden" for="filtro-q">Nombre</label>
+                <div class="campo-buscar">
+                    <i class="bi bi-search" aria-hidden="true"></i>
+                    <input class="form-control" type="search" id="filtro-q" name="q"
+                           th:value="${q}" th:placeholder="${texto}">
+                </div>
             </div>
-        </td>
-    </tr>
+            <div class="col-12 col-sm" th:if="${tipos != null}">
+                <label class="visually-hidden" for="filtro-tipo" th:text="${tipoTexto}"></label>
+                <select class="form-select" id="filtro-tipo" name="tipo">
+                    <option value="TODOS" th:text="${tipoTexto}"></option>
+                    <th:block th:each="opcion : ${tipos}">
+                        <!-- En parcelas usamos el nombre del cultivo. -->
+                        <option th:if="${seccion == 'parcelas'}"
+                                th:value="${opcion.name()}"
+                                th:selected="${opcion.name() == tipo}"
+                                th:text="${opcion.etiqueta}"></option>
 
-
-    <tr th:if="${#lists.isEmpty(lista)}">
-        <td colspan="6" class="text-center py-4 text-muted">
-            No hay recolecciones registradas todavía. <a th:href="@{/parcelas/nueva}" class="fw-bold text-success">Registrar primera parcela</a>.
-        </td>
-    </tr>
-</table>
-<!-- ===================== END TABLE PARCELA ===================== -->
-
-
-
-<!-- START TABLE SENSOR -->
-<table th:fragment="tableSensor(lista,esBorrar)"
-       class="agro-enterprise-table">
-
-    <thead id="theadSensor">
-    <tr>
-        <th>N.º</th>
-        <th>NOMBRE</th>
-        <th>TIPO</th>
-        <th>MODELO</th>
-        <th>ESTADO</th>
-        <th>LATITUD</th>
-        <th>LONGITUD</th>
-        <th>ACCIONES</th>
-    </tr>
-    </thead>
-
-    <tbody>
-
-    <tr th:each="p : ${lista}">
-
-        <td>
-                <span class="parcela-code-badge"
-                      th:text="${p.id}"></span>
-        </td>
-
-        <td>
-            <a th:href="@{/sensors/{id}(id=${p.id})}"
-               class="fw-bold text-decoration-none"
-               style="color:var(--text-heading)"
-               th:text="${p.name}">
-            </a>
-        </td>
-
-        <td th:text="${p.tipo}"></td>
-
-        <td th:text="${p.model}"></td>
-
-        <td th:text="${p.estado}"></td>
-
-        <td th:text="${p.latitud}"></td>
-
-        <td th:text="${p.longitud}"></td>
-
-        <td>
-            <div class="d-inline-flex gap-1">
-
-                <a th:href="@{/sensors/{id}(id=${p.id})}"
-                   class="btn-table-action"
-                   title="Ver detalle">
-                    <i class="bi bi-eye"></i>
-                </a>
-
-                <a th:href="@{/sensors/update/{id}(id=${p.id})}"
-                   class="btn-table-action"
-                   title="Editar">
-                    <i class="bi bi-pencil"></i>
-                </a>
-
-                <button th:if="${esBorrar}"
-                        type="button"
-                        class="btn-table-action action-danger"
-                        title="Eliminar"
-                        th:data-modal-url="@{/sensors/delete/{id}(id=${p.id})}"
-                        data-bs-toggle="modal"
-                        data-bs-target="#deleteModal">
-
-                    <i class="bi bi-trash"></i>
-                </button>
-
+                        <!-- En sensores escribimos pH con la H mayúscula. -->
+                        <option th:if="${seccion == 'sensors'}"
+                                th:value="${opcion.name()}"
+                                th:selected="${opcion.name() == tipo}"
+                                th:text="${opcion.name() == 'PH' ? 'pH' : #strings.capitalize(#strings.toLowerCase(opcion.name()))}"></option>
+                    </th:block>
+                </select>
             </div>
-        </td>
+            <div th:replace="~{:: botonesFiltro(${ruta})}"></div>
+        </div>
+    </form>
+</div>
+<!-- ----------------------- end filter nombre 2 tipo ------------------------ -->
 
-    </tr>
-
-    <tr th:if="${#lists.isEmpty(lista)}">
-        <td colspan="6" class="text-center py-4 text-muted">
-            No hay sensores registrados todavía.
-            <a th:href="@{/sensors/new}"
-               class="fw-bold text-success">
-                Registrar primer sensor
-            </a>.
-        </td>
-    </tr>
-
-    </tbody>
-</table>
-<!-- END TABLE SENSOR -->
-
-
-
-<!-- ===================== START TABLE PRODUCTOS ===================== -->
-<table th:fragment="tableProducto(lista,esBorrar)"
-       class="agro-enterprise-table">
-
-    <thead id="theadProducto">
-    <tr>
-        <th>N.º</th>
-        <th>FECHA</th>
-        <th>PRODUCTO</th>
-        <th>CANTIDAD</th>
-        <th>CALIDAD</th>
-        <th>ACCIONES</th>
-    </tr>
-    </thead>
-
-    <tbody>
-
-    <tr th:each="p : ${lista}">
-
-
-        <td>
-            <a th:href="@{/producciones/{id}(id=${p.id})}"
-               class="fw-bold text-decoration-none parcela-code-badge"
-               th:text="${p.id}">
-            </a>
-        </td>
-
-        <td>
-            <a th:href="@{/producciones/{id}(id=${p.id})}"
-               class="fw-bold text-decoration-none parcela-code-badge"
-               th:text="${p.fechaRecoleccion}">
-            </a>
-        </td>
-
-        <td th:text="${p.producto}"></td>
-
-        <td th:text="${p.cantidadKg} + ' kg'"></td>
-
-        <td th:text="${p.calidad?.etiqueta}"></td>
-
-
-        <td>
-            <div class="d-inline-flex gap-1">
-
-                <a th:href="@{/producciones/{id}(id=${p.id})}"
-                   class="btn-table-action"
-                   title="Ver detalle">
-                    <i class="bi bi-eye"></i>
-                </a>
-
-                <a th:href="@{/producciones/update/{id}(id=${p.id})}"
-                   class="btn-table-action"
-                   title="Editar">
-                    <i class="bi bi-pencil"></i>
-                </a>
-
-                <button th:if="${esBorrar}"
-                        type="button"
-                        class="btn-table-action action-danger"
-                        title="Eliminar"
-                        th:data-modal-url="@{/producciones/delete/{id}(id=${p.id})}"
-                        data-bs-toggle="modal"
-                        data-bs-target="#deleteModal">
-
-                    <i class="bi bi-trash"></i>
-                </button>
-
+<!-- ----------------------- start filter nombre 3 tipo ------------------------ -->
+<div th:fragment="filterNombre3Tipo" class="panel-bloque directorio-filtros">
+    <form id="filtros" class="panel-filtros" method="get"
+          th:action="@{/producciones}" th:data-url-buscar="@{/producciones/buscar}">
+        <div class="row g-2 align-items-end">
+            <div class="col-12 col-sm">
+                <label class="visually-hidden" for="filtro-producto">Producto</label>
+                <select class="form-select" id="filtro-producto" name="producto">
+                    <option value="TODOS">Todos los productos</option>
+                    <option th:each="opcion : ${productos}"
+                            th:value="${opcion.name()}" th:selected="${opcion.name() == producto}"
+                            th:text="${opcion.etiqueta}"></option>
+                </select>
             </div>
-        </td>
+            <div class="col-12 col-sm">
+                <label class="visually-hidden" for="filtro-calidad">Calidad</label>
+                <select class="form-select" id="filtro-calidad" name="calidad">
+                    <option value="TODOS">Todas las calidades</option>
+                    <option th:each="opcion : ${calidades}"
+                            th:value="${opcion.name()}" th:selected="${opcion.name() == calidad}"
+                            th:text="${opcion.etiqueta}"></option>
+                </select>
+            </div>
+            <div th:replace="~{:: botonesFiltro(@{/producciones})}"></div>
+        </div>
+    </form>
+</div>
+<!-- ----------------------- end filter nombre 3 tipo ------------------------ -->
 
-    </tr>
-
-    <tr th:if="${#lists.isEmpty(lista)}">
-        <td colspan="8" class="text-center py-4 text-muted">
-            No hay sensores registrados todavía.
-            <a th:href="@{/producciones/new}"
-               class="fw-bold text-success">
-                Registrar primer Producto
-            </a>.
-        </td>
-    </tr>
-
-    </tbody>
-</table>
-<!-- ===================== END TABLE PRODUCTOS ===================== -->
+<!-- ----------------------- start botones filtro ------------------------ -->
+<div th:fragment="botonesFiltro(ruta)" class="col-auto d-flex gap-2">
+    <button class="btn filtrar" type="submit">
+        <i class="bi bi-funnel" aria-hidden="true"></i> Filtrar
+    </button>
+    <a class="btn panel-control" th:href="${ruta}">
+        <i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i> Limpiar
+    </a>
+</div>
+<!-- ----------------------- end botones filtro ------------------------ -->
 
 
+<!-- ----------------------- start sin resultados ------------------------ -->
+<div th:fragment="sinResultados(lista, ruta)"
+    th:if="${#lists.isEmpty(lista)}" class="estado-vacio" role="status">
+    <i class="bi bi-search" aria-hidden="true"></i>
+    <strong>No hay resultados para estos filtros.</strong>
+    <a class="btn panel-control" th:href="${ruta}">Limpiar filtros</a>
+</div>
+<!-- ----------------------- end sin resultados ------------------------ -->
 
 
-<!-- ===================== START MODAL ELIMINAR ===================== -->
-<div th:fragment="modalEliminar" class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true">
+<!-- ----------------------- start botones tabla ------------------------ -->
+<div th:fragment="botonesTabla(ruta, edit, delete, name)" class="acciones-tabla d-flex justify-content-end align-items-center">
+    <a class="btn panel-control" title="Ver detalle" th:href="${ruta}">
+        <i class="bi bi-eye" aria-hidden="true"></i>
+        <span class="d-md-none">Ver</span>
+    </a>
+    <a class="btn panel-control" title="Editar" th:href="${edit}">
+        <i class="bi bi-pencil" aria-hidden="true"></i>
+        <span class="d-md-none">Editar</span>
+    </a>
+    <button th:replace="~{:: botonEliminar(${delete},${name},false)}"></button>
+</div>
+<!-- ----------------------- end botones tabla ------------------------ -->
+
+
+<!-- ---------------------- start botn eliminar ------------------------ -->
+<button th:fragment="botonEliminar(url, nombre, ficha)" type="button" class="btn panel-control"
+    th:classappend="${ficha} ? 'borrar-ficha'" title="Eliminar"
+    th:data-modal-url="${url}" th:data-nombre="${nombre}">
+    <i class="bi bi-trash3" aria-hidden="true"></i>
+    <span th:classappend="${!ficha} ? 'd-md-none'">Eliminar</span>
+</button>
+<!-- ---------------------- end botn eliminar ------------------------ -->
+
+<!-- --  --------------------- start modal eliminar ------------------------ -->
+<div th:fragment="modalEliminar" class="modal fade" id="deleteModal" tabindex="-1"
+    aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title" id="deleteModalLabel">Confirmar eliminación</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                <h5 class="modal-title" id="deleteModalLabel">
+                    <i class="bi bi-trash3 me-2" aria-hidden="true"></i>
+                    Confirmar eliminación
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
             </div>
             <div class="modal-body">
-                <p>¿Estás seguro de que deseas eliminar ?</p>
+                <p>
+                    ¿Quieres eliminar
+                    <strong id="registroEliminar">este registro</strong>
+                    ?
+                </p>
+                <p class="mt-2">Esta acción no se puede deshacer.</p>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
-                <form id="deleteForm" method="POST" action="">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                    Cancelar
+                </button>
+                <form id="deleteForm" method="POST">
                     <button type="submit" class="btn btn-danger">Eliminar</button>
                 </form>
             </div>
         </div>
     </div>
 </div>
-<!-- ===================== END MODAL ELIMINAR ===================== -->
+<!--  --------------------- end modal eliminar ------------------------ -->
 
-
-
-
-<!-- ===================== START FILTER 3 PARAMETERS ===================== -->
-<div th:fragment="filterNombre3Tipo(tipos,tipos2,link,placeholder)" class="bento-tile span-8 p-4">
-    <form id="filtros"  method="get"  th:data-url-buscar="${link}">
-        <div class="d-flex gap-2 mb-3">
-
-            <select name="producto" class="form-select form-select-sm flex-fill w-50" id="filtroCultivoTablaThymeleaf2" >
-                <option value="TODOS" selected>Todos</option>
-                <option  th:each="tipo1 : ${tipos}" th:value="${tipo1}" th:text="${tipo1}" th:selected="${tipo1?.etiqueta == tipo}"></option>
-            </select>
-
-            <select name="calidad" class="form-select form-select-sm flex-fill w-50" id="filtroCultivoTablaThymeleaf3" >
-                <option value="TODOS" selected>Todos los cultivos</option>
-                <option th:each="tipo2 : ${tipos2}" th:value="${tipo2}" th:text="${tipo2}" th:selected="${tipo != null and tipo2?.etiqueta == tipo}"></option>
-            </select>
-        </div>
-    </form>
-
-    <div class="agro-table-wrapper">
-        <th:block th:insert="~{::#table}"></th:block>
+<!--  --------------------- start mensajes y errores ------------------------ -->
+<div th:fragment="mensaje"
+    th:if="${mensaje != null or mensajeError != null}" class="main-content-inner">
+    <div class="alert alert-dismissible fade show"
+        th:classappend="${mensajeError != null ? 'alert-danger' : 'alert-success'}" role="alert">
+        <i class="bi me-2"
+            th:classappend="${mensajeError != null ? 'bi-exclamation-triangle' : 'bi-check-circle-fill'}"
+            aria-hidden="true"></i>
+        <span th:text="${mensajeError ?: mensaje}"></span>
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
     </div>
-
 </div>
-<!-- ===================== END FILTER 3 PARAMETERS ===================== -->
-
-<!-- ===================== START FILTER 2 PARAMETERS ===================== -->
-<div th:fragment="filterNombreTipo(tipos,link,placeholder)" class="bento-tile span-8 p-4">
-    <form id="filtros"  method="get"  th:data-url-buscar="${link}">
-        <div class="d-flex gap-2 mb-3">
-            <div class="position-relative flex-fill w-50" >
-                <i class="bi bi-search position-absolute ms-3 top-50 translate-middle-y text-muted"></i>
-                <input name="q" th:value="${q}" type="text" class="form-control form-control-sm ps-5" id="filtroTablaParcelas" th:placeholder="${placeholder}">
-            </div>
-            <select name="tipo" class="form-select form-select-sm flex-fill w-50" id="filtroCultivoTablaThymeleaf" >
-                <option value="TODOS" selected>Todos los cultivos</option>
-                <option th:each="tipo1 : ${tipos}" th:value="${tipo1}" th:text="${tipo1}" th:selected="${tipo != null and tipo1.toString() == tipo}"></option>
-            </select>
-        </div>
-    </form>
-
-    <div class="agro-table-wrapper">
-        <th:block th:insert="~{::#table}"></th:block>
-    </div>
-
-</div>
-<!-- ===================== END FILTER 2 PARAMETERS ===================== -->
+<!--  --------------------- end mensajes y errores ------------------------ -->
 
 
-<div th:fragment="errorCard(code, title, message, iconClass)"
-     class="d-flex align-items-center justify-content-center min-vh-100 p-4">
+<!-- ----------------------- start pages errors ------------------------ -->
+<section th:fragment="errorServidor(codigo, path)" class="panel-bloque estado-error">
+    <svg aria-hidden="true" class="ilustracion" fill="none" viewBox="0 0 280 180">
+        <path d="M16 144 C 68 122, 118 154, 178 132 C 218 118, 248 134, 266 124" stroke="var(--borde)" stroke-width="1.2"></path>
+        <path d="M16 160 C 74 140, 124 168, 184 148 C 224 134, 250 148, 266 140" stroke="var(--borde)" stroke-opacity="0.65" stroke-width="1.2"></path>
+        <path d="M62 48 L128 32 L182 54 L218 38 L218 106 L160 124 L98 108 L62 120 Z" stroke="var(--menta)" stroke-dasharray="5 5" stroke-opacity="0.45" stroke-width="1.4"></path>
+        <circle cx="62" cy="48" fill="var(--panel)" r="3.5" stroke="var(--menta)" stroke-width="1.5"></circle>
+        <circle cx="128" cy="32" fill="var(--panel)" r="3.5" stroke="var(--menta)" stroke-width="1.5"></circle>
+        <circle cx="218" cy="38" fill="var(--panel)" r="3.5" stroke="var(--menta)" stroke-width="1.5"></circle>
+        <circle cx="160" cy="124" fill="var(--panel)" r="3.5" stroke="var(--menta)" stroke-width="1.5"></circle>
+        <circle cx="140" cy="78" r="28" stroke="var(--menta)" stroke-opacity="0.25" stroke-width="1.2"></circle>
+        <circle cx="140" cy="78" r="19" stroke="var(--menta)" stroke-dasharray="3 3" stroke-opacity="0.45" stroke-width="1.2"></circle>
+        <path d="M140 56c-8.3 0-15 6.7-15 15 0 10.5 15 26 15 26s15-15.5 15-26c0-8.3-6.7-15-15-15z" fill="var(--panel)" stroke="var(--menta)" stroke-width="1.75"></path>
+        <path d="M137.5 68.5a3 3 0 0 1 5.2 2c0 2-2.7 2.4-2.7 4.3" stroke="var(--menta)" stroke-linecap="round" stroke-width="1.75"></path>
+        <circle cx="140" cy="79" fill="var(--menta)" r="1.2"></circle>
+    </svg>
+    <strong th:text="|Error ${codigo}|"></strong>
+    <h1 th:switch="${codigo}">
+        <span th:case="404">Página no encontrada</span>
+        <span th:case="501">Función no implementada</span>
+        <span th:case="502">Error de conexión</span>
+        <span th:case="503">Servicio no disponible</span>
+        <span th:case="504">Tiempo de espera agotado</span>
+        <span th:case="*">Error del servidor</span>
+    </h1>
+    <p th:if="${path != null}">Dirección solicitada: <code th:text="${path}"></code></p>
+    <p th:switch="${codigo}">
+        <span th:case="404">La parcela o sección que buscas no está disponible en este enlace o ha cambiado de ubicación.</span>
+        <span th:case="501">La función solicitada no está disponible en el servidor.</span>
+        <span th:case="502">El servidor recibió una respuesta no válida al completar la solicitud.</span>
+        <span th:case="503">El servicio no está disponible en este momento. Inténtalo de nuevo más tarde.</span>
+        <span th:case="504">El servidor tardó demasiado en responder. Inténtalo de nuevo más tarde.</span>
+        <span th:case="*">No hemos podido completar la solicitud en este momento. Inténtalo de nuevo en unos instantes o regresa al panel principal.</span>
+    </p>
+    <a class="btn panel-accion" th:href="@{/}"><i class="bi bi-grid" aria-hidden="true"></i>Volver al panel</a>
+</section>
 
-    <div class="bento-tile p-5 text-center" style="max-width: 520px; width: 100%;">
-
-        <div class="tile-icon ic-verde mx-auto mb-3" style="width: 64px; height: 64px; font-size: 1.8rem;">
-            <i th:class="${iconClass}"> </i>
-        </div>
-
-        <h1 class="display-1 fw-bold mb-2" style="color: var(--text-heading);"  th:text="${code}">404</h1>
-
-        <h3 class="tile-title mb-3" th:text="${title}">Página no encontrada</h3>
-
-        <p class="text-muted mb-4" th:text="${message}">
-            Lo sentimos, el recurso que buscas no existe o ha sido movido.
-        </p>
-
-        <div class="d-flex justify-content-center gap-2">
-            <button type="button" onclick="history.back()" class="btn btn-agro-outline">
-                <i class="bi bi-arrow-left me-1"></i> Volver atrás
-            </button>
-            <a th:href="@{/}" class="btn btn-success">
-                <i class="bi bi-house-door me-1"></i> Ir al inicio
+<main th:fragment="errorCard(tituloError)" class="main-content">
+    <div class="main-content-inner">
+        <section class="panel-bloque estado-error text-center">
+            <i class="bi bi-exclamation-triangle display-3" aria-hidden="true"></i>
+            <strong th:text="|Error ${status ?: '500'}|"></strong>
+            <h1 th:text="${tituloError}">No se pudo completar la solicitud</h1>
+            <p>
+                No hemos podido completar la solicitud en este momento. Inténtalo de nuevo en unos instantes o regresa al panel principal.
+            </p>
+            <a class="btn panel-accion" th:href="@{/}">
+                <i class="bi bi-grid" aria-hidden="true"></i>
+                Volver al panel
             </a>
-        </div>
+        </section>
     </div>
+</main>
+<!-- ----------------------- end pages errors ------------------------ -->
 
 
+<!-- ----------------------- start tarjetas ------------------------ -->
+<div th:fragment="tarjetaStyle1(nombre, cantidad, icono, unidad)" class="d-flex">
+    <dt>
+        <i class="bi" th:classappend="${icono}" aria-hidden="true"></i>
+        <span th:text="${nombre}"></span>
+    </dt>
+    <dd>
+        <strong th:text="${cantidad}"></strong>
+        <small th:unless="${#strings.isEmpty(unidad)}" th:text="${unidad}"></small>
+    </dd>
+</div>
+<!-- ----------------------- end tarjetas ------------------------ -->
 
+<!-- ----------------------- start badge de cultivo ------------------------ -->
+<div th:fragment="badgeCultivo(tipo)" class="badge rounded-pill calidad-panel">
+    <i class="bi bi-flower2" aria-hidden="true"></i>
+    <span th:text="${tipo?.etiqueta ?: 'Sin especificar'}"></span>
+</div>
+<!-- ----------------------- end badge de cultivo ------------------------ -->
+
+<!-- ----------------------- start badge de calidad ------------------------ -->
+<div th:fragment="badgeCalidad(grado)" th:switch="${grado?.name()}">
+
+    <span th:case="'EXTRA'" class="badge calidad-panel calidad-panel--extra">
+        <i class="bi bi-star-fill" aria-hidden="true"></i>
+        Extra
+    </span>
+
+    <span th:case="'PRIMERA'" class="badge calidad-panel calidad-panel--primera">
+        <i class="bi bi-star-half" aria-hidden="true"></i>
+        Primera
+    </span>
+
+    <span th:case="'SEGUNDA'" class="badge calidad-panel calidad-panel--segunda">
+        <i class="bi bi-star" aria-hidden="true"></i>
+        Segunda
+    </span>
+
+    <span th:case="*" class="badge calidad-panel">
+        <i class="bi bi-dash-circle" aria-hidden="true"></i>
+        Sin calidad
+    </span>
+
+</div>
+<!-- ----------------------- end badge de calidad ------------------------ -->
+
+<!-- ----------------------- start icono de producto ------------------------ -->
+<div th:fragment="iconoProducto(producto)" th:switch="${producto?.name()}" class="cultivo">
+
+    <span th:case="'ALMENDRA'">
+        <svg aria-hidden="true" class="icono" fill="none" stroke="currentColor"
+            stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24">
+            <path d="M12 3c-4 3-6 7-6 11a6 6 0 0 0 12 0c0-4-2-8-6-11z"></path>
+            <path d="M12 8v9" opacity="0.5"></path>
+        </svg>
+    </span>
+
+    <span th:case="'PISTACHO'">
+        <svg aria-hidden="true" class="icono" fill="none" stroke="currentColor"
+            stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24">
+            <ellipse cx="12" cy="12" rx="5.5" ry="8"></ellipse>
+            <path d="M12 4v16"></path>
+        </svg>
+    </span>
+
+    <span th:case="'UVA'">
+        <svg aria-hidden="true" class="icono" fill="none" stroke="currentColor"
+            stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24">
+            <path d="M12 3v3"></path>
+            <circle cx="9.5" cy="9.5" r="2.2"></circle>
+            <circle cx="14.5" cy="9.5" r="2.2"></circle>
+            <circle cx="12" cy="13.5" r="2.2"></circle>
+            <circle cx="9.5" cy="17.5" r="2"></circle>
+            <circle cx="14.5" cy="17.5" r="2"></circle>
+        </svg>
+    </span>
+
+    <span th:case="'PIMIENTO'">
+        <svg aria-hidden="true" class="icono" fill="none" stroke="currentColor"
+            stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24">
+            <path d="M12 4c1.5 0 2.5 1 2.5 2.5"></path>
+            <path d="M7 9c0-2 2-3 5-3s5 1 5 3c0 5-1.5 10-5 11-3.5-1-5-6-5-11z"></path>
+        </svg>
+    </span>
+
+    <i th:case="*" class="bi bi-flower2"></i>
+</div>
+<!-- ----------------------- end icono de producto ------------------------ -->
+
+</body>
 </html>

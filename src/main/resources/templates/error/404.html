@@ -1,54 +1,7 @@
 <!DOCTYPE html>
-<html lang="es" xmlns:th="http://www.thymeleaf.org">
-<!-- ===================== START HEAD ===================== -->
-<head th:replace="~{fragmentos/base :: head('Parcelas')}"></head>
-<!-- ===================== END HEAD ===================== -->
-
-<!-- ===================== START BODY ===================== -->
-<body>
-
-
-<!-- ===================== START SIDEBAR ===================== -->
-<aside th:replace="~{fragmentos/base :: sidebar('parcelas')}"></aside>
-
-<!-- ===================== END SIDEBAR ===================== -->
-
-
-<!-- ===================== START HEADER ===================== -->
-<header th:replace="~{fragmentos/base :: barraSuperior( 'Parcelas')}"></header>
-<!-- ===================== END HEADER ===================== -->
-
-
-<!-- ===================== START MAIN ===================== -->
-<main class="main-content">
-    <div class="main-content-inner row">
-
-       <div class="bento-subbox" >
-
-           <th:block  th:replace="~{fragmentos/comunes :: headerPanel('404', 'Página no encontrada')}">
-
-               <div id="body" class="d-flex flex-wrap gap-2">
-                   <a  th:href="@{/}" class="btn btn-agro-outline btn-sm">
-                       <i class="bi bi-arrow-left me-1"></i>Volver al inicio
-                   </a>
-
-               </div>
-
-           </th:block>
-        </div>
-
-    </div>
-
-</main>
-<!-- ===================== END MAIN ===================== -->
-
-
-<!-- ===================== START FOOTER ===================== -->
-<footer th:replace="~{fragmentos/base :: footer}" class="agro-footer-enterprise">
-</footer>
-<!-- ===================== END FOOTER ===================== -->
-
-<th:block th:replace="~{fragmentos/base :: scripts}"></th:block>
-</body>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragmentos/base :: pagina(|Error ${status ?: 404}|, '', ~{::contenido})}">
+<th:block th:fragment="contenido">
+    <th:block th:replace="~{fragmentos/comunes :: errorServidor(${status ?: 404}, ${path})}"></th:block>
+</th:block>
 </html>
-

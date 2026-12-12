@@ -1,78 +1,84 @@
 <!DOCTYPE html>
-<html lang="es" xmlns:th="http://www.thymeleaf.org">
-<!-- ===================== START HEAD ===================== -->
-<head th:replace="~{fragmentos/base :: head('Parcelas')}"></head>
-<!-- ===================== END HEAD ===================== -->
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragmentos/base :: pagina('Parcelas', 'parcelas', ~{::contenido})}">
+<th:block th:fragment="contenido">
 
-<!-- ===================== START BODY ===================== -->
-<body>
+    <section th:with="superficie=${(#aggregates.sum(parcelas.![superficie]) ?: 0)}">
 
-
-<!-- ===================== START SIDEBAR ===================== -->
-<aside th:replace="~{fragmentos/base :: sidebar('parcelas')}"></aside>
-
-<!-- ===================== END SIDEBAR ===================== -->
+        <div  th:replace="~{fragmentos/comunes :: headerPanel('Parcelas','/parcelas/nueva','Nueva parcela')}"></div>
 
 
-<!-- ===================== START HEADER ===================== -->
-<header th:replace="~{fragmentos/base :: barraSuperior( 'Parcelas')}"></header>
-<!-- ===================== END HEADER ===================== -->
-
-
-<!-- ===================== START MAIN ===================== -->
-<main class="main-content">
-    <!-- ===================== START MODAL ELIMINAR ===================== -->
-    <th:block th:replace="~{fragmentos/comunes :: modalEliminar}"></th:block>
-    <!-- ===================== END MODAL ELIMINAR ===================== -->
-
-    <th:block th:replace="~{fragmentos/comunes :: mensaje('success')}"></th:block>
-
-
-    <div class="main-content-inner">
-
-        <th:block  th:replace="~{fragmentos/comunes :: headerPanel('Parcelas', 'Gestión de las parcelas')}">
-
-            <div id="body" class="d-flex flex-wrap gap-2">
-                <a th:href="@{/parcelas/nueva}" class="btn btn-agro-outline btn-sm">
-                    <i class="bi bi-plus-lg me-1"></i>Nueva Parcela
-                </a>
-
-            </div>
-
-        </th:block>
-
-
-        <div class="mb-4" th:with="total=${#aggregates.sum(parcelas.![superficie])}">
-            <! -- ===================== START TARJETAS ===================== -->
-            <div  th:replace="~{fragmentos/comunes :: tarjetaStyle2('Total', ${#numbers.formatDecimal(total, 1, 'POINT', 2, 'COMMA')} + ' ha', 'bi bi-geo-alt', 'verde', 'Total de parcelas en el sistema')}"></div>
-            <!-- ===================== END TARJETAS ===================== -->
+        <div class="panel-datos my-3">
+            <dl class="metricas">
+                <div th:replace="~{fragmentos/comunes :: tarjetaStyle1('Superficie total',${#numbers.formatDecimal(superficie,1,'POINT',2,'COMMA')},'bi-bounding-box','ha')}"></div>
+            </dl>
         </div>
 
+        <div th:replace="~{fragmentos/comunes :: filterNombreTipo(@{/parcelas}, @{/parcelas/buscar}, 'Buscar por nombre…', 'Todos los cultivos')}"></div>
 
-        <div th:replace="~{fragmentos/comunes :: filterNombreTipo(${tipos},@{/parcelas/buscar},'Filtrar por nombre, ubicación o cultivo...')}">
-            <div id="table">
-                <div id="resultados">
+        <div id="resultados">
 
-                    <div th:fragment="tablaParcelas(lista,esBorrar)" class="agro-enterprise-table">
-                        <table th:replace="~{fragmentos/comunes :: tableParcela(${parcelas},true)}"></table>
+            <div th:fragment="tablaParcelas"  class="panel-resultados">
+
+                <div class="panel-bloque directorio-registros">
+                    <div class="bloque-cabecera">
+                        <h2 id="directorio-titulo" class="titulo-widget"><i class="bi bi-map" aria-hidden="true"></i> Directorio de parcelas</h2>
                     </div>
 
+                    <div th:replace="~{fragmentos/comunes :: sinResultados(${parcelas},@{/parcelas})}"></div>
+
+                    <div th:unless="${#lists.isEmpty(parcelas)}" class="table-responsive tabla-panel">
+
+                        <table class="table align-middle">
+                            <caption class="visually-hidden">Directorio de parcelas</caption>
+                            <thead>
+                            <tr>
+
+                                <th class="numero-fila" scope="col">N.º</th>
+                                <th scope="col">Nombre</th>
+                                <th scope="col">Ubicación</th>
+                                <th scope="col">Cultivo</th>
+                                <th scope="col" class="text-md-end">Superficie</th>
+                                <th scope="col" class="text-end">Acciones</th>
+
+                            </tr>
+                            </thead>
+
+                            <tbody>
+
+                            <tr th:each="r, estado : ${parcelas}">
+
+                                <td class="numero-fila" th:text="${estado.count}"></td>
+
+                                <td class="registro-titulo" th:data-numero="${estado.count}">
+
+                                    <a th:href="@{/parcelas/{id}(id=${r.id})}">
+
+                                        <i class="bi bi-map" aria-hidden="true"></i>
+                                        <span th:text="${r.nombre}"></span>
+
+                                    </a>
+
+                                </td>
+                                <td  th:text="${r.ubicacion}"></td>
+                                <td >
+                                    <span th:replace="~{fragmentos/comunes :: badgeCultivo(${r.tipoCultivo})}"></span>
+                                </td>
+                                <td  class="medida text-md-end" th:text="|${#numbers.formatDecimal(r.superficie,1,'POINT',2,'COMMA')} ha|"></td>
+                                <td class="text-end">
+                                    <div th:replace="~{fragmentos/comunes :: botonesTabla(@{/parcelas/{id}(id=${r.id})},@{/parcelas/{id}/editar(id=${r.id})},@{/parcelas/{id}/eliminar(id=${r.id})}, ${r.nombre})}">
+                                    </div>
+                                </td>
+
+                            </tr>
+
+                            </tbody>
+                        </table>
+                    </div>
                 </div>
             </div>
         </div>
+    </section>
 
-
-    </div>
-
-</main>
-<!-- ===================== END MAIN ===================== -->
-
-
-<!-- ===================== START FOOTER ===================== -->
-<footer th:replace="~{fragmentos/base :: footer}" class="agro-footer-enterprise">
-</footer>
-<!-- ===================== END FOOTER ===================== -->
-
-<th:block th:replace="~{fragmentos/base :: scripts}"></th:block>
-</body>
+</th:block>
 </html>

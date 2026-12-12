@@ -1,130 +1,1215 @@
-
-@media (max-width: 1399.98px) {
-    .footer-main-grid {
-        grid-template-columns: 1.4fr 1fr 1fr 1fr;
-    }
-    .footer-support-col {
-        grid-column: span 4;
-    }
-}
-
-@media (max-width: 1279.98px) {
-    .span-3 { grid-column: span 6; }
-    .span-4 { grid-column: span 6; }
-    .span-5 { grid-column: span 12; }
-    .span-7 { grid-column: span 12; }
-    .span-8 { grid-column: span 12; }
-    .row-span-2 { grid-row: span 1; }
-}
-
 @media (max-width: 991.98px) {
-    :root {
-        --header-h: 64px;
-        --page-pad-x: var(--space-5);
-        --page-pad-y: var(--space-5);
-        --footer-pad-x: var(--space-5);
-        --footer-pad-y: var(--space-6);
-    }
-
-    .agro-navbar,
-    body.sidebar-collapsed .agro-navbar {
-        left: 0 !important;
-        width: 100% !important;
-        padding: 0 var(--space-4);
+    body:has(.sidebar.show) {
+        overflow: hidden
     }
 
     .sidebar {
-        top: 0;
-        left: 0;
-        bottom: 0;
-        height: 100vh;
-        width: var(--sidebar-w) !important;
-        transform: translateX(-105%);
-        box-shadow: 10px 0 36px rgba(20, 40, 80, 0.24);
+        box-shadow: 16px 0 52px #0005
     }
 
-    .sidebar.show {
-        transform: translateX(0);
-    }
-
-    body.sidebar-collapsed .sidebar-brand-text,
-    body.sidebar-collapsed .nav-group-title,
-    body.sidebar-collapsed .sidebar .nav-link .nav-label,
-    body.sidebar-collapsed .sidebar-demo-text {
-        display: inline-block !important;
-    }
-
-    body.sidebar-collapsed .sidebar .nav-link {
-        justify-content: flex-start;
-        padding: var(--space-2) var(--space-3);
-    }
-
-    .main-content,
-    body.sidebar-collapsed .main-content,
-    .agro-footer-enterprise,
-    body.sidebar-collapsed .agro-footer-enterprise {
-        margin-left: 0 !important;
-        width: 100% !important;
-    }
-
-    .footer-main-grid {
-        grid-template-columns: 1fr 1fr;
-        gap: var(--space-6);
-    }
-    .footer-support-col {
-        grid-column: span 2;
-    }
-
-    .sidebar-backdrop {
-        display: none;
-        position: fixed;
-        inset: 0;
-        background: rgba(11, 17, 22, 0.56);
-        backdrop-filter: blur(2px);
-        z-index: 1040;
-    }
-
-    .sidebar-backdrop.show {
-        display: block;
+    .agro-panel :is(#sidebarToggle,#cerrarMenu,#modeDark) {
+        min-height: 44px;
+        width: 44px
     }
 }
 
 @media (max-width: 767.98px) {
-    :root {
-        --header-h: 60px;
-        --bento-gap: var(--space-4);
-        --page-pad-x: var(--space-4);
-        --page-pad-y: var(--space-4);
-        --tile-pad: var(--space-5);
-        --footer-pad-x: var(--space-4);
-        --footer-pad-y: var(--space-5);
-        --fs-3xl: 1.4rem;
-        --fs-4xl: 1.85rem;
+    .panel-cabecera {
+        position: static
     }
 
-    .bento-mosaic {
-        grid-template-columns: 1fr;
+    .barra-superior .titulo-inicio {
+        font-size: clamp(14px, 4vw, 18px);
+        line-height: 1.15
     }
 
-    .span-3, .span-4, .span-5, .span-6, .span-7, .span-8, .span-12 {
-        grid-column: span 1;
+    .barra-superior {
+        gap: 8px;
+        min-height: 62px;
+        padding-block: 9px
     }
 
-    .bento-tile {
-        border-radius: var(--radius-lg);
+    .barra-superior #atajos {
+        min-height: 44px
     }
 
-    .footer-main-grid {
-        grid-template-columns: 1fr;
-        gap: var(--space-5);
-    }
-    .footer-support-col {
-        grid-column: span 1;
+    #nombrePerfil, .inicio-barra i {
+        display: none
     }
 
-    .footer-legal-bar {
+    .abrir-perfil {
+        padding-left: 8px
+    }
+
+    .panel-cabecera .acciones-ficha, .panel-cabecera .acciones-form {
+        flex: 1 0 100%;
+        justify-content: space-between
+    }
+
+    .acciones-ficha a {
+        flex: 1;
+        min-height: 44px
+    }
+
+    .acciones-form small {
+        line-height: 1.4
+    }
+
+    .panel-cabecera > .panel-accion, .panel-cabecera > small:not(.pildora) {
+        order: 2
+    }
+
+    .panel-cabecera h1 small {
+        margin-top: 5px
+    }
+
+    .panel-cabecera .ruta {
+        overflow-wrap: anywhere
+    }
+
+    .pie-resultados .panel-control {
+        min-height: 42px
+    }
+}
+
+/* Navegación compacta y diseño táctil */
+@media (min-width: 992px) {
+    /* En el ordenador solo ocultamos los textos. Los enlaces siguen disponibles. */
+    body.sidebar-collapsed {
+        --ancho: 76px
+    }
+
+    .sidebar-collapsed .sidebar {
+        padding-inline: 12px
+    }
+
+    .sidebar-collapsed .sidebar :is(.marca span,.menu-panel span,.campana) {
+        display: none
+    }
+
+    .sidebar-collapsed .marca, .sidebar-collapsed .menu-panel a {
+        justify-content: center;
+        padding-inline: 0
+    }
+
+    .sidebar-collapsed .menu-panel a {
+        min-height: 48px
+    }
+
+    .sidebar .menu-panel a, .sidebar .marca a {
+        white-space: nowrap
+    }
+
+    .sidebar {
+        overflow-x: hidden
+    }
+}
+
+@media (max-width: 1360px) {
+    .directorio-registros :is(td,th) {
+        padding-inline: 8px;
+        font-size: 13px
+    }
+
+    .directorio-registros th {
+        font-size: 12px
+    }
+
+    .agro-panel {
+        --relleno: 16px
+    }
+}
+
+@media (max-width: 1220px) {
+    .main-content-inner:has(#resultados) {
+        grid-template-columns:minmax(0, 1fr)
+    }
+
+    .panel-datos {
+        padding: 16px
+    }
+
+    .resumen-inicio {
+        flex-wrap: wrap
+    }
+
+}
+
+@media (max-width: 991.98px) {
+    .agro-panel {
+        padding: 0
+    }
+
+    .sidebar:not(.show) {
+        display: none
+    }
+
+    .sidebar-backdrop.show {
+        position: fixed;
+        inset: 0;
+        background: #030814b0;
+        z-index: 1030
+    }
+}
+
+@media (max-width: 767.98px) {
+    .panel-cabecera {
+        padding-block: 12px;
+        gap: 10px;
+        flex-wrap: wrap
+    }
+
+    .panel-cabecera h1 {
+        font-size: 21px
+    }
+
+    .panel-cabecera > div {
+        flex: 1;
+        min-width: 0
+    }
+
+    .panel-cabecera > small:not(.pildora) {
+        flex-basis: 100%
+    }
+
+    .inicio-recientes .registro-titulo a::after {
+        display: none
+    }
+
+    .inicio-recientes .campo-buscar {
+        order: 3;
+        flex: 0 0 100%
+    }
+
+    .inicio-recientes .bloque-cabecera > a {
+        margin-left: auto
+    }
+
+    #resultados .metricas > div {
+        flex-wrap: wrap;
+        gap: 4px 10px
+    }
+
+    #resultados .metricas dd {
+        white-space: nowrap;
+        font-size: 16px
+    }
+
+    #resultados .metricas dd small {
+        font-size: 14px
+    }
+
+    #resultados .metricas dt {
+        font-size: 10px;
+        letter-spacing: .04em
+    }
+
+    .panel-datos:not(.resumen-inicio) .metricas dd {
+        margin-left: auto
+    }
+
+    #resultados .metricas > div {
+        display: grid;
+        grid-template-columns:minmax(0, 1fr) auto;
+        min-height: 46px
+    }
+
+    #resultados .metricas dt {
+        line-height: 1.35;
+        overflow-wrap: anywhere
+    }
+
+    #resultados .metricas dd {
+        font-size: clamp(14px, 4vw, 16px)
+    }
+
+    .tabla-panel tbody td:last-child {
+        padding-right: 0
+    }
+
+    .pie-resultados nav {
+        flex-wrap: wrap;
+        max-width: 100%
+    }
+
+    .tabla-panel td:nth-child(odd):not(.registro-titulo) {
+        overflow-wrap: anywhere
+    }
+
+    .directorio-registros .tabla-panel td {
+        min-width: 0
+    }
+
+    .tabla-panel tbody tr:not([hidden]) {
+        grid-template-columns:minmax(0, 1fr) minmax(0, auto)
+    }
+
+    .tabla-panel tbody tr:has([data-etiqueta="Código"]) td[data-etiqueta="Nombre"] {
+        grid-column: 1/-1
+    }
+
+    .tabla-panel tbody td[data-etiqueta="Instalación"] {
+        grid-column: 1/-1
+    }
+
+    .tabla-panel tbody td[data-etiqueta="Instalación"]::before {
+        content: "Instalación · "
+    }
+
+    .tabla-panel tbody td[data-etiqueta="Calidad"] {
+        text-align: right
+    }
+
+    .panel-cabecera > .panel-accion {
+        min-height: 44px
+    }
+
+    .metricas {
+        flex-wrap: wrap;
+        gap: 8px
+    }
+
+    .metricas > div {
+        flex: 1 1 100%;
+        min-width: 0;
+        padding: 9px 12px 9px 48px;
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between
+    }
+
+    .metricas dd {
+        font-size: 18px
+    }
+
+    .metricas dt :is(i,svg) {
+        width: 28px;
+        height: 28px;
+        left: 10px;
+        padding: 4px;
+        font-size: 15px
+    }
+
+    .resumen-inicio dd {
+        font-size: 14px
+    }
+
+    .panel-filtros .col-sm {
+        flex: 1 1 100%
+    }
+
+    .panel-filtros .col-auto {
+        width: 100%
+    }
+
+    .panel-filtros .btn, .panel-filtros .panel-control {
+        flex: 1
+    }
+
+    .bloque-cabecera, .pie-resultados {
+        padding: 14px;
+        gap: 10px
+    }
+
+    .tabla-panel thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%)
+    }
+
+    .inicio-recientes .form-control {
+        order: 3;
+        width: 100%
+    }
+
+    .inicio-recientes .bloque-cabecera a {
+        margin-left: auto
+    }
+
+    .tabla-panel .table, .tabla-panel tbody {
+        display: block
+    }
+
+    .tabla-panel tr:not([hidden]) {
+        display: grid;
+        grid-template-columns:1fr auto;
+        align-items: center;
+        padding: 12px 14px;
+        gap: 7px;
+        border-top: 1px solid var(--linea)
+    }
+
+    .tabla-panel tbody td {
+        border: 0;
+        padding: 0;
+        font-size: 12px;
+        color: var(--suave);
+        overflow-wrap: anywhere
+    }
+
+    .tabla-panel .registro-titulo {
+        grid-row: 1;
+        grid-column: 1
+    }
+
+    .tabla-panel .medida {
+        grid-row: 1;
+        grid-column: 2;
+        color: var(--texto)
+    }
+
+    .tabla-panel td:last-child:has(.acciones-tabla) {
+        grid-column: 1/-1
+    }
+
+    .agro-panel .acciones-tabla .panel-control {
+        min-height: 44px;
+        min-width: 44px
+    }
+
+    .ficha {
+        grid-template-columns:minmax(0, 1fr);
+        margin: 0
+    }
+
+    .ficha section, .edicion-campos, .estado-error {
+        padding: 18px
+    }
+
+    .ficha figure {
+        border-left: 0;
+        border-top: 1px solid var(--linea)
+    }
+
+    .edicion form > .d-flex {
+        flex-wrap: wrap
+    }
+
+    .agro-panel .edicion {
+        margin: 0 auto;
+        width: 100%
+    }
+}
+
+/* Alineación entre el encabezado, las tarjetas y el pie */
+.barra-superior, .panel-cabecera, .footer-legal-bar {
+    padding-inline: max(var(--margen), (100% - var(--contenido)) / 2);
+}
+
+.agro-panel .panel-bloque {
+    overflow-wrap: anywhere
+}
+
+.agro-panel .titulo-widget {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700
+}
+
+.titulo-widget .bi {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 32px;
+    height: 32px;
+    margin: 0;
+    border-radius: var(--control);
+    background: color-mix(in srgb, var(--menta) 10%, var(--panel))
+}
+
+.pie-resultados {
+    background: var(--franja);
+    border-radius: 0 0 var(--radio) var(--radio);
+    font-size: 13px
+}
+
+.pie-resultados nav:not([hidden]) {
+    display: flex
+}
+
+.pie-resultados button:disabled {
+    pointer-events: none
+}
+
+.agro-panel .pie-resultados [aria-current="page"] {
+    background: var(--accion);
+    color: var(--tinta);
+    border-color: var(--accion)
+}
+
+.agro-panel .acciones-tabla button:hover {
+    background: color-mix(in srgb, var(--rojo) 9%, var(--panel))
+}
+
+.agro-panel .medida {
+    font-weight: 600
+}
+
+.agro-panel .panel-control:focus-visible, .agro-panel .panel-accion:focus-visible {
+    outline-offset: 2px
+}
+
+.agro-panel .form-control:disabled {
+    background: var(--alto);
+    color: var(--suave)
+}
+
+.agro-panel .alert {
+    border-radius: var(--control);
+    margin-bottom: 0
+}
+
+.edicion form > .alert {
+    margin-bottom: var(--espacio)
+}
+
+.agro-panel .detalle-parcela {
+    padding: 14px 16px;
+    border-radius: var(--control);
+    background: var(--franja);
+    border: 1px solid var(--linea)
+}
+
+a.detalle-parcela:hover {
+    border-color: var(--menta)
+}
+
+.agro-panel .edicion hr {
+    border-color: var(--linea);
+    opacity: 1
+}
+
+.edicion .grupo-formulario {
+    margin-top: var(--bs-gutter-y);
+    color: var(--menta);
+    font-size: 15px;
+    font-weight: 600
+}
+
+.edicion .grupo-formulario:not(:first-child) {
+    border-top: 1px solid var(--linea);
+    padding-top: 16px
+}
+
+.agro-panel .input-group-text {
+    background: var(--franja)
+}
+
+.agro-panel .modal-content {
+    border-color: var(--linea)
+}
+
+.agro-panel .modal-footer {
+    background: var(--franja)
+}
+
+.agro-panel .modal-footer .btn {
+    min-height: 42px;
+    border-radius: var(--control)
+}
+
+@media (min-width: 768px) {
+    .tabla-panel tr > :first-child {
+        padding-left: var(--relleno)
+    }
+
+    .tabla-panel tr > :last-child {
+        padding-right: var(--relleno)
+    }
+
+    .registro-titulo a {
+        min-height: 34px
+    }
+}
+
+@media (max-width: 991.98px) {
+    .agro-panel {
+        --margen: 16px
+    }
+}
+
+@media (max-width: 767.98px) {
+    .agro-panel {
+        --espacio: 14px;
+        --relleno: 16px;
+        --margen: 12px;
+        --radio: 14px
+    }
+
+    .main-content {
+        padding: var(--espacio) var(--margen)
+    }
+
+    .agro-panel .acciones-tabla {
+        gap: 10px;
+        margin-top: 6px
+    }
+
+    .agro-panel .acciones-tabla .panel-control {
+        flex: 1;
+        background: var(--franja);
+        font-size: 13px
+    }
+
+    .agro-panel .acciones-tabla button.panel-control {
+        color: var(--rojo)
+    }
+
+    .tabla-panel tr:not([hidden]) {
+        padding: 14px var(--relleno);
+        gap: 8px
+    }
+
+    .tabla-panel tbody td {
+        font-size: 13px
+    }
+
+    .tabla-panel tbody td[data-etiqueta="Parcela"] {
+        overflow-wrap: anywhere
+    }
+
+    .tabla-panel tbody td[data-etiqueta="Parcela"]:not(:empty)::before {
+        content: "Parcela · ";
+        color: var(--suave)
+    }
+
+    .tabla-panel tbody tr:has([data-etiqueta="Código"]) td[data-etiqueta="Parcela"] {
+        grid-column: 1/-1
+    }
+
+    .registro-titulo a {
+        font-size: 15px
+    }
+
+    .panel-filtros, .bloque-cabecera, .pie-resultados, .ficha section, .edicion-campos {
+        padding: var(--relleno)
+    }
+
+    .edicion .row {
+        --bs-gutter-y: 16px
+    }
+
+    .agro-panel :is(.form-control,.form-select) {
+        font-size: 16px;
+        min-height: var(--alto-control)
+    }
+
+    .panel-filtros .col-auto > * {
+        min-height: var(--alto-control)
+    }
+
+    .ficha .ilustracion, .estado-error .ilustracion {
+        max-height: 180px
+    }
+
+    .ficha .producto-grande {
+        max-width: 168px
+    }
+
+    .ficha figure {
+        padding: 16px;
+        gap: 8px
+    }
+
+    .ficha-panel > div {
+        padding: 10px 0
+    }
+
+    .ficha-panel dd {
+        max-width: 57%
+    }
+
+    .edicion .opciones-calidad {
+        gap: 4px 12px
+    }
+
+    .opciones-calidad > div {
+        min-height: 44px
+    }
+
+    .agro-panel .pie-resultados .panel-control {
+        min-width: 40px;
+        min-height: 42px
+    }
+
+    .pie-resultados nav {
+        width: 100%;
+        justify-content: center
+    }
+
+    .edicion form > .d-flex > * {
+        flex: 1;
+        min-height: 44px
+    }
+}
+
+@media (min-width: 768px) {
+    .tabla-panel td:is([data-etiqueta="Código"],[data-etiqueta="Instalación"],[data-etiqueta="Fecha"]) {
+        white-space: nowrap
+    }
+
+    .directorio-registros .tabla-panel:has([data-etiqueta="Código"]) :is(td,th) {
+        padding-inline: 9px
+    }
+}
+
+/* Accesos y acciones de las fichas */
+.pie-ficha {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 1px solid var(--linea)
+}
+
+.agro-panel .borrar-ficha {
+    color: var(--rojo);
+    border-color: color-mix(in srgb, var(--rojo) 60%, var(--linea))
+}
+
+.agro-panel .borrar-ficha:hover {
+    color: var(--rojo);
+    border-color: var(--rojo);
+    background: color-mix(in srgb, var(--rojo) 10%, var(--panel))
+}
+
+.panel-cabecera .calidad-panel {
+    vertical-align: middle;
+    letter-spacing: normal
+}
+
+.panel-cabecera .calidad-panel i {
+    width: auto;
+    height: auto;
+    padding: 0;
+    border: none;
+    background: none;
+    color: inherit
+}
+
+.tabla-panel .numero-fila {
+    width: 1%;
+    padding-right: 4px;
+    color: var(--suave);
+    font-size: 12px
+}
+
+.pie-resultados [data-intervalo] {
+    display: block;
+    margin-top: 2px
+}
+
+.opciones-calidad, .opciones-calidad > div {
+    display: flex;
+    align-items: center;
+    gap: 8px
+}
+
+.opciones-calidad {
+    min-height: var(--alto-control);
+    flex-wrap: wrap;
+    gap: 6px 16px
+}
+
+.opciones-calidad label {
+    cursor: pointer;
+    padding-block: 10px
+}
+
+.opciones-calidad > div:has(:checked) label {
+    color: var(--menta);
+    font-weight: 600
+}
+
+.opciones-calidad input:focus-visible {
+    outline-color: var(--menta);
+    box-shadow: none
+}
+
+.opciones-calidad input {
+    margin: 0;
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+    border-color: var(--borde)
+}
+
+.opciones-calidad input:checked {
+    background-color: #006747;
+    border-color: var(--menta)
+}
+
+.agro-panel .acciones-tabla a:not(:hover) {
+    color: var(--menta)
+}
+
+.agro-panel .acciones-tabla button:not(:hover) {
+    color: var(--rojo)
+}
+
+.agro-panel .acciones-tabla .panel-control:focus-visible {
+    background: var(--panel)
+}
+
+.agro-panel .pie-resultados button:disabled {
+    opacity: 1;
+    color: var(--suave);
+    border-color: transparent;
+    background: transparent
+}
+
+.agro-panel .alert-success {
+    background: var(--banda);
+    color: var(--menta);
+    border-color: var(--linea)
+}
+
+.agro-panel .alert-danger {
+    background: color-mix(in srgb, var(--rojo) 8%, var(--panel));
+    color: var(--rojo);
+    border-color: var(--rojo)
+}
+
+.agro-panel .estado-error code {
+    color: var(--menta);
+    overflow-wrap: anywhere
+}
+
+.edicion legend.form-label {
+    float: none
+}
+
+.edicion legend span {
+    color: var(--menta)
+}
+
+.resumen-inicio .metricas {
+    width: 100%;
+    display: grid;
+    grid-template-columns:1.35fr .85fr 1.1fr 1fr;
+    gap: 12px
+}
+
+.resumen-inicio .metricas > div {
+    min-width: 0;
+    flex-direction: column-reverse
+}
+
+.resumen-inicio .metricas > div:first-child dd {
+    font-size: 21px
+}
+
+@media (max-width: 1150px) {
+    .resumen-inicio .metricas {
+        grid-template-columns:repeat(2, minmax(0, 1fr))
+    }
+}
+
+@media (max-width: 767.98px) {
+    .tabla-panel .numero-fila {
+        display: none
+    }
+
+    .directorio-registros .registro-titulo {
+        display: flex;
+        align-items: center;
+        gap: 6px
+    }
+
+    .registro-titulo[data-numero]::before {
+        content: attr(data-numero) ".";
+        font-size: 12px;
+        color: var(--suave)
+    }
+
+    .resumen-inicio .metricas {
+        gap: 8px
+    }
+
+    .resumen-inicio .metricas > div {
         flex-direction: column;
-        align-items: flex-start;
-        gap: var(--space-3);
+        justify-content: center;
+        text-align: center;
+        padding: 10px 4px
     }
+
+    .resumen-inicio .metricas dt i {
+        position: static;
+        transform: none;
+        margin: 0 auto 6px
+    }
+
+    .resumen-inicio .metricas > div dd, .resumen-inicio .metricas > div:first-child dd {
+        font-size: 15px
+    }
+
+    .resumen-inicio .metricas dd small {
+        font-size: 12px;
+        margin-left: 3px
+    }
+
+    .pie-ficha .panel-control {
+        flex: 1;
+        min-height: 44px
+    }
+}
+
+/* Navegación y controles del modo claro */
+
+[data-bs-theme="light"] .logotipo {
+    background: var(--accion);
+    color: white;
+    border-color: var(--accion)
+}
+
+[data-bs-theme="light"] .menu-panel a:hover {
+    background: var(--franja)
+}
+
+[data-bs-theme="light"] .menu-panel a[aria-current] {
+    background: #dff3e7;
+    color: #005338;
+    font-weight: 600;
+    box-shadow: inset 3px 0 var(--accion)
+}
+
+[data-bs-theme="light"] .agro-panel :is(#desktopSidebarCollapse,#cerrarMenu,#sidebarToggle,#modeDark):not(:hover) {
+    background: var(--franja);
+    border-color: #c3d2c9
+}
+
+[data-bs-theme="light"] .pildora {
+    background: #e8f4ec;
+    color: #24583e;
+    border-color: #cce5d6
+}
+
+[data-bs-theme="light"] .agro-panel .panel-accion:hover {
+    background: #00553c;
+    filter: none
+}
+
+[data-bs-theme="light"] .agro-panel :is(.form-control,.form-select):focus {
+    border-color: var(--accion);
+    box-shadow: 0 0 0 3px #00865c26
+}
+
+#aviso-parcelas {
+    color: var(--rojo)
+}
+
+/* Todas las tarjetas usan el mismo verde, también la estrella de Extra. */
+[data-bs-theme="light"] .panel-datos {
+    background: #eaf3ee;
+    border-color: #d2e3d9
+}
+
+[data-bs-theme="light"] .panel-datos .terrazas {
+    opacity: .11
+}
+
+[data-bs-theme="light"] .metricas > div {
+    background: var(--panel);
+    border-color: #d5e4db;
+    color: var(--texto);
+    box-shadow: 0 2px 4px #163e2e06
+}
+
+[data-bs-theme="light"] .metricas dt {
+    color: var(--suave)
+}
+
+[data-bs-theme="light"] .metricas dt :is(i,svg) {
+    color: var(--menta);
+    background: #e2f5ea;
+    border-color: transparent
+}
+
+[data-bs-theme="light"] .metricas dd small {
+    color: var(--suave)
+}
+
+[data-bs-theme="light"] .titulo-widget .bi {
+    background: #e4f5ea
+}
+
+[data-bs-theme="light"] .tabla-panel th {
+    background: #edf4ef;
+    color: #304e40
+}
+
+[data-bs-theme="light"] .tabla-panel tr:is(:hover,:focus-within) td {
+    background: #eff9f3
+}
+
+[data-bs-theme="light"] .calidad-panel--extra {
+    background: #def6e9;
+    border-color: #b6e8cd
+}
+
+[data-bs-theme="light"] .calidad-panel--primera {
+    background: #ebf2fa;
+    border-color: #ceddea
+}
+
+[data-bs-theme="light"] .calidad-panel--segunda {
+    background: #faf2d9;
+    border-color: #e9d8a4
+}
+
+@media (max-width: 540px) {
+    #atajos span {
+        display: none
+    }
+
+    .barra-superior #atajos {
+        padding-inline: 10px
+    }
+
+    .barra-superior .inicio-barra {
+        font-size: 13px
+    }
+}
+
+@media (max-width: 359px) {
+    .barra-superior .inicio-barra {
+        display: none
+    }
+
+    .barra-superior .titulo-inicio {
+        max-width: 8ch
+    }
+}
+
+/* En pantallas bajas reducimos el espacio entre bloques, sin recortar el contenido. */
+@media (min-width: 768px) and (max-height: 820px) {
+    .agro-panel {
+        --alto-barra: 60px;
+        --espacio: 12px;
+        --espacio-fila: 8px;
+        --interior: 20px
+    }
+
+    .barra-superior {
+        padding-block: 8px
+    }
+
+    .panel-cabecera {
+        min-height: 62px;
+        padding-block: 10px
+    }
+
+    .bloque-cabecera, .panel-filtros {
+        padding-block: 10px
+    }
+
+    .panel-datos.resumen-inicio, #resultados .panel-datos {
+        padding: 10px
+    }
+
+    .tabla-panel th {
+        padding-block: 8px
+    }
+
+    .pie-resultados {
+        padding-block: 8px
+    }
+
+    .edicion .row {
+        --bs-gutter-y: 14px
+    }
+
+    .ficha-panel > div {
+        padding-block: 10px
+    }
+
+    .ficha .ilustracion, .estado-error .ilustracion {
+        max-height: 220px
+    }
+
+    .estado-error {
+        padding: 24px
+    }
+
+    .distribucion-leyenda li {
+        padding-block: 9px
+    }
+}
+
+@media (max-height: 540px) {
+    .barra-superior {
+        position: static
+    }
+
+    .campana {
+        display: none
+    }
+}
+
+@media (max-width: 479px) {
+    .panel-cabecera > .panel-accion {
+        width: 100%
+    }
+}
+
+/* Lecturas: los números de página usan los colores del tema activo. */
+.filtro-lecturas .col-sensor {
+    flex: 2 1 260px;
+    min-width: 0
+}
+
+.paginacion-datos {
+    --bs-pagination-color: var(--texto);
+    --bs-pagination-bg: var(--panel);
+    --bs-pagination-border-color: var(--linea);
+    --bs-pagination-active-bg: var(--menta);
+    --bs-pagination-active-color: var(--fondo);
+    --bs-pagination-active-border-color: var(--menta);
+    --bs-pagination-hover-color: var(--menta);
+    --bs-pagination-hover-bg: var(--alto);
+    --bs-pagination-hover-border-color: var(--menta);
+    --bs-pagination-disabled-bg: var(--franja);
+    --bs-pagination-disabled-color: var(--suave);
+    --bs-pagination-disabled-border-color: var(--linea);
+    flex-wrap: wrap;
+    font-size: 13px
+}
+
+.paginacion-datos .page-link {
+    display: grid;
+    place-items: center;
+    min-height: 38px;
+    min-width: 34px;
+    padding: 5px;
+    font-size: 13px
+}
+
+.paginacion-datos .disabled {
+    opacity: .55
+}
+
+@media (max-width: 767px) {
+    .tabla-lecturas td[data-etiqueta="Fecha y hora"] {
+        grid-column: 1/-1
+    }
+
+    .paginacion-datos .page-link {
+        min-width: 29px;
+        min-height: 42px
+    }
+}
+
+/* Las métricas se adaptan al espacio disponible sin cambiar el tamaño de las tarjetas. */
+@media (min-width: 1221px) {
+    .resumen-inicio .cinco-datos {
+        grid-template-columns:1.35fr .85fr 1.1fr .85fr 1fr
+    }
+}
+
+@media (max-width: 1220px) {
+    .resumen-inicio .cinco-datos {
+        grid-template-columns:repeat(2, minmax(0, 1fr))
+    }
+
+    .cinco-datos > div:first-child {
+        grid-column: 1/-1
+    }
+}
+
+.resumen-inicio .tres-datos {
+    grid-template-columns:repeat(3, minmax(0, 1fr))
+}
+
+.aviso-relacion, .limites-iqr {
+    padding: var(--relleno);
+    margin: 0;
+    color: var(--suave);
+    font-size: 14px;
+    border-top: 1px solid var(--linea)
+}
+
+.limites-iqr {
+    display: grid;
+    grid-template-columns:repeat(auto-fit, minmax(140px, 1fr));
+    gap: 16px
+}
+
+.limites-iqr dt {
+    font-size: 13px;
+    font-weight: 500
+}
+
+.limites-iqr dd {
+    color: var(--texto);
+    font-weight: 600;
+    font-size: 18px;
+    margin: 4px 0 0
+}
+
+.agro-panel .panel-control:disabled {
+    opacity: .6;
+    cursor: not-allowed
+}
+
+.agro-panel .panel-filtros select:disabled {
+    background-color: var(--franja);
+    color: var(--suave)
+}
+
+.tabla-panel [data-etiqueta="Parcela"] a {
+    color: var(--menta);
+    font-weight: 500
+}
+
+.tabla-panel [data-etiqueta="Parcela"] a:hover {
+    text-decoration: underline
+}
+
+#codigo {
+    text-transform: uppercase
+}
+
+@media (max-width: 767px) {
+    .resumen-inicio .tres-datos {
+        grid-template-columns:1fr
+    }
+
+    .relaciones .bloque-cabecera .panel-control {
+        width: 100%
+    }
+
+    .relaciones .tabla-panel td:has(.panel-control) {
+        grid-column: 1/-1
+    }
+
+    .relaciones .tabla-panel .panel-control {
+        width: 100%
+    }
+}
+
+.grafica-lecturas {
+    position: relative;
+    height: 260px;
+    min-width: 0;
+    padding: var(--relleno)
+}
+
+.cosecha-productos {
+    min-width: 0
+}
+
+.desplazar-productos {
+    overflow-x: auto;
+    margin: 0 var(--relleno) 12px
+}
+
+.grafica-productos {
+    position: relative;
+    height: clamp(210px, 28vh, 290px)
 }

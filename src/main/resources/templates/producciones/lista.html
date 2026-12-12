@@ -1,79 +1,69 @@
 <!DOCTYPE html>
-<html lang="es" xmlns:th="http://www.thymeleaf.org">
-<!-- ===================== START HEAD ===================== -->
-<head th:replace="~{fragmentos/base :: head('producciones')}"></head>
-<!-- ===================== END HEAD ===================== -->
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragmentos/base :: pagina('Producciones', 'producciones', ~{::contenido})}">
+<th:block th:fragment="contenido">
 
-<!-- ===================== START BODY ===================== -->
-<body>
+    <section>
 
+        <div th:replace="~{fragmentos/comunes :: headerPanel('Producciones','/producciones/new','Registrar producción')}"></div>
 
-<!-- ===================== START SIDEBAR ===================== -->
-<aside th:replace="~{fragmentos/base :: sidebar('producciones')}"></aside>
+        <div class="panel-datos my-3">
+            <dl class="metricas">
+                <div th:replace="~{fragmentos/comunes :: tarjetaStyle1('Total recolectado',${#numbers.formatDecimal(totalKg,1,'POINT',2,'COMMA')},'bi-basket','kg')}"></div>
+                <div th:replace="~{fragmentos/comunes :: tarjetaStyle1('Partidas registradas',${produccionesTotal},'bi-box-seam','')}"></div>
+            </dl>
+        </div>
 
-<!-- ===================== END SIDEBAR ===================== -->
+        <div class="mb-3">
+            <div th:replace="~{fragmentos/comunes :: filterNombre3Tipo}"></div>
 
-
-<!-- ===================== START HEADER ===================== -->
-<header th:replace="~{fragmentos/base :: barraSuperior( 'producciones')}"></header>
-<!-- ===================== END HEADER ===================== -->
-
-
-<!-- ===================== START MAIN ===================== -->
-<main class="main-content">
-    <!-- ===================== START MODAL ELIMINAR ===================== -->
-    <th:block th:replace="~{fragmentos/comunes :: modalEliminar}"></th:block>
-    <!-- ===================== END MODAL ELIMINAR ===================== -->
-
-    <th:block th:replace="~{fragmentos/comunes :: mensaje('success')}"></th:block>
+        </div>
 
 
-    <div class="main-content-inner">
+        <div id="resultados">
 
-        <th:block  th:replace="~{fragmentos/comunes :: headerPanel('Producciones', 'Gestión de las producciones')}">
-
-            <div id="body" class="d-flex flex-wrap gap-2">
-                <a th:href="@{/producciones/new}" class="btn btn-agro-outline btn-sm">
-                    <i class="bi bi-plus-lg me-1"></i>Nueva Producción
-                </a>
-
-            </div>
-
-        </th:block>
-
-        <div class="bento-mosaic mb-3">
-            <div  class=" mr-3" th:replace="~{fragmentos/comunes :: tarjetaStyle1('Total Kg',  ${produccionesTotal}, 'bi bi-basket3-fill', '','')}"></div>
-
-            <div class=" mr-3" th:replace="~{fragmentos/comunes :: tarjetaStyle1('Total de Producciones',  ${totalKg}, 'bi bi-box-seam', '','')}"></div></div>
-
-    </div>
+            <div th:fragment="tableProducciones" class="panel-resultados">
 
 
+                <div class="panel-bloque directorio-registros">
+                    <div class="bloque-cabecera">
+                        <h2 id="directorio-titulo" class="titulo-widget"><i class="bi bi-box-seam" aria-hidden="true"></i> Registro de recolecciones</h2>
+                    </div>
+                    <div th:replace="~{fragmentos/comunes :: sinResultados(${producciones},@{/producciones})}"></div>
 
-    <div th:replace="~{fragmentos/comunes :: filterNombre3Tipo(${productos},${calidades},@{/producciones/buscar},'Filtrar por nombre, ubicación o cultivo...')}">
-        <div id="table">
-            <div id="resultados">
+                    <div th:unless="${#lists.isEmpty(producciones)}" class="table-responsive tabla-panel">
+                        <table class="table align-middle">
+                            <caption class="visually-hidden">Registro de recolecciones</caption>
+                            <thead>
+                            <tr>
+                                <th class="numero-fila" scope="col">N.º</th>
+                                <th scope="col">Fecha</th>
+                                <th scope="col">Producto</th>
+                                <th scope="col" class="text-md-end">Kg</th>
+                                <th scope="col">Calidad</th>
+                                <th scope="col" class="text-end">Acciones</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <!--/* El contador sigue el orden de los resultados filtrados. */-->
+                            <tr th:each="r, estado : ${producciones}">
 
-                <div th:fragment="tableProducciones" class="agro-enterprise-table">
-                    <table th:replace="~{fragmentos/comunes :: tableProducto(${producciones},true)}"></table>
+                                <td class="numero-fila" th:text="${estado.count}"></td>
+                                <td data-etiqueta="Fecha" th:text="${#temporals.format(r.fechaRecoleccion,'dd/MM/yyyy')}"></td>
+                                <td data-etiqueta="Producto" class="registro-titulo" th:data-numero="${estado.count}"><a th:href="@{/producciones/{id}(id=${r.id})}"><span th:replace="~{fragmentos/comunes :: iconoProducto(${r.producto})}"></span><span th:text="${r.producto?.etiqueta}"></span></a></td>
+                                <td data-etiqueta="Kg" class="medida text-md-end" th:text="|${#numbers.formatDecimal(r.cantidadKg,1,'POINT',2,'COMMA')} kg|"></td>
+                                <td data-etiqueta="Calidad"><span th:replace="~{fragmentos/comunes :: badgeCalidad(${r.calidad})}"></span></td>
+
+                                <td class="text-end"><div th:replace="~{fragmentos/comunes :: botonesTabla(@{/producciones/{id}(id=${r.id})},@{/producciones/update/{id}(id=${r.id})},@{/producciones/delete/{id}(id=${r.id})}, |${r.producto?.etiqueta} · ${#temporals.format(r.fechaRecoleccion,'dd/MM/yyyy')}|)}"></div></td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
                 </div>
-
             </div>
         </div>
-    </div>
 
-    </div>
+    </section>
+</th:block>
 
-</main>
-<!-- ===================== END MAIN ===================== -->
-
-
-<!-- ===================== START FOOTER ===================== -->
-<footer th:replace="~{fragmentos/base :: footer}" class="agro-footer-enterprise">
-
-</footer>
-<!-- ===================== END FOOTER ===================== -->
-
-<th:block th:replace="~{fragmentos/base :: scripts}"></th:block>
-</body>
 </html>
