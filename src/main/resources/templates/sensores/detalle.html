@@ -1,137 +1,92 @@
 <!DOCTYPE html>
-<html lang="es" xmlns:th="http://www.thymeleaf.org">
-<!-- ===================== START HEAD ===================== -->
-<head th:replace="~{fragmentos/base :: head('Sensores')}"></head>
-<!-- ===================== END HEAD ===================== -->
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragmentos/base :: pagina(${sensor.name}, 'sensors', ~{::contenido})}">
+<th:block th:fragment="contenido">
+    <header th:replace="~{fragmentos/comunes :: headerDetalle(
+        nombre='Sensores',
+        ruta='/sensors',
+        titulo=${sensor.name},
+        referencia=|Sensor n.º ${sensor.id}|,
+        icono='bi-broadcast',
+        editar=@{/sensors/update/{id}(id=${sensor.id})},
+        grado=null)}"></header>
+    <article class="panel-bloque ficha" th:object="${sensor}">
+        <section>
+            <h2>Modelo del dispositivo</h2>
+            <p class="detalle-medida"><strong th:text="*{model}"></strong></p>
 
-<!-- ===================== START BODY ===================== -->
-<body>
+            <dl class="ficha-panel">
 
-
-<!-- ===================== START SIDEBAR ===================== -->
-<aside th:replace="~{fragmentos/base :: sidebar('sensors')}"></aside>
-
-<!-- ===================== END SIDEBAR ===================== -->
-
-
-<!-- ===================== START HEADER ===================== -->
-<header th:replace="~{fragmentos/base :: barraSuperior( 'Sensores')}"></header>
-<!-- ===================== END HEADER ===================== -->
-
-
-<!-- ===================== START MAIN ===================== -->
-<main class="main-content">
-    <!-- ===================== START MODAL ELIMINAR ===================== -->
-    <th:block th:replace="~{fragmentos/comunes :: modalEliminar}"></th:block>
-    <!-- ===================== END MODAL ELIMINAR ===================== -->
-
-    <th:block th:replace="~{fragmentos/comunes :: mensaje('success')}"></th:block>
-
-
-    <div class="main-content-inner">
-
-        <th:block
-                th:replace="~{fragmentos/comunes :: headerPanel('Sensores', 'Gestión de las sensores')}">
-
-            <div id="body" class="d-flex flex-wrap gap-2">
-
-                <a th:href="@{/sensors}" class="btn btn-agro-outline btn-sm">
-                    <i class="bi bi-arrow-left me-1"></i>Cancelar y volver
-                </a>
-
-            </div>
-
-        </th:block>
-
-
-        <div class="bento-mosaic">
-            <div class="bento-tile span-7">
-                <div class="tile-header">
-                    <div>
-                        <h3 class="tile-title">Dispositivo</h3>
-                    </div>
-                    <div class="tile-icon ic-lavanda"><i class="bi bi-cpu-fill"></i></div>
-                </div>
-
-                <div class="row g-3 mt-1">
-                    <div class="col-sm-6">
-                        <div class="bento-subbox">
-                            <div class="small text-muted">ID</div>
-                            <div class="fw-bold fs-5" th:text="${sensor.id}"></div>
-                        </div>
-                    </div>
-                    <div class="col-sm-6">
-                        <div class="bento-subbox">
-                            <div class="small text-muted">Nombre (name)</div>
-                            <div class="fw-bold fs-5" th:text="${sensor.name}"></div>
-                        </div>
-                    </div>
-                    <div class="col-sm-6">
-                        <div class="bento-subbox">
-                            <div class="small text-muted">Modelo (model)</div>
-                            <div class="fw-bold" th:text="${sensor.model}"></div>
-                        </div>
-                    </div>
-                    <div class="col-sm-6">
-                        <div class="bento-subbox">
-                            <div class="small text-muted">Tipo de Sensor (tipo)</div>
-                            <div class="fw-bold" th:text="${sensor.tipo}"></div>
-                        </div>
-                    </div>
-                    <div class="col-sm-6">
-                        <div class="bento-subbox">
-                            <div class="small text-muted">Unidad de Medida (unidadMedida)</div>
-                            <div class="fw-bold text-primary" th:text="${sensor.unidadMedida}">%</div>
-                        </div>
-                    </div>
-                    <div class="col-sm-6">
-                        <div class="bento-subbox">
-                            <div class="small text-muted">Estado</div>
-                            <span class="agro-pill pill-optimo" th:text="${sensor.estado}"></span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="bento-tile tile-navy-tech span-5 justify-content-between">
                 <div>
-                    <div class="tile-header">
-                        <div>
-                            <h3 class="tile-title">GPS</h3>
-                        </div>
-                        <div class="tile-icon" style="background:rgba(17,203,215,0.2);color:#11CBD7"><i class="bi bi-geo-alt-fill"></i></div>
-                    </div>
-
-                    <div class="d-flex flex-column gap-2 my-3">
-                        <div class="bento-subbox-glass d-flex justify-content-between align-items-center">
-                            <span class="small opacity-75">Latitud</span>
-                            <span class="fw-bold font-monospace" th:text="${sensor.latitud}"></span>
-                        </div>
-                        <div class="bento-subbox-glass d-flex justify-content-between align-items-center">
-                            <span class="small opacity-75">Longitud</span>
-                            <span class="fw-bold font-monospace" th:text="${sensor.longitud}"></span>
-                        </div>
-                    </div>
+                    <dt><i class="bi bi-broadcast" aria-hidden="true"></i> Tipo de sensor</dt>
+                    <dd th:text="*{tipo.name() == 'PH' ? 'pH' : #strings.capitalize(#strings.toLowerCase(tipo.name()))}"></dd>
                 </div>
+                <div>
+                    <dt><i class="bi bi-rulers" aria-hidden="true"></i> Unidad de medida</dt>
+                    <dd th:text="*{#strings.isEmpty(unidadMedida) ? 'Sin especificar' : unidadMedida}"></dd>
+                </div>
+                <div>
+                    <dt><i class="bi bi-activity" aria-hidden="true"></i> Estado</dt>
+                    <dd th:classappend="*{#strings.isEmpty(estado) ? 'detalle-secundario' : 'detalle-estado'}"
+                        th:text="*{#strings.isEmpty(estado) ? 'Sin especificar' : estado}"></dd>
+                </div>
+            </dl>
 
-                <a href="#"  target="_blank" rel="noopener" class="btn w-100 fw-bold" style="background:#00A8CC;color:#fff;border-radius:14px">
-                    <i class="bi bi-map me-1"></i>Abrir ubicación en mapa
-                </a>
+            <div class="detalle-subgrupo">
+                <h3>Coordenadas del sensor</h3>
+                <p th:if="*{latitud == null and longitud == null}" class="detalle-secundario mb-0">
+
+                    <i class="bi bi-geo-alt" aria-hidden="true"></i> Sin coordenadas registradas.</p>
+                <dl th:if="*{latitud != null or longitud != null}" class="ficha-panel">
+
+                    <div>
+                        <dt><i class="bi bi-crosshair" aria-hidden="true"></i> Latitud</dt>
+                        <dd th:text="*{latitud != null ? #numbers.formatDecimal(latitud,1,2,'COMMA') : 'Sin especificar'}"></dd>
+                    </div>
+
+                    <div>
+                        <dt><i class="bi bi-crosshair" aria-hidden="true"></i> Longitud</dt>
+                        <dd th:text="*{longitud != null ? #numbers.formatDecimal(longitud,1,2,'COMMA') : 'Sin especificar'}"></dd>
+                    </div>
+
+                </dl>
             </div>
-        </div>
+            <div class="pie-ficha">
+                <button th:replace="~{fragmentos/comunes :: botonEliminar(@{/sensors/delete/{id}(id=*{id})}, *{name}, true)}"></button>
+            </div>
+        </section>
+        <figure>
+            <svg aria-hidden="true" class="ilustracion" fill="none" viewBox="0 0 300 260">
 
+                <line opacity="0.4" stroke="var(--borde)" stroke-width="1.5" x1="32" x2="268" y1="104"
+                      y2="104"></line>
+                <line opacity="0.2" stroke="currentColor" stroke-dasharray="4 4" stroke-width="1" x1="32"
+                      x2="268" y1="156" y2="156"></line>
+                <line opacity="0.15" stroke="currentColor" stroke-dasharray="4 4" stroke-width="1" x1="32"
+                      x2="268" y1="204" y2="204"></line>
 
-    </div>
+                <path d="M98 150 C116 142, 128 158, 146 150" opacity="0.4" stroke="var(--menta)"
+                      stroke-width="1.2"></path>
+                <path d="M154 150 C172 142, 184 158, 202 150" opacity="0.4" stroke="var(--menta)"
+                      stroke-width="1.2"></path>
+                <path d="M84 184 C108 174, 124 194, 146 184" opacity="0.3" stroke="currentColor"
+                      stroke-width="1.2"></path>
+                <path d="M154 184 C176 174, 192 194, 216 184" opacity="0.3" stroke="currentColor"
+                      stroke-width="1.2"></path>
 
-</main>
-<!-- ===================== END MAIN ===================== -->
+                <path d="M132 42 C142 32, 158 32, 168 42" opacity="0.6" stroke="currentColor"
+                      stroke-linecap="round" stroke-width="1.5"></path>
+                <path d="M122 30 C138 16, 162 16, 178 30" opacity="0.35" stroke="currentColor"
+                      stroke-linecap="round" stroke-width="1.5"></path>
 
-
-<!-- ===================== START FOOTER ===================== -->
-<footer th:replace="~{fragmentos/base :: footer}" class="agro-footer-enterprise">
-</footer>
-<!-- ===================== END FOOTER ===================== -->
-
-<th:block th:replace="~{fragmentos/base :: scripts}"></th:block>
-</body>
+                <rect fill="rgba(52,211,153,0.08)" height="32" rx="6" stroke="currentColor" stroke-width="2"
+                      width="44" x="128" y="56"></rect>
+                <circle cx="150" cy="72" fill="currentColor" r="4"></circle>
+                <rect fill="rgba(52,211,153,0.06)" height="128" rx="4" stroke="currentColor" stroke-width="1.75"
+                      width="12" x="144" y="88"></rect>
+                <polygon fill="currentColor" points="144,216 156,216 150,232"></polygon>
+            </svg>
+        </figure>
+    </article>
+</th:block>
 </html>
