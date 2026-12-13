@@ -35,7 +35,7 @@
 <aside id="agroSidebar" class="sidebar">
     <div class="marca">
         <a th:href="@{/}">
-            <svg aria-hidden="true" class="logotipo" fill="none" stroke="currentColor"
+            <svg class="logotipo" fill="none" stroke="currentColor"
                 stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"
                 viewBox="0 0 24 24">
                 <path d="M3 19.5c3-1.2 6-1.2 9 0s6 1.2 9 0" opacity="0.65"></path>
@@ -47,35 +47,30 @@
             <span>AgroTech</span>
         </a>
         <button id="cerrarMenu" class="panel-control d-lg-none" type="button">
-            <i class="bi bi-x-lg" aria-hidden="true"></i>
+            <i class="bi bi-x-lg"></i>
         </button>
     </div>
     <nav class="nav flex-column menu-panel">
-        <a class="nav-link" th:href="@{/}" title="Panel"
-            th:aria-current="${seccion == 'inicio' ? 'page' : null}">
-            <i class="bi bi-grid fs-5" aria-hidden="true"></i>
+        <a class="nav-link" th:href="@{/}" title="Panel">
+            <i class="bi bi-grid fs-5"></i>
             <span>Panel</span>
         </a>
-        <a class="nav-link" th:href="@{/parcelas}" title="Parcelas"
-            th:aria-current="${seccion == 'parcelas' ? 'page' : null}">
-            <i class="bi bi-map fs-5" aria-hidden="true"></i>
+        <a class="nav-link" th:href="@{/parcelas}" title="Parcelas">
+            <i class="bi bi-map fs-5"></i>
             <span>Parcelas</span>
         </a>
-        <a class="nav-link" th:href="@{/producciones}" title="Producciones"
-            th:aria-current="${seccion == 'producciones' ? 'page' : null}">
-            <i class="bi bi-flower2 fs-5" aria-hidden="true"></i>
+        <a class="nav-link" th:href="@{/producciones}" title="Producciones">
+            <i class="bi bi-flower2 fs-5"></i>
             <span>Producciones</span>
         </a>
 
-        <a class="nav-link" th:href="@{/sensors}" title="Sensores"
-            th:aria-current="${seccion == 'sensors' ? 'page' : null}">
-            <i class="bi bi-broadcast fs-5" aria-hidden="true"></i>
+        <a class="nav-link" th:href="@{/sensors}" title="Sensores">
+            <i class="bi bi-broadcast fs-5"></i>
             <span>Sensores</span>
         </a>
 
-        <a class="nav-link" th:href="@{/lecturas}" title="Lecturas"
-           th:aria-current="${seccion == 'lecturas' ? 'page' : null}">
-            <i class="bi bi-graph-up  fs-5" aria-hidden="true"></i>
+        <a class="nav-link" th:href="@{/lecturas}" title="Lecturas">
+            <i class="bi bi-graph-up fs-5"></i>
             <span>Lecturas</span>
         </a>
     </nav>
@@ -85,29 +80,30 @@
 <!-- ----------------------- start header ------------------------ -->
 <header class="barra-superior">
     <button id="desktopSidebarCollapse" class="panel-control d-none d-lg-flex"
-        aria-controls="agroSidebar" aria-expanded="true" type="button">
-        <i class="bi bi-layout-sidebar-inset" aria-hidden="true"></i>
+        type="button">
+        <i class="bi bi-layout-sidebar-inset"></i>
     </button>
-    <button id="sidebarToggle" type="button" class="panel-control d-lg-none" aria-expanded="false"
-        aria-controls="agroSidebar">
+    <button id="sidebarToggle" type="button" class="panel-control d-lg-none">
         <i class="bi bi-list"></i>
     </button>
-    <h1 class="titulo-inicio" th:if="${seccion == 'inicio'}">Panel general</h1>
-    <a th:unless="${seccion == 'inicio'}" class="inicio-barra d-lg-none" th:href="@{/}">
-        <i class="bi bi-grid" aria-hidden="true"></i>
+
+    <a class="inicio-barra d-lg-none" th:href="@{/}">
+        <i class="bi bi-grid"></i>
         AgroTech
     </a>
     <div class="dropdown ms-auto">
         <button class="panel-control dropdown-toggle" id="atajos" type="button"
-            data-bs-toggle="dropdown" aria-expanded="false">
-            <i class="bi bi-plus-lg" aria-hidden="true"></i>
+            data-bs-toggle="dropdown">
+            <i class="bi bi-plus-lg"></i>
             <span>Accesos rápidos</span>
         </button>
         <div class="dropdown-menu dropdown-menu-end menu-atajos">
+
             <a class="dropdown-item" th:href="@{/parcelas/nueva}" title="Nueva parcela">
                 <i class="bi bi-plus-square"></i>
                 <span>Nueva parcela</span>
             </a>
+
             <a class="dropdown-item" th:href="@{/producciones/new}" title="Registrar producción">
                 <i class="bi bi-basket"></i>
                 <span>Registrar producción</span>
@@ -120,18 +116,22 @@
 
         </div>
     </div>
+
     <button id="modeDark" type="button" class="panel-control">
-        <i id="modeIcon" class="bi bi-sun" aria-hidden="true"></i>
+        <i id="modeIcon" class="bi bi-sun"></i>
     </button>
+
     <div class="dropdown">
+
         <button class="abrir-perfil dropdown-toggle" id="perfil" type="button"
-            data-bs-toggle="dropdown" aria-expanded="false">
-            <i class="bi bi-person-circle" aria-hidden="true"></i>
+            data-bs-toggle="dropdown">
+            <i class="bi bi-person-circle"></i>
             <span id="nombrePerfil">Admin</span>
         </button>
+
         <div class="dropdown-menu dropdown-menu-end">
             <span class="dropdown-item-text">
-                Campaña <span th:text="${#temporals.year(#temporals.createToday())}"></span>
+                Campaña
             </span>
         </div>
     </div>
