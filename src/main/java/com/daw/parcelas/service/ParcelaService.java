@@ -22,5 +22,9 @@ public interface ParcelaService {
     List<Parcela> findAllByOrderByNombreAsc();
 
     List<Parcela> getAllParcelasByNameAndTipo(String name, String tipo);
+
+    long contarSensores(Long parcelaId);
+
+    long contarProducciones(Long parcelaId);
 }
 

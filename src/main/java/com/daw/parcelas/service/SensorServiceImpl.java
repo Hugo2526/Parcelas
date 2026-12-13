@@ -3,6 +3,7 @@ package com.daw.parcelas.service;
 import com.daw.parcelas.controller.RecursoNoEncontradoException;
 import com.daw.parcelas.model.Sensor;
 import com.daw.parcelas.model.TipoSensor;
+import com.daw.parcelas.repository.LecturaRepository;
 import com.daw.parcelas.repository.SensorRepository;
 import org.springframework.stereotype.Service;
 import java.util.List;
@@ -17,9 +18,10 @@ public class SensorServiceImpl implements SensorService {
     private static final Logger logger = LoggerFactory.getLogger(SensorServiceImpl.class);
 
     public final SensorRepository sensorRepository;
-
-    public SensorServiceImpl(SensorRepository sensorRepository) {
+    public final LecturaRepository lecturaRepository;
+    public SensorServiceImpl(SensorRepository sensorRepository, LecturaRepository lecturaRepository) {
         this.sensorRepository = sensorRepository;
+        this.lecturaRepository = lecturaRepository;
     }
 
     @Override
@@ -58,7 +60,17 @@ public class SensorServiceImpl implements SensorService {
 
     @Override
     @Transactional
-    public void deleteSensorById(Long id) {
-        sensorRepository.deleteById(id);
+    public int deleteSensorById(Long id) {
+        Sensor sensor = getSensorById(id);
+        int lecturasBorradas = lecturaRepository.borrarPorSensor(id);
+        sensorRepository.delete(sensor);
+        return lecturasBorradas;
+    }
+
+    @Override
+    public boolean codigoEnUso(String codigo, Long id) {
+        return sensorRepository.findByCodigoIgnoreCase(codigo)
+                .filter(sensorExistente -> !sensorExistente.getId().equals(id))
+                .isPresent();
     }
 }

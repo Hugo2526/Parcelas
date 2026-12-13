@@ -3,6 +3,7 @@ package com.daw.parcelas.controller;
 import com.daw.parcelas.model.Calidad;
 import com.daw.parcelas.model.Produccion;
 import com.daw.parcelas.model.Producto;
+import com.daw.parcelas.service.ParcelaServiceImpl;
 import com.daw.parcelas.service.ProduccionServiceImpl;
 import jakarta.validation.Valid;
 import org.springframework.stereotype.Controller;
@@ -10,6 +11,7 @@ import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
+
 
 import java.time.LocalDate;
 import java.util.List;
@@ -19,10 +21,13 @@ import java.util.List;
 public class ProduccionController {
 
     private final ProduccionServiceImpl produccionService;
+    private final ParcelaServiceImpl parcelaService;
 
     public ProduccionController(
-            ProduccionServiceImpl produccionService) {
+            ProduccionServiceImpl produccionService,
+            ParcelaServiceImpl parcelaService) {
         this.produccionService = produccionService;
+        this.parcelaService = parcelaService;
     }
 
     @GetMapping
@@ -45,12 +50,13 @@ public class ProduccionController {
     }
 
     @GetMapping("/new")
-    public String nueva(Model model) {
+    public String nueva(Model model, @RequestParam(required = false) Long parcela_id) {
         Produccion produccion = new Produccion();
         produccion.setFechaRecoleccion(LocalDate.now());
         model.addAttribute("produccion", produccion);
         model.addAttribute("productos", Producto.values());
         model.addAttribute("calidades", Calidad.values());
+        model.addAttribute("parcelas", parcelaService.listarTodas());
         return "producciones/formulario";
     }
 
