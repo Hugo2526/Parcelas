@@ -3,14 +3,15 @@
       th:replace="~{fragmentos/base :: pagina('Producciones', 'producciones', ~{::contenido})}">
 <th:block th:fragment="contenido">
 
-    <section>
+    <div th:replace="~{fragmentos/comunes :: headerPanel('Producciones','/producciones/new','Registrar producción')}"></div>
 
-        <div th:replace="~{fragmentos/comunes :: headerPanel('Producciones','/producciones/new','Registrar producción')}"></div>
+    <section class="directorio-panel">
+
 
         <div class="panel-datos my-3">
             <dl class="metricas">
-                <div th:replace="~{fragmentos/comunes :: tarjetaStyle1('Total recolectado',${#numbers.formatDecimal(totalKg,1,'POINT',2,'COMMA')},'bi-basket','kg')}"></div>
-                <div th:replace="~{fragmentos/comunes :: tarjetaStyle1('Partidas registradas',${produccionesTotal},'bi-box-seam','')}"></div>
+                <div th:replace="~{fragmentos/comunes :: tarjetaStyle1('Total Kg',${totalKg},'bi-basket','kg')}"></div>
+                <div th:replace="~{fragmentos/comunes :: tarjetaStyle1('Producciones Totales',${produccionesTotal},'bi-box-seam','')}"></div>
             </dl>
         </div>
 
@@ -27,35 +28,50 @@
 
                 <div class="panel-bloque directorio-registros">
                     <div class="bloque-cabecera">
-                        <h2 id="directorio-titulo" class="titulo-widget"><i class="bi bi-box-seam" aria-hidden="true"></i> Registro de recolecciones</h2>
+                        <h2 class="titulo-widget"><i class="bi bi-box-seam"></i> lista de producciones</h2>
                     </div>
                     <div th:replace="~{fragmentos/comunes :: sinResultados(${producciones},@{/producciones})}"></div>
 
                     <div th:unless="${#lists.isEmpty(producciones)}" class="table-responsive tabla-panel">
                         <table class="table align-middle">
-                            <caption class="visually-hidden">Registro de recolecciones</caption>
                             <thead>
                             <tr>
-                                <th class="numero-fila" scope="col">N.º</th>
-                                <th scope="col">Fecha</th>
-                                <th scope="col">Producto</th>
-                                <th scope="col" class="text-md-end">Kg</th>
-                                <th scope="col">Calidad</th>
-                                <th scope="col">Parcela</th>
-                                <th scope="col" class="text-end">Acciones</th>
+                                <th class="numero-fila">ID</th>
+                                <th>Producto</th>
+                                <th class="text-md-end">Kg</th>
+                                <th>Calidad</th>
+                                <th >Parcela</th>
+                                <th>Fecha</th>
+                                <th class="text-end">Acciones</th>
                             </tr>
                             </thead>
                             <tbody>
-                            <!--/* El contador sigue el orden de los resultados filtrados. */-->
-                            <tr th:each="r, estado : ${producciones}">
+                            <tr th:each="produccion : ${producciones}">
 
-                                <td class="numero-fila" th:text="${estado.count}"></td>
-                                <td data-etiqueta="Fecha" th:text="${#temporals.format(r.fechaRecoleccion,'dd/MM/yyyy')}"></td>
-                                <td data-etiqueta="Producto" class="registro-titulo" th:data-numero="${estado.count}"><a th:href="@{/producciones/{id}(id=${r.id})}"><span th:replace="~{fragmentos/comunes :: iconoProducto(${r.producto})}"></span><span th:text="${r.producto?.etiqueta}"></span></a></td>
-                                <td data-etiqueta="Kg" class="medida text-md-end" th:text="|${#numbers.formatDecimal(r.cantidadKg,1,'POINT',2,'COMMA')} kg|"></td>
-                                <td data-etiqueta="Calidad"><span th:replace="~{fragmentos/comunes :: badgeCalidad(${r.calidad})}"></span></td>
-                                <td data-etiqueta="Parcela" th:text="${r.parcela.nombre}"></td>
-                                <td class="text-end"><div th:replace="~{fragmentos/comunes :: botonesTabla(@{/producciones/{id}(id=${r.id})},@{/producciones/update/{id}(id=${r.id})},@{/producciones/delete/{id}(id=${r.id})}, |${r.producto?.etiqueta} · ${#temporals.format(r.fechaRecoleccion,'dd/MM/yyyy')}|)}"></div></td>
+                                <td class="numero-fila medida" th:text="${produccion.getId()}"></td>
+
+                                <td class="registro-titulo" >
+                                    <a th:href="@{/producciones/{id}(id=${produccion.id})}">
+                                        <span th:replace="~{fragmentos/comunes :: iconoProducto(${produccion.producto})}"></span>
+                                        <span th:text="${produccion.producto?.etiqueta}"></span>
+                                    </a>
+                                </td>
+
+                                <td class="medida text-md-end" th:text="|${produccion.cantidadKg} kg|"></td>
+                                <td>
+                                    <span th:replace="~{fragmentos/comunes :: badgeCalidad(${produccion.calidad})}"></span>
+                                </td>
+
+                                <td>
+                                    <a th:href="@{/parcelas/{id}(id=${produccion.parcela.getId()})}"
+                                       th:text="${produccion.parcela.getNombre()}">
+                                    </a>
+                                </td>
+                                <td th:text="${#temporals.format(produccion.fechaRecoleccion,'dd/MM/yyyy')}"></td>
+
+                                <td class="text-end">
+                                    <div th:replace="~{fragmentos/comunes :: botonesTabla(@{/producciones/{id}(id=${produccion.id})},@{/producciones/update/{id}(id=${produccion.id})},@{/producciones/delete/{id}(id=${produccion.id})}, |${produccion.producto?.etiqueta} · ${#temporals.format(produccion.fechaRecoleccion,'dd/MM/yyyy')}|)}"></div>
+                                </td>
                             </tr>
                             </tbody>
                         </table>

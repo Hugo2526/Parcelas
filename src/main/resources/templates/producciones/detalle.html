@@ -2,47 +2,58 @@
 <html lang="es" xmlns:th="http://www.thymeleaf.org"
       th:replace="~{fragmentos/base :: pagina(${produccion.producto?.etiqueta ?: 'Recolección'}, 'producciones', ~{::contenido})}">
 <th:block th:fragment="contenido">
-<header th:replace="~{fragmentos/comunes :: headerDetalle(
+    <header th:replace="~{fragmentos/comunes :: headerDetalle(
         nombre='Producciones',
         ruta='/producciones',
         titulo=${produccion.producto?.etiqueta ?: 'Recolección'},
-        referencia=|Recolección n.º ${produccion.id}|,
+        referencia=|Recolección nm ${produccion.id}|,
         icono='bi-box-seam',
         editar=@{/producciones/update/{id}(id=${produccion.id})},
-        grado=${produccion.calidad})}"></header>
-
-    <article class="panel-bloque ficha" th:object="${produccion}">
-        <section>
-            <h2>Cantidad recolectada</h2>
-            <p class="detalle-medida">
-                <strong th:text="*{#numbers.formatDecimal(cantidadKg,1,'POINT',2,'COMMA')}"></strong>
-                <span>kg</span>
-            </p>
-
-            <dl class="ficha-panel">
-                <div>
-                    <dt><i class="bi bi-calendar3" aria-hidden="true"></i> Fecha de recolección</dt>
-                    <dd><time th:datetime="*{fechaRecoleccion}" th:text="*{#temporals.format(fechaRecoleccion,'dd/MM/yyyy')}"></time></dd>
+        grado=null)}"></header>
+    <div class="main-content-inner">
+        <article class="panel-bloque ficha" th:object="${produccion}">
+            <section class="ficha-resumen">
+                <h2>Cantidad</h2>
+                <p class="detalle-medida">
+                    <strong th:text="*{cantidadKg}"></strong>
+                    <span>kg</span>
+                </p>
+                <div class="producto-grande">
+                    <span th:replace="~{fragmentos/comunes :: iconoProducto(*{producto.getEtiqueta()})}"></span>
                 </div>
+            </section>
+            <section class="ficha-datos">
+                <h2 class="titulo-widget">
+                    <i class="bi bi-basket"></i>
+                    Datos de la recolección
+                </h2>
+                <dl class="ficha-panel">
+                    <div>
+                        <dt>Fecha de recolección</dt>
+                        <dd>
+                            <span th:text="*{#temporals.format(fechaRecoleccion,'dd/MM/yyyy')}"></span>
+                        </dd>
+                    </div>
+                    <div>
+                        <dt>Calidad</dt>
+                        <dd><span th:replace="~{fragmentos/comunes :: badgeCalidad(*{calidad})}"></span></dd>
+                    </div>
+                </dl>
+                <h3>Parcela</h3>
+
                 <div>
-                    <dt><i class="bi bi-award" aria-hidden="true"></i> Calidad</dt>
-                    <dd><span th:replace="~{fragmentos/comunes :: badgeCalidad(*{calidad})}"></span></dd>
+                    <a th:if="${produccion.getParcela() != null}" class="detalle-parcela" th:href="@{/parcelas/{id}(id=${produccion.getParcela().getId()})}">
+                        <i class="bi bi-map"></i>
+                        <span><strong th:text="${produccion.getParcela().nombre}"></strong><small th:text="${produccion.getParcela().ubicacion}"></small></span>
+                        <i class="bi bi-arrow-right"></i>
+                    </a>
+                    <p th:if="${produccion.getParcela() == null}" class="detalle-secundario mb-0">No hay una parcela</p>
                 </div>
-            </dl>
-
-            <div class="pie-ficha">
-                <button th:replace="~{fragmentos/comunes :: botonEliminar(@{/producciones/delete/{id}(id=*{id})}, |*{producto.etiqueta} · *{#temporals.format(fechaRecoleccion,'dd/MM/yyyy')}|, true)}"></button>
-            </div>
-        </section>
-        <figure>
-
-            <div class="producto-grande" aria-hidden="true" >
-                <span th:replace="~{fragmentos/comunes :: iconoProducto(*{producto})}"></span>
-            </div>
-
-
-        </figure>
-    </article>
-
+                <div class="pie-ficha">
+                    <button th:replace="~{fragmentos/comunes :: botonEliminar(@{/producciones/delete/{id}(id=*{id})}, |*{producto.etiqueta} · *{#temporals.format(fechaRecoleccion,'dd/MM/yyyy')}|, true)}"></button>
+                </div>
+            </section>
+        </article>
+    </div>
 </th:block>
 </html>

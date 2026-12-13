@@ -1,21 +1,27 @@
 <!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org"
       th:replace="~{fragmentos/base :: pagina('Producción', 'producciones', ~{::contenido})}">
+
 <th:block th:fragment="contenido">
-<header th:replace="~{fragmentos/comunes :: headerFormulario('Producciones','/producciones',${produccion.id == null ? 'Registrar producción' : 'Editar producción'})}"></header>
-    <section class="panel-bloque my-3">
+
+    <div th:replace="~{fragmentos/comunes :: headerFormulario('Producciones','/producciones',${produccion.id == null ? 'Registrar producción' : 'Editar producción'})}"></div>
+
+    <section class="panel-bloque">
         <div class="edicion-campos">
-            <!--/* El id oculto indica si estamos editando un registro. */-->
+
             <form th:action="@{/producciones}" th:object="${produccion}" th:method="post">
+
                 <div th:replace="~{fragmentos/comunes :: erroresFormulario}"></div>
                 <input type="hidden" th:field="*{id}">
 
                 <div class="row g-3">
 
                     <div class="col-md-6">
-                        <label for="producto" class="form-label">Producto</label>
+
+                        <label class="form-label">Producto</label>
+
                         <select class="form-select" th:field="*{producto}" required
-                                th:errorclass="is-invalid" th:attr="aria-invalid=${#fields.hasErrors('producto')}">
+                                th:errorclass="is-invalid">
                             <option value="">Selecciona un producto</option>
                             <option th:each="producto : ${productos}"
                                     th:value="${producto}"
@@ -23,55 +29,99 @@
                             </option>
                         </select>
 
-                        <div><span class="text-danger small" th:errors="*{producto}"></span></div>
+                        <div>
+                                <span class="text-danger small" th:errors="*{producto}">
+
+                                </span>
+                        </div>
                     </div>
 
                     <div class="col-md-6">
-                        <label for="cantidadKg" class="form-label">Cantidad (kg)</label>
+                        <label class="form-label">Cantidad (kg)</label>
                         <div class="input-group">
-                            <input type="number" class="form-control" th:field="*{cantidadKg}" inputmode="decimal" step="0.01" min="0.01" max="1000000" required
-                                   th:errorclass="is-invalid" th:attr="aria-invalid=${#fields.hasErrors('cantidadKg')}">
+
+                            <input type="number" class="form-control" th:field="*{cantidadKg}"
+                                   inputmode="decimal" step="0.01" min="0.01"  required
+                                   th:errorclass="is-invalid">
                             <span class="input-group-text">kg</span>
                         </div>
 
-                        <small id="ayuda-cantidadKg" class="ayuda">Ejemplo: 1400,50.</small>
-
-                        <div><span class="text-danger small" th:errors="*{cantidadKg}"></span></div>
+                        <div>
+                                <span class="text-danger small" th:errors="*{cantidadKg}">
+                                </span>
+                        </div>
                     </div>
 
                     <div class="col-md-6">
-                        <label for="fechaRecoleccion" class="form-label">Fecha de recolección</label>
-                        <input type="date" class="form-control" th:field="*{fechaRecoleccion}" th:max="${#temporals.format(#temporals.createToday(), 'yyyy-MM-dd')}" required
-                               th:errorclass="is-invalid" th:attr="aria-invalid=${#fields.hasErrors('fechaRecoleccion')}">
 
-                        <div id="error-fechaRecoleccion">
-                            <div class="text-danger small" th:each="error : ${#fields.errors('fechaRecoleccion')}" th:switch="${error}">
-                                <span th:case="'{produccion.fecha.obligatoria}'">Indica la fecha de recolección.</span>
-                                <span th:case="'{produccion.fecha.futura}'">La fecha de recolección no puede ser posterior a hoy.</span>
-                                <span th:case="*" th:text="${error}"></span>
+                        <label class="form-label">Fecha de recolección</label>
+                        <input type="date" class="form-control" th:field="*{fechaRecoleccion}"  required
+                               th:errorclass="is-invalid">
+
+
+                        <div>
+
+                            <div class="text-danger small" th:each="error : ${#fields.errors('fechaRecoleccion')}">
+                                <span th:text="${error}"></span>
                             </div>
+
                         </div>
                     </div>
 
-                    <fieldset class="col-md-6">
-                        <legend class="form-label">Calidad <span aria-hidden="true">*</span></legend>
+                    <div class="col-md-6 mb-2">
 
-                        <div class="opciones-calidad">
-                            <div th:each="opcion : ${calidades}">
-                                <input  type="radio" class="form-check-input" th:field="*{calidad}" th:value="${opcion}" required
-                                       th:errorclass="is-invalid" th:attr="aria-invalid=${#fields.hasErrors('calidad')}">
-                                <label th:for="${#ids.prev('calidad')}" th:text="${opcion.etiqueta}"></label>
+                        <label class="form-label">Parcela</label>
+
+                        <select class="form-select"
+                                th:field="*{parcela}"
+                                th:errorclass="is-invalid" required>
+
+                            <option value="">Selecciona una parcela</option>
+
+                            <option th:each="pa : ${parcelas}" th:value="${pa.getId()}"
+                                    th:text="${pa?.getNombre()}"
+                                    th:selected="${pa.getId() == produccion?.parcela?.getId()}">
+                            </option>
+
+                        </select>
+                        <div>
+                            <div class="invalid-feedback" th:errors="*{parcela}"></div>
+                        </div>
+
+                    </div>
+                    <div class="col-md-6">
+
+                        <h2 class="form-label my-3">Calidad</h2>
+
+                        <div>
+                            <div class="form-check" th:each="opcion : ${calidades}">
+
+                                <label class="form-check-label" th:text="${opcion.etiqueta}">
+                                </label>
+                                <input type="radio" class="form-check-input" th:field="*{calidad}" th:value="${opcion}"
+                                       required
+                                       th:errorclass="is-invalid">
+
                             </div>
                         </div>
-                        <div><span class="text-danger small" th:errors="*{calidad}"></span></div>
-                    </fieldset>
+
+                        <div>
+                            <span class="text-danger small" th:errors="*{calidad}"></span>
+                        </div>
+
+                    </div>
+
 
                 </div>
 
                 <div th:replace="~{fragmentos/comunes :: botonesFormulario(*{id == null} ? @{/producciones} : @{/producciones/{id}(id=*{id})})}"></div>
+
             </form>
+
         </div>
+
     </section>
 
 </th:block>
+
 </html>
