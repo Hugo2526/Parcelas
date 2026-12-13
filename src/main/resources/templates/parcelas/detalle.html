@@ -2,35 +2,25 @@
 <html lang="es" xmlns:th="http://www.thymeleaf.org"
       th:replace="~{fragmentos/base :: pagina(${parcela.nombre}, 'parcelas', ~{::contenido})}">
 <th:block th:fragment="contenido">
-
-<header th:replace="~{fragmentos/comunes :: headerDetalle(
+    <section th:replace="~{fragmentos/comunes :: headerDetalle(
         nombre='Parcelas',
         ruta='/parcelas',
         titulo=${parcela.nombre},
-        referencia=|Parcela n.º ${parcela.id}|,
+        referencia=|Parcela nm ${parcela.id}|,
         icono='bi-map',
         editar=@{/parcelas/{id}/editar(id=${parcela.id})},
         grado=null)}">
 
-</header>
-    <article class="panel-bloque ficha" th:object="${parcela}">
-        <section>
-            <h2>Superficie registrada</h2>
+    </section>
+    <section class="panel-bloque ficha" th:object="${parcela}">
+        <article class="ficha-resumen p-3">
+            <h2>Superficie</h2>
             <p class="detalle-medida">
-                <strong th:text="*{#numbers.formatDecimal(superficie,1,'POINT',2,'COMMA')}"></strong>
+                <strong th:text="*{superficie}"></strong>
                 <span>ha</span>
             </p>
-            <dl class="ficha-panel">
-                <div><dt>Cultivo</dt><dd><span th:replace="~{fragmentos/comunes :: badgeCultivo(*{tipoCultivo})}"></span></dd></div>
-                <div><dt><i class="bi bi-geo-alt" aria-hidden="true"></i> Ubicación</dt><dd th:text="*{ubicacion ?: 'Sin especificar'}"></dd></div>
-            </dl>
 
-            <div class="pie-ficha">
-                <button th:replace="~{fragmentos/comunes :: botonEliminar(@{/parcelas/{id}/eliminar(id=*{id})}, *{nombre}, true)}"></button>
-            </div>
-        </section>
-        <figure>
-            <svg aria-hidden="true" class="ilustracion" fill="none" viewBox="0 0 320 260">
+            <svg class="ilustracion" fill="none" viewBox="0 0 320 260">
 
                 <g opacity="0.14" stroke="currentColor" stroke-dasharray="3 4" stroke-width="1">
                     <line x1="20" x2="300" y1="50" y2="50"></line>
@@ -61,7 +51,107 @@
                 <circle cx="214" cy="208" fill="var(--panel)" r="4.5" stroke="currentColor" stroke-width="2"></circle>
                 <circle cx="58" cy="186" fill="var(--panel)" r="4.5" stroke="currentColor" stroke-width="2"></circle>
             </svg>
-        </figure>
-    </article>
+        </article>
+        <article class="ficha-datos  p-3">
+            <h2 class="titulo-widget"><i class="bi bi-map"></i> Datos de la parcela</h2>
+            <dl class="ficha-panel">
+                <div>
+                    <dt>
+                        Cultivo
+                    </dt >
+                    <dd>
+                    <span th:replace="~{fragmentos/comunes :: badgeCultivo(*{tipoCultivo})}"></span>
+                    </dd>
+                </div>
+                <div>
+                    <dt>Ubicación</dt>
+                    <dd th:text="*{ubicacion ?: 'Sin especificar'}">
+                    </dd>
+                </div>
+            </dl>
+
+        </article>
+    </section>
+
+    <section class="panel-bloque my-3">
+
+        <div class="bloque-cabecera">
+            <h2 class="titulo-widget"><i class="bi bi-broadcast"></i> Sensores instalados</h2>
+            <a class="panel-control ms-auto" th:href="@{/sensors/new(parcela_id=${parcela.id})}">Nuevo sensor</a>
+        </div>
+
+        <p class="aviso-relacion" th:if="${#lists.isEmpty(sensores)}">
+            No hay sensores instalados en esta parcela.
+        </p>
+
+        <div class="tabla-panel table-responsive" th:unless="${#lists.isEmpty(sensores)}">
+
+            <table class="table">
+                <thead>
+                <tr>
+                    <th >Código</th>
+                    <th >Tipo</th>
+                    <th  class="text-end">Historial</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="s : ${sensores}">
+                    <td class="registro-titulo"><a th:href="@{/sensors/{id}(id=${s.id})}" th:text="${s.codigo}"></a></td>
+                    <td th:text="${s.tipo.name() == 'PH' ? 'pH' : #strings.capitalize(#strings.toLowerCase(s.tipo.name()))}"></td>
+                    <td class="text-end">
+                        <a class="panel-control" th:href="@{/lecturas(sensor=${s.id})}" title="Ver lecturas">
+                            <i class="bi bi-graph-up"></i>
+                            <span>Ver lecturas</span>
+                        </a>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section class="panel-bloque  my-3">
+        <div class="bloque-cabecera">
+            <h2 class="titulo-widget"><i class="bi bi-basket"></i> Producciones de la parcela</h2>
+            <a class="panel-control ms-auto" th:href="@{/producciones/new(parcela_id=${parcela.id})}">Registrar producción</a>
+        </div>
+
+
+        <p class="aviso-relacion" th:if="${#lists.isEmpty(producciones)}">
+            No hay producciones en esta parcela.
+        </p>
+        <div class="tabla-panel table-responsive" th:unless="${#lists.isEmpty(producciones)}">
+            <table class="table">
+
+                <thead>
+
+                <tr>
+                    <th >Fecha</th>
+                    <th >Producto</th>
+                    <th  class="text-end">Cantidad</th>
+                    <th >Calidad</th>
+                </tr>
+
+                </thead>
+
+                <tbody>
+                <tr th:each="p : ${producciones}">
+                    <td th:text="${#temporals.format(p.fechaRecoleccion,'dd/MM/yyyy')}"></td>
+                    <td class="registro-titulo">
+
+                        <a th:href="@{/producciones/{id}(id=${p.id})}" th:text="${p.producto.etiqueta}">
+
+                        </a>
+                    </td>
+                    <td class="medida text-end" th:text="|${p.cantidadKg} kg|"></td>
+
+                    <td>
+                        <span th:replace="~{fragmentos/comunes :: badgeCalidad(${p.calidad})}"></span>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
 </th:block>
 </html>

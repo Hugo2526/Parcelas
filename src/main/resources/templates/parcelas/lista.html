@@ -2,27 +2,30 @@
 <html lang="es" xmlns:th="http://www.thymeleaf.org"
       th:replace="~{fragmentos/base :: pagina('Parcelas', 'parcelas', ~{::contenido})}">
 <th:block th:fragment="contenido">
+    <header th:replace="~{fragmentos/comunes :: headerPanel('Parcelas','/parcelas/nueva','Nueva parcela')}"></header>
 
-    <section th:with="superficie=${(#aggregates.sum(parcelas.![superficie]) ?: 0)}">
-
-        <div  th:replace="~{fragmentos/comunes :: headerPanel('Parcelas','/parcelas/nueva','Nueva parcela')}"></div>
-
+    <section class="directorio-panel">
 
         <div class="panel-datos my-3">
-            <dl class="metricas">
-                <div th:replace="~{fragmentos/comunes :: tarjetaStyle1('Superficie total',${#numbers.formatDecimal(superficie,1,'POINT',2,'COMMA')},'bi-bounding-box','ha')}"></div>
-            </dl>
-        </div>
 
-        <div th:replace="~{fragmentos/comunes :: filterNombreTipo(@{/parcelas}, @{/parcelas/buscar}, 'Buscar por nombre…', 'Todos los cultivos')}"></div>
+            <dl class="metricas">
+
+                <div th:replace="~{fragmentos/comunes :: tarjetaStyle1('Parcelas',${#lists.size(parcelas)},'bi-map','')}"></div>
+                <div th:replace="~{fragmentos/comunes :: tarjetaStyle1('Superficie total',${superficie},'bi-bounding-box','ha')}"></div>
+                <div th:replace="~{fragmentos/comunes :: tarjetaStyle1('Cultivos Totales',${#lists.size(tipos)},'bi-flower1','')}"></div>
+            </dl>
+
+        </div>
+        <div th:replace="~{fragmentos/comunes :: filterNombreTipo(@{/parcelas}, @{/parcelas/buscar}, 'Buscar', 'Todos')}"></div>
 
         <div id="resultados">
 
-            <div th:fragment="tablaParcelas"  class="panel-resultados">
+            <div th:fragment="tablaParcelas" class="panel-resultados">
+
 
                 <div class="panel-bloque directorio-registros">
                     <div class="bloque-cabecera">
-                        <h2 id="directorio-titulo" class="titulo-widget"><i class="bi bi-map" aria-hidden="true"></i> Directorio de parcelas</h2>
+                        <h2 class="titulo-widget"><i class="bi bi-map"></i> lista de parcelas</h2>
                     </div>
 
                     <div th:replace="~{fragmentos/comunes :: sinResultados(${parcelas},@{/parcelas})}"></div>
@@ -30,49 +33,36 @@
                     <div th:unless="${#lists.isEmpty(parcelas)}" class="table-responsive tabla-panel">
 
                         <table class="table align-middle">
-                            <caption class="visually-hidden">Directorio de parcelas</caption>
                             <thead>
                             <tr>
-
-                                <th class="numero-fila" scope="col">N.º</th>
-                                <th scope="col">Nombre</th>
-                                <th scope="col">Ubicación</th>
-                                <th scope="col">Cultivo</th>
-                                <th scope="col" class="text-md-end">Superficie</th>
-                                <th scope="col" class="text-end">Acciones</th>
-
+                                <th class="numero-fila" >ID</th>
+                                <th >Nombre</th>
+                                <th >Ubicación</th>
+                                <th >Cultivo</th>
+                                <th  class="text-md-end">Superficie</th>
+                                <th  class="text-end">Acciones</th>
                             </tr>
                             </thead>
-
                             <tbody>
 
-                            <tr th:each="r, estado : ${parcelas}">
+                            <tr th:each="parcela : ${parcelas}" >
+                                <td class="numero-fila medida" th:text="${parcela.getId()}"></td>
+                                <td class="registro-titulo">
 
-                                <td class="numero-fila" th:text="${estado.count}"></td>
-
-                                <td class="registro-titulo" th:data-numero="${estado.count}">
-
-                                    <a th:href="@{/parcelas/{id}(id=${r.id})}">
-
-                                        <i class="bi bi-map" aria-hidden="true"></i>
-                                        <span th:text="${r.nombre}"></span>
-
-                                    </a>
+                                <a th:href="@{/parcelas/{id}(id=${parcela.id})}">
+                                <i class="bi bi-map"></i>
+                                <span th:text="${parcela.nombre}"></span>
+                            </a>
 
                                 </td>
-                                <td  th:text="${r.ubicacion}"></td>
-                                <td >
-                                    <span th:replace="~{fragmentos/comunes :: badgeCultivo(${r.tipoCultivo})}"></span>
-                                </td>
-                                <td  class="medida text-md-end" th:text="|${#numbers.formatDecimal(r.superficie,1,'POINT',2,'COMMA')} ha|"></td>
-                                <td class="text-end">
-                                    <div th:replace="~{fragmentos/comunes :: botonesTabla(@{/parcelas/{id}(id=${r.id})},@{/parcelas/{id}/editar(id=${r.id})},@{/parcelas/{id}/eliminar(id=${r.id})}, ${r.nombre})}">
-                                    </div>
-                                </td>
-
+                                <td th:text="${parcela.ubicacion}"></td>
+                                <td><span th:replace="~{fragmentos/comunes :: badgeCultivo(${parcela.tipoCultivo})}"></span></td>
+                                <td class="medida text-md-end" th:text="|${#numbers.formatDecimal(parcela.superficie,1,'POINT',2,'COMMA')} ha|"></td>
+                                <td class="text-end"><div th:replace="~{fragmentos/comunes :: botonesTabla(@{/parcelas/{id}(id=${parcela.id})},@{/parcelas/{id}/editar(id=${parcela.id})},@{/parcelas/{id}/eliminar(id=${parcela.id})}, ${parcela.nombre})}"></div></td>
                             </tr>
 
                             </tbody>
+
                         </table>
                     </div>
                 </div>

@@ -2,12 +2,13 @@
 <html lang="es" xmlns:th="http://www.thymeleaf.org"
       th:replace="~{fragmentos/base :: pagina('Parcela', 'parcelas', ~{::contenido})}">
 <th:block th:fragment="contenido">
-    <div th:replace="~{fragmentos/comunes :: headerFormulario('Parcelas','/parcelas',${parcela.id == null ? 'Nueva parcela' : 'Editar parcela'})}"></div>
 
-    <section class="panel-bloque  my-3">
+    <div th:replace="~{fragmentos/comunes :: headerFormulario('Parcelas','/parcelas',${parcela.getId() == null ? 'Nueva parcela' : 'Editar parcela'})}"></div>
+
+    <section class="panel-bloque my-3">
         <div class="edicion-campos">
 
-            <form th:action="@{/parcelas}" th:object="${parcela}" method="post" class="needs-validation">
+            <form th:action="@{/parcelas}" th:object="${parcela}" method="post">
 
                 <div th:replace="~{fragmentos/comunes :: erroresFormulario}"></div>
 
@@ -18,8 +19,7 @@
                     <div class="col-md-6">
                         <label for="nombre" class="form-label">Nombre</label>
                         <input type="text" maxlength="60" class="form-control" th:field="*{nombre}"
-                               th:errorclass="is-invalid" th:attr="aria-invalid=${#fields.hasErrors('nombre')}"
-                               required>
+                               th:errorclass="is-invalid" required>
                         <div>
                             <span class="text-danger small" th:errors="*{nombre}"></span>
                         </div>
@@ -28,8 +28,10 @@
                     <div class="col-md-6">
                         <label for="ubicacion" class="form-label">Ubicación</label>
                         <input type="text" class="form-control" maxlength="80" th:field="*{ubicacion}"
-                               th:errorclass="is-invalid" th:attr="aria-invalid=${#fields.hasErrors('ubicacion')} " required>
-                        <div><span class="text-danger small" th:errors="*{ubicacion}"></span></div>
+                               th:errorclass="is-invalid" required>
+                        <div>
+                            <span class="text-danger small" th:errors="*{ubicacion}"></span>
+                        </div>
                     </div>
 
                     <div class="col-md-6">
@@ -37,23 +39,26 @@
                         <div class="input-group">
                             <input type="number" class="form-control" th:field="*{superficie}"
                                    inputmode="decimal" min="0.01" max="5000" step="0.01" required
-                                   th:errorclass="is-invalid" th:attr="aria-invalid=${#fields.hasErrors('superficie')}">
+                                   th:errorclass="is-invalid">
                             <span class="input-group-text">ha</span>
                         </div>
-                        <small id="ayuda-superficie" class="ayuda">Ejemplo: 3,14</small>
-                        <div><span class="text-danger small" th:errors="*{superficie}"></span></div>
+                        <div>
+                            <span class="text-danger small" th:errors="*{superficie}"></span>
+                        </div>
                     </div>
 
                     <div class="col-md-6">
                         <label for="tipoCultivo" class="form-label">Tipo de cultivo</label>
                         <select class="form-select" th:field="*{tipoCultivo}" required
-                                th:errorclass="is-invalid" th:attr="aria-invalid=${#fields.hasErrors('tipoCultivo')}">
+                                th:errorclass="is-invalid">
 
                             <option value="">Selecciona un tipo</option>
                             <option th:each="tipo : ${tipos}" th:value="${tipo}" th:text="${tipo.etiqueta}"></option>
 
                         </select>
-                        <div><span class="text-danger small" th:errors="*{tipoCultivo}"></span></div>
+                        <div>
+                            <span class="text-danger small" th:errors="*{tipoCultivo}"></span>
+                        </div>
                     </div>
                 </div>
 
