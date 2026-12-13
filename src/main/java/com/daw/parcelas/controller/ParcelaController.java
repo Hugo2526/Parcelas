@@ -93,10 +93,15 @@ public class ParcelaController {
 
     //Elimina una parcela por ID y redirige a la lista de parcelas
     @PostMapping("/{id}/eliminar")
-    public String eliminar(@PathVariable Long id,RedirectAttributes flash) {
+    public String eliminar(@PathVariable Long id, RedirectAttributes flash) {
+        try {
         parcelaService.eliminar(id);
         flash.addFlashAttribute("mensaje", "Parcela eliminada correctamente");
         return "redirect:/parcelas";
+        } catch (IllegalStateException e) {
+            flash.addFlashAttribute("mensajeError", e.getMessage());
+            return "redirect:/parcelas/" + id;
+        }
     }
 
     //Muestra las parcelas filtradas por tipo de cultivo
@@ -127,7 +132,6 @@ public class ParcelaController {
 
         Parcela parcela = parcelaService.buscarPorId(id);
 
-
         model.addAttribute("parcela", parcela);
         model.addAttribute("tipos", TipoCultivo.values());
         return "parcelas/formulario";
@@ -139,7 +143,6 @@ public class ParcelaController {
                          @PageableDefault(size = 6, sort = "nombre", direction = Sort.Direction.ASC)
                          Pageable pageable,
                          Model model) {
-
 
         // mismo modelo que listar (sacadlo a un método privado para no repetirlo)
         var parcelas = parcelaService.getAllParcelasByNameAndTipo(q, tipo);
