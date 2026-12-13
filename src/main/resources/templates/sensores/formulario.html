@@ -6,20 +6,19 @@
     <section class="panel-bloque my-3">
         <div class="edicion-campos">
 
-            <form th:object="${sensor}" th:action="@{/sensors}" th:method="post" novalidate>
-                <div class="alert alert-danger" role="alert" th:if="${#fields.hasAnyErrors()}">
-                    <strong>Revisa los datos del formulario.</strong>
-                    <div th:each="error : ${#fields.errors('*')}"
-                         th:text="${error == '{sensor.parcela.obligatoria}' ? 'Indica una parcela válida para el sensor.' : error}"></div>
-                </div>
+            <form th:object="${sensor}" th:action="@{/sensors}" th:method="post">
+
+                <div th:replace="~{fragmentos/comunes :: erroresFormulario}"></div>
+
+
                 <input type="hidden" th:field="*{id}">
+
 
                 <div class="row g-3">
                     <h2 class="grupo-formulario">Datos del sensor</h2>
                     <div class="col-md-6">
                         <label for="fechaInstalacion" class="form-label">Fecha de instalación</label>
-                        <input type="date" class="form-control" th:field="*{fechaInstalacion}"
-                               th:max="${#temporals.format(#temporals.createToday(), 'yyyy-MM-dd')}"
+                        <input type="date" class="form-control" th:field="*{fechaInstalacion}" required
                                th:errorclass="is-invalid"
                                th:attr="aria-invalid=${#fields.hasErrors('fechaInstalacion')}">
                         <div class="text-danger small" th:errors="*{fechaInstalacion}"></div>
@@ -47,7 +46,7 @@
 
                     <div class="col-md-6">
                         <label for="estado" class="form-label">Estado</label>
-                        <input type="text" class="form-control" th:field="*{estado}"
+                        <input type="text" class="form-control" th:field="*{estado}"  required
                                th:errorclass="is-invalid" th:attr="aria-invalid=${#fields.hasErrors('estado')}">
 
                         <div>
@@ -60,7 +59,7 @@
                         <select class="form-select" th:field="*{tipo}" required
                                 th:errorclass="is-invalid" th:attr="aria-invalid=${#fields.hasErrors('tipo')}">
                             <option value="">Selecciona un tipo</option>
-                            <option th:each="tipo : ${tipos}" th:value="${tipo}" th:text="${tipo.name() == 'PH' ? 'pH' : #strings.capitalize(#strings.toLowerCase(tipo.name()))}"></option>
+                            <option th:each="tipo : ${tipos}" th:value="${tipo}" th:text="${tipo.name()}"></option>
                         </select>
 
                         <div>
@@ -70,7 +69,7 @@
 
                     <div class="col-md-6">
                         <label for="unidadMedida" class="form-label">Unidad de medida</label>
-                        <input type="text" class="form-control" th:field="*{unidadMedida}"
+                        <input type="text" class="form-control" th:field="*{unidadMedida}"  required
                                th:errorclass="is-invalid" th:attr="aria-invalid=${#fields.hasErrors('unidadMedida')}">
 
                         <div>
@@ -78,14 +77,41 @@
                         </div>
                     </div>
 
-                    <input type="hidden" th:field="*{parcela.id}">
+                    <div  class="col-md-6 mb-2">
 
-                    <h2 class="grupo-formulario">Ubicación</h2>
+                        <label class="form-label">Parcela</label>
+
+                        <select class="form-select"
+                                th:field="*{parcela}"
+                                th:errorclass="is-invalid" required th:attr="aria-invalid=${#fields.hasErrors('parcela')}">
+
+                            <option value="">Selecciona una parcela</option>
+
+                            <option th:each="pa : ${parcelas}" th:value="${pa.getId()}"
+                                    th:text="${pa?.getNombre()}"
+                                    th:selected="${pa.getId() == sensor?.parcela?.getId()}">
+                            </option>
+
+                        </select>
+                        <div>
+                            <div class="invalid-feedback" th:errors="*{parcela}"></div>
+                        </div>
+
+                    </div>
+
+                    <div class="col-md-6">
+                        <label for="codigo" class="form-label">Código</label>
+                        <input type="text" class="form-control" th:field="*{codigo}" required
+                               th:errorclass="is-invalid" th:attr="aria-invalid=${#fields.hasErrors('codigo')}">
+                        <div>
+                            <span class="text-danger small" th:errors="*{codigo}"></span>
+                        </div>
+                    </div>
+
                     <div class="col-md-6">
                         <label for="latitud" class="form-label">Latitud</label>
-                        <input type="number" class="form-control" min="-90" max="90" th:field="*{latitud}" inputmode="decimal" step="0.01"
+                        <input type="number" class="form-control" th:field="*{latitud}" required inputmode="decimal" step="0.01"
                                th:errorclass="is-invalid" th:attr="aria-invalid=${#fields.hasErrors('latitud')}">
-                        <small id="ayuda-latitud" class="ayuda">Ejemplo 37,24°</small>
                         <div>
                             <span class="text-danger small" th:errors="*{latitud}"></span>
                         </div>
@@ -93,13 +119,15 @@
 
                     <div class="col-md-6">
                         <label for="longitud" class="form-label">Longitud</label>
-                        <input type="number" class="form-control" min="-180" max="180"  th:field="*{longitud}" inputmode="decimal" step="0.01"
+                        <input type="number" class="form-control" th:field="*{longitud}" required inputmode="decimal" step="0.01"
                                th:errorclass="is-invalid" th:attr="aria-invalid=${#fields.hasErrors('longitud')}">
-                        <small id="ayuda-longitud" class="ayuda">Ejemplo -1,92°</small>
                         <div>
                             <span class="text-danger small" th:errors="*{longitud}"></span>
                         </div>
                     </div>
+
+
+
                 </div>
 
                 <div th:replace="~{fragmentos/comunes :: botonesFormulario(*{id == null} ? @{/sensors} : @{/sensors/{id}(id=*{id})})}"></div>
