@@ -7,9 +7,9 @@
 
 <!-- ----------------------- start nav ------------------------ -->
 <nav th:fragment="rutaPagina(modulo, ruta, actual)" class="ruta d-flex align-items-center">
-    <a class="volver-lista" th:href="@{${ruta}}" th:text="${modulo}"></a>
+    <a th:href="@{${ruta}}" th:text="${modulo}"></a>
     /
-    <span aria-current="page" th:text="${actual}"></span>
+    <span th:text="${actual}"></span>
 </nav>
 <!-- ----------------------- end nav ------------------------ -->
 
@@ -41,7 +41,7 @@
     </div>
     <div class="acciones-ficha d-flex align-items-center gap-2 ms-auto">
         <a class="btn panel-control volver-lista" th:href="@{${ruta}}">
-            <i class="bi bi-arrow-left" aria-hidden="true"></i>
+            <i class="bi bi-arrow-left"></i>
             Volver
         </a>
         <a class="btn panel-accion volver-lista" th:href="${editar}">
@@ -60,8 +60,8 @@
     </div>
     <div class="acciones-form d-flex align-items-center gap-2 ms-auto">
 
-        <a class="btn panel-control volver-lista" th:href="@{${destino}}">
-            <i class="bi bi-arrow-left" aria-hidden="true"></i>
+        <a class="btn panel-control" th:href="@{${ruta}}">
+            <i class="bi bi-arrow-left"></i>
             Volver
         </a>
     </div>
@@ -95,7 +95,7 @@
             <div class="col-12 col-sm">
                 <label class="visually-hidden" for="filtro-q">Nombre</label>
                 <div class="campo-buscar">
-                    <i class="bi bi-search" aria-hidden="true"></i>
+                    <i class="bi bi-search"></i>
                     <input class="form-control" type="search" id="filtro-q" name="q"
                            th:value="${q}" th:placeholder="${texto}">
                 </div>
@@ -115,8 +115,17 @@
                         <option th:if="${seccion == 'sensors'}"
                                 th:value="${opcion.name()}"
                                 th:selected="${opcion.name() == tipo}"
-                                th:text="${opcion.name() == 'PH' ? 'pH' : #strings.capitalize(#strings.toLowerCase(opcion.name()))}"></option>
+                                th:text="${opcion.name()}"></option>
                     </th:block>
+                </select>
+            </div>
+            <div th:if="${seccion == 'sensors'}" class="col-12 col-sm">
+                <label class="visually-hidden" for="filtro-parcela">Parcela</label>
+                <select class="form-select" id="filtro-parcela" name="parcela">
+                    <option value="TODOS">Todas las Parcelas</option>
+                    <option th:each="par : ${parcelas}"
+                            th:value="${par.getId()}" th:selected="${par.getId().toString() == parcela}"
+                            th:text="${par.getNombre()}"></option>
                 </select>
             </div>
             <div th:replace="~{:: botonesFiltro(${ruta})}"></div>
@@ -148,19 +157,30 @@
                             th:text="${opcion.etiqueta}"></option>
                 </select>
             </div>
+            <div class="col-12 col-sm">
+                <label class="visually-hidden" for="filtro-parcela">Parcela</label>
+                <select class="form-select" id="filtro-parcela" name="parcela">
+                    <option value="TODOS">Todas las Parcelas</option>
+                    <option th:each="par : ${parcelas}"
+                            th:value="${par.getId()}" th:selected="${par.getId().toString() == parcela}"
+                            th:text="${par.getNombre()}"></option>
+                </select>
+            </div>
             <div th:replace="~{:: botonesFiltro(@{/producciones})}"></div>
         </div>
     </form>
 </div>
 <!-- ----------------------- end filter nombre 3 tipo ------------------------ -->
 
+
+
 <!-- ----------------------- start botones filtro ------------------------ -->
 <div th:fragment="botonesFiltro(ruta)" class="col-auto d-flex gap-2">
     <button class="btn filtrar" type="submit">
-        <i class="bi bi-funnel" aria-hidden="true"></i> Filtrar
+        <i class="bi bi-funnel"></i> Filtrar
     </button>
     <a class="btn panel-control" th:href="${ruta}">
-        <i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i> Limpiar
+        <i class="bi bi-arrow-counterclockwise"></i> Limpiar
     </a>
 </div>
 <!-- ----------------------- end botones filtro ------------------------ -->
@@ -169,9 +189,11 @@
 <!-- ----------------------- start sin resultados ------------------------ -->
 <div th:fragment="sinResultados(lista, ruta)"
     th:if="${#lists.isEmpty(lista)}" class="estado-vacio" role="status">
-    <i class="bi bi-search" aria-hidden="true"></i>
-    <strong>No hay resultados para estos filtros.</strong>
-    <a class="btn panel-control" th:href="${ruta}">Limpiar filtros</a>
+    <span>
+        <i class="bi bi-search"></i>
+
+    </span> <strong>No hay resultados</strong>
+    <a class="btn panel-control" th:href="${ruta}">Volver</a>
 </div>
 <!-- ----------------------- end sin resultados ------------------------ -->
 
@@ -179,11 +201,11 @@
 <!-- ----------------------- start botones tabla ------------------------ -->
 <div th:fragment="botonesTabla(ruta, edit, delete, name)" class="acciones-tabla d-flex justify-content-end align-items-center">
     <a class="btn panel-control" title="Ver detalle" th:href="${ruta}">
-        <i class="bi bi-eye" aria-hidden="true"></i>
+        <i class="bi bi-eye"></i>
         <span class="d-md-none">Ver</span>
     </a>
     <a class="btn panel-control" title="Editar" th:href="${edit}">
-        <i class="bi bi-pencil" aria-hidden="true"></i>
+        <i class="bi bi-pencil"></i>
         <span class="d-md-none">Editar</span>
     </a>
     <button th:replace="~{:: botonEliminar(${delete},${name},false)}"></button>
@@ -195,19 +217,18 @@
 <button th:fragment="botonEliminar(url, nombre, ficha)" type="button" class="btn panel-control"
     th:classappend="${ficha} ? 'borrar-ficha'" title="Eliminar"
     th:data-modal-url="${url}" th:data-nombre="${nombre}">
-    <i class="bi bi-trash3" aria-hidden="true"></i>
+    <i class="bi bi-trash3"></i>
     <span th:classappend="${!ficha} ? 'd-md-none'">Eliminar</span>
 </button>
 <!-- ---------------------- end botn eliminar ------------------------ -->
 
 <!-- --  --------------------- start modal eliminar ------------------------ -->
-<div th:fragment="modalEliminar" class="modal fade" id="deleteModal" tabindex="-1"
-    aria-hidden="true">
+<div th:fragment="modalEliminar" class="modal fade" id="deleteModal" tabindex="-1">
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content">
             <div class="modal-header">
                 <h5 class="modal-title" id="deleteModalLabel">
-                    <i class="bi bi-trash3 me-2" aria-hidden="true"></i>
+                    <i class="bi bi-trash3 me-2"></i>
                     Confirmar eliminación
                 </h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
@@ -239,8 +260,7 @@
     <div class="alert alert-dismissible fade show"
         th:classappend="${mensajeError != null ? 'alert-danger' : 'alert-success'}" role="alert">
         <i class="bi me-2"
-            th:classappend="${mensajeError != null ? 'bi-exclamation-triangle' : 'bi-check-circle-fill'}"
-            aria-hidden="true"></i>
+            th:classappend="${mensajeError != null ? 'bi-exclamation-triangle' : 'bi-check-circle-fill'}"></i>
         <span th:text="${mensajeError ?: mensaje}"></span>
         <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
     </div>
@@ -250,7 +270,7 @@
 
 <!-- ----------------------- start pages errors ------------------------ -->
 <section th:fragment="errorServidor(codigo, path)" class="panel-bloque estado-error">
-    <svg aria-hidden="true" class="ilustracion" fill="none" viewBox="0 0 280 180">
+    <svg class="ilustracion" fill="none" viewBox="0 0 280 180">
         <path d="M16 144 C 68 122, 118 154, 178 132 C 218 118, 248 134, 266 124" stroke="var(--borde)" stroke-width="1.2"></path>
         <path d="M16 160 C 74 140, 124 168, 184 148 C 224 134, 250 148, 266 140" stroke="var(--borde)" stroke-opacity="0.65" stroke-width="1.2"></path>
         <path d="M62 48 L128 32 L182 54 L218 38 L218 106 L160 124 L98 108 L62 120 Z" stroke="var(--menta)" stroke-dasharray="5 5" stroke-opacity="0.45" stroke-width="1.4"></path>
@@ -282,20 +302,20 @@
         <span th:case="504">El servidor tardó demasiado en responder. Inténtalo de nuevo más tarde.</span>
         <span th:case="*">No hemos podido completar la solicitud en este momento. Inténtalo de nuevo en unos instantes o regresa al panel principal.</span>
     </p>
-    <a class="btn panel-accion" th:href="@{/}"><i class="bi bi-grid" aria-hidden="true"></i>Volver al panel</a>
+    <a class="btn panel-accion" th:href="@{/}"><i class="bi bi-grid"></i>Volver al panel</a>
 </section>
 
 <main th:fragment="errorCard(tituloError)" class="main-content">
     <div class="main-content-inner">
         <section class="panel-bloque estado-error text-center">
-            <i class="bi bi-exclamation-triangle display-3" aria-hidden="true"></i>
+            <i class="bi bi-exclamation-triangle display-3"></i>
             <strong th:text="|Error ${status ?: '500'}|"></strong>
             <h1 th:text="${tituloError}">No se pudo completar la solicitud</h1>
             <p>
                 No hemos podido completar la solicitud en este momento. Inténtalo de nuevo en unos instantes o regresa al panel principal.
             </p>
             <a class="btn panel-accion" th:href="@{/}">
-                <i class="bi bi-grid" aria-hidden="true"></i>
+                <i class="bi bi-grid"></i>
                 Volver al panel
             </a>
         </section>
@@ -307,7 +327,7 @@
 <!-- ----------------------- start tarjetas ------------------------ -->
 <div th:fragment="tarjetaStyle1(nombre, cantidad, icono, unidad)" class="d-flex">
     <dt>
-        <i class="bi" th:classappend="${icono}" aria-hidden="true"></i>
+        <i class="bi" th:classappend="${icono}"></i>
         <span th:text="${nombre}"></span>
     </dt>
     <dd>
@@ -319,7 +339,7 @@
 
 <!-- ----------------------- start badge de cultivo ------------------------ -->
 <div th:fragment="badgeCultivo(tipo)" class="badge rounded-pill calidad-panel">
-    <i class="bi bi-flower2" aria-hidden="true"></i>
+    <i class="bi bi-flower2"></i>
     <span th:text="${tipo?.etiqueta ?: 'Sin especificar'}"></span>
 </div>
 <!-- ----------------------- end badge de cultivo ------------------------ -->
@@ -328,22 +348,22 @@
 <div th:fragment="badgeCalidad(grado)" th:switch="${grado?.name()}">
 
     <span th:case="'EXTRA'" class="badge calidad-panel calidad-panel--extra">
-        <i class="bi bi-star-fill" aria-hidden="true"></i>
+        <i class="bi bi-star-fill"></i>
         Extra
     </span>
 
     <span th:case="'PRIMERA'" class="badge calidad-panel calidad-panel--primera">
-        <i class="bi bi-star-half" aria-hidden="true"></i>
+        <i class="bi bi-star-half"></i>
         Primera
     </span>
 
     <span th:case="'SEGUNDA'" class="badge calidad-panel calidad-panel--segunda">
-        <i class="bi bi-star" aria-hidden="true"></i>
+        <i class="bi bi-star"></i>
         Segunda
     </span>
 
     <span th:case="*" class="badge calidad-panel">
-        <i class="bi bi-dash-circle" aria-hidden="true"></i>
+        <i class="bi bi-dash-circle"></i>
         Sin calidad
     </span>
 
@@ -351,10 +371,10 @@
 <!-- ----------------------- end badge de calidad ------------------------ -->
 
 <!-- ----------------------- start icono de producto ------------------------ -->
-<div th:fragment="iconoProducto(producto)" th:switch="${producto?.name()}" class="cultivo">
+<div th:fragment="iconoProducto(producto)" th:switch="${producto}" class="cultivo">
 
     <span th:case="'ALMENDRA'">
-        <svg aria-hidden="true" class="icono" fill="none" stroke="currentColor"
+        <svg class="icono" fill="none" stroke="currentColor"
             stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24">
             <path d="M12 3c-4 3-6 7-6 11a6 6 0 0 0 12 0c0-4-2-8-6-11z"></path>
             <path d="M12 8v9" opacity="0.5"></path>
@@ -362,7 +382,7 @@
     </span>
 
     <span th:case="'PISTACHO'">
-        <svg aria-hidden="true" class="icono" fill="none" stroke="currentColor"
+        <svg class="icono" fill="none" stroke="currentColor"
             stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24">
             <ellipse cx="12" cy="12" rx="5.5" ry="8"></ellipse>
             <path d="M12 4v16"></path>
@@ -370,7 +390,7 @@
     </span>
 
     <span th:case="'UVA'">
-        <svg aria-hidden="true" class="icono" fill="none" stroke="currentColor"
+        <svg class="icono" fill="none" stroke="currentColor"
             stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24">
             <path d="M12 3v3"></path>
             <circle cx="9.5" cy="9.5" r="2.2"></circle>
@@ -382,7 +402,7 @@
     </span>
 
     <span th:case="'PIMIENTO'">
-        <svg aria-hidden="true" class="icono" fill="none" stroke="currentColor"
+        <svg class="icono" fill="none" stroke="currentColor"
             stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24">
             <path d="M12 4c1.5 0 2.5 1 2.5 2.5"></path>
             <path d="M7 9c0-2 2-3 5-3s5 1 5 3c0 5-1.5 10-5 11-3.5-1-5-6-5-11z"></path>
