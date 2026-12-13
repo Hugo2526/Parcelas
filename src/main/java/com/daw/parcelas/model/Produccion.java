@@ -42,7 +42,7 @@ public class Produccion {
     @Column(nullable = false)
     private Calidad calidad;
 
-    @NotNull(message = "{produccion .parcela.obligatoria}")
+    @NotNull(message = "{produccion.parcela.obligatoria}")
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "parcela_id", nullable = false)
     private Parcela parcela;
