@@ -32,13 +32,11 @@ function init() {
         const cerrada = document.body.classList.contains("sidebar-collapsed");
         const texto = cerrada ? "Ampliar menú" : "Contraer menú";
         desktopCollapseBtn.title = texto;
-        desktopCollapseBtn.setAttribute("aria-expanded", !cerrada);
     }
 
     function mostrarMenu(abierto) {
         sidebar.classList.toggle("show", abierto);
         backdrop.classList.toggle("show", abierto);
-        mobileToggleBtn.setAttribute("aria-expanded", abierto);
         for (const zona of document.querySelectorAll("body > header, body > main, body > footer")) {
             zona.inert = abierto;
         }
@@ -68,14 +66,6 @@ function init() {
         if (evento.key === "Escape" && sidebar.classList.contains("show")) mostrarMenu(false);
     });
 
-    // Evitamos repetir el botón de la página en los accesos rápidos.
-    const accionPagina = document.querySelector('.panel-cabecera .panel-accion');
-    for (const enlace of document.querySelectorAll('.menu-atajos a')) {
-        const mismaPagina = enlace.pathname === location.pathname && enlace.search === location.search;
-        if (mismaPagina || enlace.pathname === accionPagina?.pathname) {
-            enlace.remove();
-        }
-    }
 
     // Conservamos los filtros al consultar o editar un registro.
     for (const enlace of document.querySelectorAll('.volver-lista')) {
@@ -105,6 +95,7 @@ function init() {
     const resultados = document.getElementById('resultados');
     let temporizador;
     let peticionEnCurso;
+
     function actualizarResultados() {
         clearTimeout(temporizador); // cada pulsación reinicia la espera
         temporizador = setTimeout(async () => {
