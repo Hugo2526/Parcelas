@@ -4,7 +4,8 @@ import com.daw.parcelas.controller.RecursoNoEncontradoException;
 import com.daw.parcelas.model.Parcela;
 import com.daw.parcelas.model.TipoCultivo;
 import com.daw.parcelas.repository.ParcelaRepository;
-
+import com.daw.parcelas.repository.ProduccionRepository;
+import com.daw.parcelas.repository.SensorRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -15,10 +16,14 @@ import java.util.List;
 public class ParcelaServiceImpl implements ParcelaService {
 
     private final ParcelaRepository parcelaRepository;
+    private final ProduccionRepository produccionRepository;
+    private final SensorRepository sensorRepository;
 
-    public ParcelaServiceImpl(ParcelaRepository parcelaRepository) {
+    public ParcelaServiceImpl(ParcelaRepository parcelaRepository, ProduccionRepository produccionRepository, SensorRepository sensorRepository) {
 
         this.parcelaRepository = parcelaRepository;
+        this.produccionRepository = produccionRepository;
+        this.sensorRepository = sensorRepository;
 
     }
 
@@ -51,9 +56,16 @@ public class ParcelaServiceImpl implements ParcelaService {
     @Override
     @Transactional
     public void eliminar(Long id) {
+        Parcela parcela = buscarPorId(id);
+        long sensores = sensorRepository.countByParcelaId(id);
+        long producciones = produccionRepository.countByParcelaId(id);
+        if (sensores > 0 || producciones > 0) {
+            throw new IllegalStateException(
+                    "No se puede eliminar «%s»: tiene %d sensor(es) y %d producción(es) asociados"
+                            .formatted(parcela.getNombre(), sensores, producciones));
+        }
 
-        parcelaRepository.deleteById(id);
-
+        parcelaRepository.delete(parcela);
     }
 
     // Superficie total
@@ -88,5 +100,15 @@ public class ParcelaServiceImpl implements ParcelaService {
         } else {
             return parcelaRepository.findAllByNombreContainingIgnoreCaseAndTipoCultivoEquals(name, TipoCultivo.valueOf(tipo));
         }
+    }
+
+    @Override
+    public long contarSensores(Long parcelaId) {
+        return sensorRepository.countByParcelaId(parcelaId);
+    }
+
+    @Override
+    public long contarProducciones(Long parcelaId) {
+        return produccionRepository.countByParcelaId(parcelaId);
     }
 }

@@ -19,4 +19,5 @@ public interface SensorService {
 
     void deleteSensorById(Long id);
     List<Sensor> findByParcelaId(Long parcelaId);
+    boolean codigoEnUso(String codigo, Long id);
 }

@@ -89,6 +89,10 @@ public class SensorController {
 
     @PostMapping()
     public String saveSensor(@Valid @ModelAttribute("sensor") Sensor sensor, BindingResult errors, Model model, RedirectAttributes flash) {
+        if (sensorService.codigoEnUso(sensor.getCodigo(), sensor.getId())) {
+            errors.rejectValue("codigo", "sensor.codigo.duplicado", "Ya existe un sensor con ese código");
+        }
+
         if (errors.hasErrors()) {
             model.addAttribute("tipos", TipoSensor.values());
             model.addAttribute("parcelas", parcelaService.listarTodas());
