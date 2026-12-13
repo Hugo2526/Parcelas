@@ -11,7 +11,7 @@
         <div th:replace="~{fragmentos/comunes :: tarjetaStyle1('Superficie total',${superficieTotal},'bi-bounding-box','ha')}"></div>
         <div th:replace="~{fragmentos/comunes :: tarjetaStyle1('Parcelas',${totalParcelas},'bi-map','')}"></div>
         <div th:replace="~{fragmentos/comunes :: tarjetaStyle1('Sensores',${totalSensores},'bi-broadcast','')}"></div>
-        <div th:replace="~{fragmentos/comunes :: tarjetaStyle1('Sensores',${totalSensores},'bi-broadcast','')}"></div>
+        <div th:replace="~{fragmentos/comunes :: tarjetaStyle1('Lecturas',${totalLecturas},'bi-broadcast','')}"></div>
 
         <!--/* <div th:replace="~{fragmentos/comunes :: tarjetaStyle1('Partidas Extra',${totalExtra},'bi-star-fill','')}"></div> */-->
      </dl>
@@ -44,32 +44,32 @@
 
              </tr></thead>
              <tbody>
-             <tr th:unless="${#lists.isEmpty(ultimas)}"  th:each="r : ${ultimas}">
+             <tr th:unless="${#lists.isEmpty(ultimas)}"  th:each="produccion : ${ultimas}">
 
-                 <td class="numero-fila" th:text="${r.id}"></td>
+                 <td class="numero-fila" th:text="${produccion .id}"></td>
 
-                 <td th:text="${#temporals.format(r.fechaRecoleccion,'dd/MM/yyyy')}"></td>
+                 <td th:text="${#temporals.format(produccion .fechaRecoleccion,'dd/MM/yyyy')}"></td>
 
                  <td  class="registro-titulo">
-                     <a th:href="@{/producciones/{id}(id=${r.id})}">
-                         <span th:replace="~{fragmentos/comunes :: iconoProducto(${r.producto})}"></span>
-                         <span th:text="${r.producto?.etiqueta}"></span>
+                     <a th:href="@{/producciones/{id}(id=${produccion .id})}">
+                         <span th:replace="~{fragmentos/comunes :: iconoProducto(${produccion .producto})}"></span>
+                         <span th:text="${produccion .producto?.etiqueta}"></span>
                      </a>
                  </td>
 
-                 <td class="medida text-md-end" th:text="|${#numbers.formatDecimal(r.cantidadKg,1,'POINT',2,'COMMA')} kg|"></td>
+                 <td class="medida text-md-end" th:text="|${#numbers.formatDecimal(produccion .cantidadKg,1,'POINT',2,'COMMA')} kg|"></td>
 
                  <td >
-                     <span th:replace="~{fragmentos/comunes :: badgeCalidad(${r.calidad})}"></span>
+                     <span th:replace="~{fragmentos/comunes :: badgeCalidad(${produccion .calidad})}"></span>
                  </td>
 
                  <td class="text-end"><div class="acciones-tabla">
 
-                     <a class="panel-control" th:href="@{/producciones/{id}(id=${r.id})}" >
+                     <a class="panel-control" th:href="@{/producciones/{id}(id=${produccion .id})}" >
                          <i class="bi bi-eye"></i>
                      </a>
 
-                     <a class="panel-control" th:href="@{/producciones/update/{id}(id=${r.id})}">
+                     <a class="panel-control" th:href="@{/producciones/update/{id}(id=${produccion .id})}">
                          <i class="bi bi-pencil"></i>
                      </a>
                  </div>
