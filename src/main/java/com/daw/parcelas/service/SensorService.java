@@ -9,7 +9,7 @@ public interface SensorService {
 
     List<Sensor> getAllSensors();
 
-    List<Sensor> getAllSensorsByNameAndTipoSensors(String name, String tipo);
+    List<Sensor> getAllSensorsByNameAndTipoSensors(String name, String tipo, String parcela);
 
     Sensor getSensorById(Long id);
 
@@ -17,7 +17,7 @@ public interface SensorService {
 
     Sensor saveSensor(Sensor sensor);
 
-    int deleteSensorById(Long id);
-
+    void deleteSensorById(Long id);
+    List<Sensor> findByParcelaId(Long parcelaId);
     boolean codigoEnUso(String codigo, Long id);
 }

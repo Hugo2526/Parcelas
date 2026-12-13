@@ -30,13 +30,23 @@ public class SensorServiceImpl implements SensorService {
     }
 
     @Override
-    public List<Sensor> getAllSensorsByNameAndTipoSensors(String name, String tipo) {
-        if (tipo.equals("TODOS")) {
+    public List<Sensor> getAllSensorsByNameAndTipoSensors(String name, String tipo, String parcela) {
+
+        if (tipo.equals("TODOS") && parcela.equals("TODOS") ) {
             return sensorRepository.findAllByNameContainingIgnoreCase(name);
-        } else {
+        }
+        if (!tipo.equals("TODOS") && parcela.equals("TODOS") ) {
             return sensorRepository.findAllByNameContainingIgnoreCaseAndTipoEquals(name, TipoSensor.valueOf(tipo));
         }
+
+        if (tipo.equals("TODOS") && !parcela.equals("TODOS") ) {
+            return sensorRepository.findAllByNameContainingIgnoreCaseAndParcelaId(name, Long.valueOf(parcela));
+        }
+
+        return sensorRepository.findAllByNameContainingIgnoreCaseAndTipoEqualsAndParcelaId(name, TipoSensor.valueOf(tipo), Long.valueOf(parcela));
+
     }
+
 
     @Override
     public Sensor getSensorById(Long id) {
@@ -72,5 +82,10 @@ public class SensorServiceImpl implements SensorService {
         return sensorRepository.findByCodigoIgnoreCase(codigo)
                 .filter(sensorExistente -> !sensorExistente.getId().equals(id))
                 .isPresent();
+    }
+
+    @Override
+    public List<Sensor> findByParcelaId(Long parcelaId) {
+        return sensorRepository.findByParcelaId(parcelaId);
     }
 }
