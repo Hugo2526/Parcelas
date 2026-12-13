@@ -3,6 +3,8 @@ package com.daw.parcelas.controller;
 import com.daw.parcelas.model.Parcela;
 import com.daw.parcelas.model.TipoCultivo;
 import com.daw.parcelas.service.ParcelaService;
+import com.daw.parcelas.service.ProduccionService;
+import com.daw.parcelas.service.SensorService;
 import jakarta.validation.Valid;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
@@ -18,9 +20,13 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 public class ParcelaController {
 
     private final ParcelaService parcelaService;
+    private final ProduccionService produccionService;
+    private final SensorService sensores;
 
-    public ParcelaController(ParcelaService parcelaService) {
+    public ParcelaController(ParcelaService parcelaService, ProduccionService produccionService, SensorService sensores) {
         this.parcelaService = parcelaService;
+        this.produccionService = produccionService;
+        this.sensores = sensores;
     }
 
     //Mostrar todas las parcelas
@@ -41,6 +47,7 @@ public class ParcelaController {
         model.addAttribute("tipos", TipoCultivo.values());
         model.addAttribute("q", q);
         model.addAttribute("tipo", tipo);
+        model.addAttribute("superficie", parcelaService.superficieTotal());
 
         return "parcelas/lista"; // -> temlates/parcelas/lista.html
     }
@@ -50,9 +57,10 @@ public class ParcelaController {
     @GetMapping("/{id}")
     public String detalle(@PathVariable Long id, Model model) {
         Parcela parcela = parcelaService.buscarPorId(id);
-        model.addAttribute("parcela", parcelaService.buscarPorId(id));
-        model.addAttribute("sensores", parcelaService.contarSensores(id));
-        model.addAttribute("producciones", parcelaService.contarProducciones(id));
+        model.addAttribute("parcela", parcela);
+        model.addAttribute("sensores", sensores.findByParcelaId(id));
+        model.addAttribute("producciones", produccionService.findByParcelaIdOrderByFechaRecoleccionDesc(id));
+        model.addAttribute("parcelas", parcelaService.listarTodas());
         return "parcelas/detalle";
     }
 
@@ -143,6 +151,8 @@ public class ParcelaController {
         model.addAttribute("tipos", TipoCultivo.values());
         model.addAttribute("q", q);
         model.addAttribute("tipo", tipo);
+
+
 
         return "parcelas/lista :: tablaParcelas";
     }
