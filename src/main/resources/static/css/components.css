@@ -94,7 +94,7 @@
     margin-left: 6px
 }
 
-.panel-datos.resumen-inicio, #resultados .panel-datos {
+.panel-datos.resumen-inicio, .directorio-panel .panel-datos {
     padding: 12px
 }
 
@@ -164,16 +164,16 @@
 }
 
 /* Listados. Los filtros quedan fuera del fragmento que se actualiza al buscar. */
-#resultados, .panel-resultados {
+.directorio-panel, #resultados, .panel-resultados {
     display: contents
 }
 
-#resultados .panel-datos {
+.directorio-panel .panel-datos {
     grid-row: 1;
     grid-column: 1/-1
 }
 
-.main-content-inner:has(#resultados) {
+.main-content-inner:has(.directorio-panel) {
     grid-template-columns:minmax(0, 1fr) minmax(270px, 27%);
     align-items: start
 }
@@ -263,6 +263,13 @@
     grid-column: 1/-1
 }
 
+.inicio-recientes .registro-titulo a::after {
+    content: "›";
+    position: absolute;
+    right: 18px;
+    color: var(--suave);
+    font-size: 18px
+}
 
 .inicio-recientes td:last-child {
     padding-right: 34px
@@ -470,7 +477,7 @@
 /* Fichas y formularios */
 .ficha {
     display: grid;
-    grid-template-columns:7fr 5fr;
+    grid-template-columns:minmax(0, 2fr) minmax(0, 3fr);
     overflow: hidden;
     margin: 0
 }
@@ -478,6 +485,72 @@
 .ficha section, .edicion-campos {
     padding: var(--interior);
     min-width: 0
+}
+
+/* El resumen y los datos forman una sola ficha. */
+.main-content-inner:has(> .ficha) {
+    max-width: 1160px;
+}
+
+.ficha-resumen {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: radial-gradient(circle, color-mix(in srgb, var(--menta) 12%, transparent) 1px, transparent 1px) 0 0 / 18px 18px, var(--banda);
+    border-right: 1px solid var(--linea);
+}
+
+.ficha-resumen .detalle-medida {
+    max-width: 100%;
+    line-height: 1.25;
+    margin: 8px 0;
+}
+
+.ficha-resumen .detalle-subgrupo {
+    order: 1
+}
+
+.ficha-resumen .detalle-subgrupo p {
+    margin-bottom: 10px
+}
+
+.ficha-datos {
+    display: flex;
+    flex-direction: column
+}
+
+.ficha .ficha-datos h2 {
+    color: var(--texto);
+    font-size: 17px;
+    text-transform: none;
+    letter-spacing: normal;
+    margin-bottom: 6px;
+}
+
+.ficha .ficha-panel > div {
+    padding-block: 15px
+}
+
+.ficha-panel dt {
+    display: flex;
+    align-items: center
+}
+
+.ficha-datos .detalle-parcela i:last-child {
+    margin-left: auto
+}
+
+.ficha-datos .detalle-parcela span {
+    min-width: 0;
+    overflow-wrap: anywhere
+}
+
+.ficha-datos .pie-ficha {
+    margin-top: auto;
+    border: 0;
+    padding-top: 20px;
 }
 
 .ficha h3 {
@@ -495,7 +568,7 @@
 }
 
 .detalle-medida strong {
-    font-size: clamp(28px, 4vw, 48px);
+    font-size: clamp(26px, 3vw, 38px);
     letter-spacing: -.04em;
     color: var(--texto);
     overflow-wrap: anywhere
@@ -551,16 +624,32 @@
     display: block
 }
 
-.ficha figure {
+.ficha .ficha-resumen figure {
     display: grid;
-    align-content: center;
     justify-items: center;
-    gap: 14px;
-    padding: var(--interior);
-    background: var(--banda);
-    border-left: 1px solid var(--linea);
-    text-align: center
+    width: 100%;
+    padding: 14px 0 0;
+    gap: 8px;
 }
+
+.ficha .ficha-resumen .ilustracion {
+    max-height: 172px
+}
+
+.ficha-resumen .producto-grande {
+    max-width: 152px
+}
+
+.ficha-resumen .producto-grande :is(.icono, i) {
+    width: 78px;
+    height: 78px;
+    font-size: 68px
+}
+
+.ficha-resumen .detalle-subgrupo {
+    margin-top: 16px
+}
+
 
 .ilustracion {
     width: min(100%, 320px);

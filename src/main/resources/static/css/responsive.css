@@ -121,7 +121,7 @@
 }
 
 @media (max-width: 1220px) {
-    .main-content-inner:has(#resultados) {
+    .main-content-inner:has(.directorio-panel) {
         grid-template-columns:minmax(0, 1fr)
     }
 
@@ -185,21 +185,21 @@
         margin-left: auto
     }
 
-    #resultados .metricas > div {
+    .directorio-panel .metricas > div {
         flex-wrap: wrap;
         gap: 4px 10px
     }
 
-    #resultados .metricas dd {
+    .directorio-panel .metricas dd {
         white-space: nowrap;
         font-size: 16px
     }
 
-    #resultados .metricas dd small {
+    .directorio-panel .metricas dd small {
         font-size: 14px
     }
 
-    #resultados .metricas dt {
+    .directorio-panel .metricas dt {
         font-size: 10px;
         letter-spacing: .04em
     }
@@ -208,18 +208,18 @@
         margin-left: auto
     }
 
-    #resultados .metricas > div {
+    .directorio-panel .metricas > div {
         display: grid;
         grid-template-columns:minmax(0, 1fr) auto;
         min-height: 46px
     }
 
-    #resultados .metricas dt {
+    .directorio-panel .metricas dt {
         line-height: 1.35;
         overflow-wrap: anywhere
     }
 
-    #resultados .metricas dd {
+    .directorio-panel .metricas dd {
         font-size: clamp(14px, 4vw, 16px)
     }
 
@@ -379,9 +379,33 @@
         padding: 18px
     }
 
-    .ficha figure {
-        border-left: 0;
-        border-top: 1px solid var(--linea)
+    .ficha-resumen {
+        border-right: 0;
+        border-bottom: 1px solid var(--linea)
+    }
+
+    .ficha .ficha-resumen figure {
+        display: none
+    }
+
+    .ficha-datos .panel-control {
+        flex: 1 1 auto
+    }
+
+    .ficha .ficha-panel > div {
+        padding-block: 10px
+    }
+
+    .ficha-panel dt {
+        font-size: 13px
+    }
+
+    .ficha-panel dd {
+        min-width: 0
+    }
+
+    .ficha-panel time {
+        white-space: normal
     }
 
     .edicion form > .d-flex {
@@ -397,6 +421,14 @@
 /* Alineación entre el encabezado, las tarjetas y el pie */
 .barra-superior, .panel-cabecera, .footer-legal-bar {
     padding-inline: max(var(--margen), (100% - var(--contenido)) / 2);
+}
+
+/* La cabecera comparte los márgenes del contenido. */
+.inicio-contenido > .panel-cabecera {
+    max-width: var(--contenido);
+    margin: 0 auto var(--espacio);
+    padding-inline: 0;
+    padding-top: 0;
 }
 
 .agro-panel .panel-bloque {
@@ -610,11 +642,6 @@ a.detalle-parcela:hover {
         max-width: 168px
     }
 
-    .ficha figure {
-        padding: 16px;
-        gap: 8px
-    }
-
     .ficha-panel > div {
         padding: 10px 0
     }
@@ -789,28 +816,6 @@ a.detalle-parcela:hover {
     color: var(--menta)
 }
 
-.resumen-inicio .metricas {
-    width: 100%;
-    display: grid;
-    grid-template-columns:1.35fr .85fr 1.1fr 1fr;
-    gap: 12px
-}
-
-.resumen-inicio .metricas > div {
-    min-width: 0;
-    flex-direction: column-reverse
-}
-
-.resumen-inicio .metricas > div:first-child dd {
-    font-size: 21px
-}
-
-@media (max-width: 1150px) {
-    .resumen-inicio .metricas {
-        grid-template-columns:repeat(2, minmax(0, 1fr))
-    }
-}
-
 @media (max-width: 767.98px) {
     .tabla-panel .numero-fila {
         display: none
@@ -826,32 +831,6 @@ a.detalle-parcela:hover {
         content: attr(data-numero) ".";
         font-size: 12px;
         color: var(--suave)
-    }
-
-    .resumen-inicio .metricas {
-        gap: 8px
-    }
-
-    .resumen-inicio .metricas > div {
-        flex-direction: column;
-        justify-content: center;
-        text-align: center;
-        padding: 10px 4px
-    }
-
-    .resumen-inicio .metricas dt i {
-        position: static;
-        transform: none;
-        margin: 0 auto 6px
-    }
-
-    .resumen-inicio .metricas > div dd, .resumen-inicio .metricas > div:first-child dd {
-        font-size: 15px
-    }
-
-    .resumen-inicio .metricas dd small {
-        font-size: 12px;
-        margin-left: 3px
     }
 
     .pie-ficha .panel-control {
@@ -1009,7 +988,7 @@ a.detalle-parcela:hover {
         padding-block: 10px
     }
 
-    .panel-datos.resumen-inicio, #resultados .panel-datos {
+    .panel-datos.resumen-inicio, .directorio-panel .panel-datos {
         padding: 10px
     }
 
@@ -1105,20 +1084,112 @@ a.detalle-parcela:hover {
     }
 }
 
-/* Las métricas se adaptan al espacio disponible sin cambiar el tamaño de las tarjetas. */
-@media (min-width: 1221px) {
-    .resumen-inicio .cinco-datos {
-        grid-template-columns:1.35fr .85fr 1.1fr .85fr 1fr
+/* Las cinco tarjetas tienen el mismo tamaño. */
+.inicio-contenido .resumen-inicio {
+    container-type: inline-size;
+    display: block
+}
+
+.resumen-inicio .metricas {
+    display: grid;
+    grid-template-columns:repeat(5, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.resumen-inicio .metricas > div {
+    min-width: 0;
+    min-height: 86px;
+    flex-direction: column-reverse;
+    background: var(--panel);
+    border: 1px solid var(--linea);
+    box-shadow: var(--sombra);
+}
+
+.resumen-inicio .metricas dd {
+    font-size: 20px;
+    line-height: 1.25;
+    font-variant-numeric: tabular-nums
+}
+
+.resumen-inicio .metricas dd small {
+    font-size: 14px;
+    color: var(--suave)
+}
+
+.resumen-inicio .metricas dt {
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: normal
+}
+
+.calidad-cosecha {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 22px;
+    padding: 12px var(--relleno);
+    border-top: 1px solid var(--linea);
+    color: var(--suave);
+    font-size: 13px;
+}
+
+.calidad-cosecha span {
+    display: flex;
+    align-items: center;
+    gap: 7px
+}
+
+.calidad-cosecha i {
+    color: var(--menta)
+}
+
+.calidad-cosecha strong {
+    color: var(--texto)
+}
+
+@container (max-width: 1080px) {
+    .resumen-inicio .metricas > div {
+        padding: 12px 6px;
+        text-align: center;
+        flex-direction: column
+    }
+
+    .resumen-inicio .metricas dt i {
+        position: static;
+        transform: none;
+        margin: 0 auto 6px
+    }
+
+    .resumen-inicio .metricas dd {
+        font-size: 17px
     }
 }
 
-@media (max-width: 1220px) {
-    .resumen-inicio .cinco-datos {
-        grid-template-columns:repeat(2, minmax(0, 1fr))
+@container (max-width: 760px) {
+    .resumen-inicio .metricas {
+        grid-template-columns:repeat(2, minmax(0, 1fr));
+        gap: 10px
     }
 
-    .cinco-datos > div:first-child {
+    .resumen-inicio .metricas > div:first-child {
         grid-column: 1/-1
+    }
+
+    .resumen-inicio .metricas > div {
+        padding: 10px 4px
+    }
+
+    .resumen-inicio .metricas dt i {
+        width: 32px;
+        height: 32px;
+        font-size: 16px;
+        padding: 5px
+    }
+}
+
+@media (max-width: 480px) {
+    .calidad-cosecha span:first-child {
+        width: 100%
     }
 }
 
