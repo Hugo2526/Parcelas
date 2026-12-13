@@ -1,7 +1,9 @@
 package com.daw.parcelas.controller;
 
+import com.daw.parcelas.model.Parcela;
 import com.daw.parcelas.model.Sensor;
 import com.daw.parcelas.model.TipoSensor;
+import com.daw.parcelas.service.ParcelaService;
 import com.daw.parcelas.service.SensorService;
 import jakarta.validation.Valid;
 import org.springframework.stereotype.Controller;
@@ -15,22 +17,30 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 public class SensorController {
 
     private final SensorService sensorService;
+    private final ParcelaService parcelaService;
 
-    public SensorController(SensorService sensorService) {
+    public SensorController(SensorService sensorService, ParcelaService parcelaService) {
         this.sensorService = sensorService;
+        this.parcelaService = parcelaService;
     }
 
     @GetMapping
     public String getAllSensors(@RequestParam(required = false) String q,
-                                @RequestParam(required = false) String tipo, Model model) {
+                                @RequestParam(required = false) String tipo,
+                                @RequestParam(required = false) String parcela,
+                                Model model) {
         if (q == null) q = "";
         if (tipo == null) tipo = "TODOS";
-        var sensors = sensorService.getAllSensorsByNameAndTipoSensors(q, tipo);
+        if (parcela == null) parcela = "TODOS";
+        var sensors = sensorService.getAllSensorsByNameAndTipoSensors(q, tipo,parcela);
         model.addAttribute("sensors", sensors);
         var tipos = TipoSensor.values();
         model.addAttribute("tipos", tipos);
         model.addAttribute("q", q);
         model.addAttribute("tipo", tipo);
+        model.addAttribute("parcela", parcela);
+        model.addAttribute("parcelas", parcelaService.listarTodas());
+        model.addAttribute("sensorsTotal", sensorService.getAllSensors().size());
         return "sensores/lista";
     }
 
@@ -50,10 +60,19 @@ public class SensorController {
     }
 
     @GetMapping("/new")
-    public String newSensor(Model model) {
+    public String newSensor(Model model,@RequestParam(required = false) Long parcela_id) {
+        Sensor sansor = new Sensor();
+
+        if (parcela_id != null) {
+            Parcela parcela =  parcelaService.buscarPorId(parcela_id);
+            sansor.setParcela(parcela);
+        }
+
         var tipos = TipoSensor.values();
         model.addAttribute("tipos", tipos);
-        model.addAttribute("sensor", new Sensor());
+        model.addAttribute("sensor", sansor);
+        model.addAttribute("parcelas", parcelaService.listarTodas());
+
         return "sensores/formulario";
     }
 
@@ -63,6 +82,8 @@ public class SensorController {
         var tipos = TipoSensor.values();
         model.addAttribute("tipos", tipos);
         model.addAttribute("sensor", sensor);
+        model.addAttribute("parcelas", parcelaService.listarTodas());
+
         return "sensores/formulario";
     }
 
@@ -70,6 +91,7 @@ public class SensorController {
     public String saveSensor(@Valid @ModelAttribute("sensor") Sensor sensor, BindingResult errors, Model model, RedirectAttributes flash) {
         if (errors.hasErrors()) {
             model.addAttribute("tipos", TipoSensor.values());
+            model.addAttribute("parcelas", parcelaService.listarTodas());
             return "sensores/formulario";
         }
 
@@ -79,22 +101,29 @@ public class SensorController {
     }
 
     @PostMapping("/delete/{id}")
-    public String deleteSensor(@PathVariable Long id) {
+    public String deleteSensor(@PathVariable Long id,RedirectAttributes flash) {
         sensorService.deleteSensorById(id);
+        flash.addFlashAttribute("mensaje", "Sensor eliminado correctamente");
         return "redirect:/sensors";
     }
 
     @GetMapping("/buscar")
     public String buscar(@RequestParam(required = false) String q,
-                         @RequestParam(required = false) String tipo, Model model) {
+                         @RequestParam(required = false) String tipo,
+                            @RequestParam(required = false) String parcela,
+                         Model model) {
         if (q == null) q = "";
         if (tipo == null) tipo = "TODOS";
-        var sensors = sensorService.getAllSensorsByNameAndTipoSensors(q, tipo);
+        if (parcela == null) parcela = "TODOS";
+
+        var sensors = sensorService.getAllSensorsByNameAndTipoSensors(q, tipo,parcela);
         model.addAttribute("sensors", sensors);
         var tipos = TipoSensor.values();
         model.addAttribute("tipos", tipos);
         model.addAttribute("q", q);
         model.addAttribute("tipo", tipo);
+        model.addAttribute("parcela", parcela);
+        model.addAttribute("parcelas", parcelaService.listarTodas());
         return "sensores/lista :: tableSensores";
     }
 }
