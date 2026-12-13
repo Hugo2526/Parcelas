@@ -70,9 +70,9 @@
 
 <!-- ----------------------- start errores formulario ------------------------ -->
 <div th:fragment="erroresFormulario" class="alert alert-danger" role="alert"
-    th:if="${#fields.hasAnyErrors()}">
-    <strong>Revisa los datos del formulario.</strong>
-    <div th:each="error : ${#fields.globalErrors()}" th:text="${error}"></div>
+    th:if="${#fields.hasErrors()}">
+    <strong>Revisión de datos:</strong>
+    <div th:each="error : ${#fields.errors()}" th:text="${error}"></div>
 </div>
 <!-- ----------------------- end errores formulario ------------------------ -->
 
