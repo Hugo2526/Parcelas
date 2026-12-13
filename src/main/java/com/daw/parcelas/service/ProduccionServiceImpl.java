@@ -53,20 +53,41 @@ public class ProduccionServiceImpl implements ProduccionService {
     }
 
     @Override
-    public List<Produccion> filtrarProductoYCalidad(String producto, String calidad) {
+    public List<Produccion> filtrarProductoYCalidad(String producto, String calidad, String parcela) {
 
-        if ("TODOS".equals(producto) && "TODOS".equals(calidad)) {
+        if ("TODOS".equals(producto) && "TODOS".equals(calidad) && "TODOS".equals(parcela)) {
             return produccionRepository.findAllByOrderByFechaRecoleccionDesc();
-        } else if ("TODOS".equals(producto)) {
-            return produccionRepository.findByCalidadOrderByFechaRecoleccionDesc(Calidad.valueOf(calidad));
-        } else if ("TODOS".equals(calidad)) {
-            return produccionRepository.findByProductoOrderByFechaRecoleccionDesc(Producto.valueOf(producto));
-        } else {
-            return produccionRepository.findByProductoAndCalidadOrderByFechaRecoleccionDesc(
-                    Producto.valueOf(producto),
+        }
+
+        if ("TODOS".equals(producto) && "TODOS".equals(calidad) && !"TODOS".equals(parcela)) {
+            return produccionRepository.findByParcelaIdOrderByFechaRecoleccionDesc(Long.valueOf(parcela));
+        }
+
+        if (!"TODOS".equals(producto) && !"TODOS".equals(calidad) && "TODOS".equals(parcela)) {
+            return produccionRepository.findByProductoAndCalidadOrderByFechaRecoleccionDesc(Producto.valueOf(producto), Calidad.valueOf(calidad));
+        }
+
+        if (!"TODOS".equals(producto) && "TODOS".equals(calidad) && !"TODOS".equals(parcela)) {
+            return produccionRepository.findByProductoAndParcelaIdOrderByFechaRecoleccionDesc(Producto.valueOf(producto), Long.valueOf(parcela));
+        }
+
+        // Solo producto
+        if (!"TODOS".equals(producto) && "TODOS".equals(calidad) && "TODOS".equals(parcela)) {
+            return produccionRepository.findByProductoOrderByFechaRecoleccionDesc(
+                    Producto.valueOf(producto));
+        }
+
+        if ("TODOS".equals(producto) && !"TODOS".equals(calidad) && "TODOS".equals(parcela)) {
+            return produccionRepository.findByCalidadOrderByFechaRecoleccionDesc(
                     Calidad.valueOf(calidad));
         }
 
+        if ("TODOS".equals(producto) && !"TODOS".equals(calidad) && !"TODOS".equals(parcela)) {
+            return produccionRepository.findByCalidadAndParcelaIdOrderByFechaRecoleccionDesc(
+                    Calidad.valueOf(calidad), Long.valueOf(parcela));
+        }
+
+        return produccionRepository.findByProductoAndCalidadAndParcelaIdOrderByFechaRecoleccionDesc(Producto.valueOf(producto), Calidad.valueOf(calidad), Long.valueOf(parcela));
     }
     @Override
     public List<Produccion> ultimas() {
@@ -76,6 +97,11 @@ public class ProduccionServiceImpl implements ProduccionService {
     @Override
     public long contarPorCalidad(Calidad calidad) {
         return produccionRepository.countByCalidad(calidad);
+    }
+
+    @Override
+    public List<Produccion> findByParcelaIdOrderByFechaRecoleccionDesc(Long parcelaId) {
+        return produccionRepository.findByParcelaIdOrderByFechaRecoleccionDesc(parcelaId);
     }
 
 }
