@@ -41,6 +41,7 @@
                                 <th scope="col">Producto</th>
                                 <th scope="col" class="text-md-end">Kg</th>
                                 <th scope="col">Calidad</th>
+                                <th scope="col">Parcela</th>
                                 <th scope="col" class="text-end">Acciones</th>
                             </tr>
                             </thead>
@@ -53,7 +54,7 @@
                                 <td data-etiqueta="Producto" class="registro-titulo" th:data-numero="${estado.count}"><a th:href="@{/producciones/{id}(id=${r.id})}"><span th:replace="~{fragmentos/comunes :: iconoProducto(${r.producto})}"></span><span th:text="${r.producto?.etiqueta}"></span></a></td>
                                 <td data-etiqueta="Kg" class="medida text-md-end" th:text="|${#numbers.formatDecimal(r.cantidadKg,1,'POINT',2,'COMMA')} kg|"></td>
                                 <td data-etiqueta="Calidad"><span th:replace="~{fragmentos/comunes :: badgeCalidad(${r.calidad})}"></span></td>
-
+                                <td data-etiqueta="Parcela" th:text="${r.parcela.nombre}"></td>
                                 <td class="text-end"><div th:replace="~{fragmentos/comunes :: botonesTabla(@{/producciones/{id}(id=${r.id})},@{/producciones/update/{id}(id=${r.id})},@{/producciones/delete/{id}(id=${r.id})}, |${r.producto?.etiqueta} · ${#temporals.format(r.fechaRecoleccion,'dd/MM/yyyy')}|)}"></div></td>
                             </tr>
                             </tbody>
