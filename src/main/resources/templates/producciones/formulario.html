@@ -41,6 +41,7 @@
                         <div class="input-group">
 
                             <input type="number" class="form-control" th:field="*{cantidadKg}"
+                                   max="1000000"
                                    inputmode="decimal" step="0.01" min="0.01"  required
                                    th:errorclass="is-invalid">
                             <span class="input-group-text">kg</span>
@@ -85,7 +86,7 @@
 
                         </select>
                         <div>
-                            <div class="invalid-feedback" th:errors="*{parcela}"></div>
+                            <span class="invalid-feedback" th:errors="*{parcela}"></span>
                         </div>
 
                     </div>
