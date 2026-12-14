@@ -1,7 +1,7 @@
 package com.daw.parcelas.controller;
 
 import com.daw.parcelas.model.Calidad;
-import com.daw.parcelas.repository.LecturaRepository;
+import com.daw.parcelas.service.LecturaService;
 import com.daw.parcelas.service.ParcelaService;
 import com.daw.parcelas.service.ProduccionService;
 import com.daw.parcelas.service.SensorService;
@@ -12,23 +12,25 @@ import org.springframework.web.bind.annotation.GetMapping;
 @Controller
 public class HomeController {
 
-    private final LecturaRepository lecturaRepository;
+    private final LecturaService lecturaService;
     private final ParcelaService parcelaService;
     private final ProduccionService produccionService;
     private final SensorService sensorService;
 
-    public HomeController(ParcelaService parcelaService, ProduccionService produccionService, SensorService sensorService, LecturaRepository lecturaRepository) {
+    public HomeController(ParcelaService parcelaService, ProduccionService produccionService, SensorService sensorService, LecturaService lecturaService) {
+
         this.parcelaService = parcelaService;
         this.produccionService = produccionService;
         this.sensorService = sensorService;
-        this.lecturaRepository = lecturaRepository;
+        this.lecturaService = lecturaService;
+
     }
 
 
     @GetMapping("/")
     public String inicio(Model model) {
 
-        model.addAttribute("totalLecturas", lecturaRepository.count());
+        model.addAttribute("totalLecturas", lecturaService.totalLecturas());
         model.addAttribute("ultimas", produccionService.ultimas());
         model.addAttribute("totalParcelas", parcelaService.listarTodas().size());
         model.addAttribute("totalSensores", sensorService.getAllSensors().size());

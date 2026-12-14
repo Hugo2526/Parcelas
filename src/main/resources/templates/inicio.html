@@ -1,7 +1,9 @@
 <!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org"
-      th:replace="~{fragmentos/base :: pagina('Panel', 'inicio', ~{::section})}">
+      th:replace="~{fragmentos/base :: pagina('Panel', 'inicio', ~{::contenido})}">
+<th:block th:fragment="contenido">
 
+    <div th:replace="~{fragmentos/comunes :: headerPanel('Panel de control','','')}"></div>
 <section class="panel-datos resumen-inicio my-3">
 
 
@@ -13,11 +15,54 @@
         <div th:replace="~{fragmentos/comunes :: tarjetaStyle1('Sensores',${totalSensores},'bi-broadcast','')}"></div>
         <div th:replace="~{fragmentos/comunes :: tarjetaStyle1('Lecturas',${totalLecturas},'bi-broadcast','')}"></div>
 
-        <!--/* <div th:replace="~{fragmentos/comunes :: tarjetaStyle1('Partidas Extra',${totalExtra},'bi-star-fill','')}"></div> */-->
      </dl>
      </div>
 
+    <div class="metricas d-md-flex justify-content-center align-items-center my-3">
+        <div class="w-full">
+            <canvas id="contarPorCalidad"></canvas>
+        </div>
+
+        <div class="w-full">
+            <canvas id="totalKg"></canvas>
+        </div>
+    </div>
  </section>
+
+
+        <script>
+            window.onload = () => {
+                new Chart(document.getElementById('contarPorCalidad'), {
+                    type: 'bar',
+                    data: {
+                        labels: ['Extra', 'Segunda', 'Tercera'],
+                        datasets: [{
+                            label: 'Total',
+                            data: [
+                                [[${totalExtra}]],
+                                [[${totalSegunda}]],
+                                [[${totalTercera}]]
+                            ],
+                            backgroundColor: '#006b4b'
+                        }]
+                    }
+                });
+
+                new Chart(document.getElementById('totalKg'), {
+                    type: 'bar',
+                    data: {
+                        labels: ['Kg'],
+                        datasets: [{
+                            label: 'Total recolectado',
+                            data: [
+                                [[${totalKg}]],
+                            ],
+                            backgroundColor: '#006b4b'
+                        }]
+                    }
+                });
+            }
+        </script>
 
  <section class="panel-bloque inicio-recientes" >
 
@@ -36,11 +81,11 @@
 
              <tr>
                  <th class="numero-fila" scope="col">N.º</th>
-                 <th scope="col">Fecha</th>
-                 <th scope="col">Producto</th>
-                 <th scope="col" class="text-md-end">Kg</th>
-                 <th scope="col">Calidad</th>
-                 <th class="text-end" scope="col">Acciones</th>
+                 <th scope="col">FECHA</th>
+                 <th scope="col">PRODUCTO</th>
+                 <th scope="col" class="text-md-end">KG</th>
+                 <th scope="col">CALIDAD</th>
+                 <th class="text-end" scope="col">ACCIONES</th>
 
              </tr></thead>
              <tbody>
@@ -86,5 +131,6 @@
      </div>
  </section>
 
+</th:block>
 
  </html>
