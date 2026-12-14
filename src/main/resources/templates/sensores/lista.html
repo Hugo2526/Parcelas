@@ -11,7 +11,7 @@
     <section class="directorio-panel">
 
         <div class="panel-datos my-3">
-            <dl class="metricas" aria-label="Indicadores de los resultados">
+            <dl class="metricas">
                 <div th:replace="~{fragmentos/comunes :: tarjetaStyle1('Sensores',${sensorsTotal},'bi-broadcast','')}"></div>
                 <div th:replace="~{fragmentos/comunes :: tarjetaStyle1('Tipos de sensor',${#lists.size(tipos)},'bi-diagram-2','')}"></div>
             </dl>
@@ -37,16 +37,16 @@
                             <thead>
                             <tr>
                                 <th class="numero-fila" >ID</th>
-                                <th >Nombre</th>
-                                <th>Código</th>
-                                <th>Parcela</th>
-                                <th >Modelo</th>
-                                <th >Tipo</th>
-                                <th >Estado</th>
-                                <th >Latitud</th>
-                                <th >Longitud</th>
-                                <th>Fecha de instalación</th>
-                                <th  class="text-end">Acciones</th>
+                                <th >NOMBRE</th>
+                                <th>CÓDIGO</th>
+                                <th>PARCELA</th>
+                                <th >MODELO</th>
+                                <th >TIPO</th>
+                                <th >ESTADO</th>
+                                <th >LATITUD</th>
+                                <th >LONGITUD</th>
+                                <th>FECHA DE INSTALACIÓN</th>
+                                <th  class="text-end">ACCIONES</th>
                             </tr>
                             </thead>
                             <tbody>

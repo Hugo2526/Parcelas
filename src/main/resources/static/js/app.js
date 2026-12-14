@@ -24,7 +24,7 @@ function init() {
     const desktopCollapseBtn = document.getElementById("desktopSidebarCollapse");
     const sidebar = document.getElementById("agroSidebar");
     const backdrop = document.getElementById("sidebarBackdrop");
-    const STATE_KEY = "sidebar_collapsed";
+    const STATE_KEY = "sidebar_collapsed_v2";
 
     const movil = window.matchMedia("(max-width: 991.98px)");
 
@@ -107,6 +107,15 @@ function init() {
                     { signal: peticionEnCurso.signal });
                 if (!respuesta.ok) throw new Error('No se pudo actualizar la lista');
                 resultados.innerHTML = await respuesta.text();
+
+                const script = resultados.querySelector('script');
+
+                if (script) {
+                    const js = document.createElement('script');
+                    js.textContent = script.textContent;
+                    script.replaceWith(js);
+                }
+
                 history.replaceState(null, '', `?${parametros}`);
             } catch (error) {
                 if (error.name !== 'AbortError') console.error(error);
