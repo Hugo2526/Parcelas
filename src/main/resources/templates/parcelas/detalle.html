@@ -97,7 +97,7 @@
                 <tbody>
                 <tr th:each="s : ${sensores}">
                     <td class="registro-titulo"><a th:href="@{/sensors/{id}(id=${s.id})}" th:text="${s.codigo}"></a></td>
-                    <td th:text="${s.tipo.name() == 'PH' ? 'pH' : #strings.capitalize(#strings.toLowerCase(s.tipo.name()))}"></td>
+                    <td th:text="${s.tipo.name()}"></td>
                     <td class="text-end">
                         <a class="panel-control" th:href="@{/lecturas(sensor=${s.id})}" title="Ver lecturas">
                             <i class="bi bi-graph-up"></i>
