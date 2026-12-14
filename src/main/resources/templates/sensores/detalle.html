@@ -19,28 +19,11 @@
             <p class="detalle-medida"><strong th:text="*{model}"></strong></p>
             <div class="detalle-subgrupo">
 
-                <p th:if="${totalLecturas != null}"
-                   th:text="|Registros: ${totalLecturas}|"></p>
-
-                <p th:if="${ultimaLectura != null}">
-                    Última lectura:
-                    <span th:replace="~{fragmentos/comunes :: valorLectura(${ultimaLectura})}"></span>
-                    <time th:text="${#temporals.format(ultimaLectura.fechaHora,'dd/MM/yyyy HH:mm')}"></time>
-                </p>
-
-                <p th:if="${totalLecturas == 0}" class="detalle-secundario">Este sensor aún no tiene lecturas.</p>
-
                 <div class="d-flex flex-wrap justify-content-center gap-2">
 
                     <a class="panel-control" th:href="@{/lecturas(sensor=*{id})}" title="Ver lecturas">
                         <i class="bi bi-graph-up" aria-hidden="true"></i>
                         <span>Ver lecturas</span>
-                    </a>
-
-                    <a class="panel-control"
-                       th:if="${iqrDisponible == true and totalLecturas != null and totalLecturas > 0}"
-                       th:href="@{/lecturas/sin-anomalias(sensor=*{id})}">
-                        Ver sin anomalías
                     </a>
                 </div>
             </div>
@@ -103,8 +86,8 @@
                         Fecha de instalación
                     </dt>
                     <dd>
-                        <time th:datetime="*{fechaInstalacion}"
-                              th:text="*{#temporals.format(fechaInstalacion,'dd/MM/yyyy')}"></time>
+                        <p th:datep="*{fechaInstalacion}"
+                              th:text="*{#temporals.format(fechaInstalacion,'dd/MM/yyyy')}"></p>
                     </dd>
                 </div>
 
