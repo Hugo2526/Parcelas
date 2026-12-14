@@ -3,6 +3,7 @@ package com.daw.parcelas.controller;
 import com.daw.parcelas.model.Parcela;
 import com.daw.parcelas.model.Sensor;
 import com.daw.parcelas.model.TipoSensor;
+import com.daw.parcelas.service.LecturaService;
 import com.daw.parcelas.service.ParcelaService;
 import com.daw.parcelas.service.SensorService;
 import jakarta.validation.Valid;
@@ -18,10 +19,12 @@ public class SensorController {
 
     private final SensorService sensorService;
     private final ParcelaService parcelaService;
+    private  final LecturaService lecturaService;
 
-    public SensorController(SensorService sensorService, ParcelaService parcelaService) {
+    public SensorController(SensorService sensorService, ParcelaService parcelaService, LecturaService lecturaService) {
         this.sensorService = sensorService;
         this.parcelaService = parcelaService;
+        this.lecturaService = lecturaService;
     }
 
     @GetMapping
@@ -55,6 +58,11 @@ public class SensorController {
     @GetMapping("/{id}")
     public String getSensorById(@PathVariable Long id, Model model) {
         var sensor = sensorService.getSensorById(id);
+
+        model.addAttribute("totalLecturas",lecturaService.countBySensorId(id));
+
+        model.addAttribute("ultima",lecturaService.findFirstBySensorIdOrderByFechaHoraDesc(id).orElse(null));
+
         model.addAttribute("sensor", sensor);
         return "sensores/detalle";
     }

@@ -9,6 +9,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.Optional;
 
 @Service
 @Transactional(readOnly = true)
@@ -37,6 +38,20 @@ public class LecturaServiceImpl implements  LecturaService {
 
 
         return lecturaRepository.buscar(sensorId, inicio, fin, pageable);
+
+    }
+
+    @Override
+    public long countBySensorId(Long sensorId) {
+
+        return lecturaRepository.countBySensorId(sensorId);
+
+    }
+
+    @Override
+    public Optional<Lectura> findFirstBySensorIdOrderByFechaHoraDesc(Long sensorId) {
+
+        return lecturaRepository.findFirstBySensorIdOrderByFechaHoraDesc(sensorId);
 
     }
 }

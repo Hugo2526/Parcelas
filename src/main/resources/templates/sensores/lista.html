@@ -45,7 +45,7 @@
                                 <th >ESTADO</th>
                                 <th >LATITUD</th>
                                 <th >LONGITUD</th>
-                                <th>FECHA DE INSTALACIÓN</th>
+                                <th>FECHA</th>
                                 <th  class="text-end">ACCIONES</th>
                             </tr>
                             </thead>
@@ -81,11 +81,11 @@
 
                                     <small th:unless="${#strings.isEmpty(sensor.unidadMedida)}" th:text="| (${sensor.unidadMedida})|"></small></td>
 
-                                <td th:text="${sensor.estado ?: 'Sin especificar'}"></td>
+                                <td th:text="${sensor.estado ?: '--'}"></td>
 
-                                <td th:text="${sensor.latitud}"></td>
+                                <td th:text="${sensor.latitud  ?: '--'}"></td>
 
-                                <td th:text="${sensor.longitud }"></td>
+                                <td th:text="${sensor.longitud  ?: '--'}"></td>
 
                                 <td th:text="${#temporals.format(sensor.fechaInstalacion,'dd/MM/yyyy')}">
                                 </td>

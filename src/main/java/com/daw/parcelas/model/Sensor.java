@@ -61,4 +61,19 @@ public class Sensor {
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "parcela_id", nullable = false)
     private Parcela parcela;
+
+
+    public void setCodigo(String codigo) {
+
+        if (codigo != null) {
+
+            this.codigo = codigo.toUpperCase();
+
+        } else {
+
+            this.codigo = null;
+
+        }
+
+    }
 }
