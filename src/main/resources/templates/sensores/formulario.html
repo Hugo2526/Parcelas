@@ -19,15 +19,14 @@
                     <div class="col-md-6">
                         <label for="fechaInstalacion" class="form-label">Fecha de instalación</label>
                         <input type="date" class="form-control" th:field="*{fechaInstalacion}" required
-                               th:errorclass="is-invalid"
-                               th:attr="aria-invalid=${#fields.hasErrors('fechaInstalacion')}">
+                               th:errorclass="is-invalid">
                         <div class="text-danger small" th:errors="*{fechaInstalacion}"></div>
                     </div>
 
                     <div class="col-md-6">
                         <label for="name" class="form-label">Nombre</label>
                         <input type="text" class="form-control" th:field="*{name}" required
-                               th:errorclass="is-invalid" th:attr="aria-invalid=${#fields.hasErrors('name')}">
+                               th:errorclass="is-invalid">
 
                         <div>
                             <span class="text-danger small" th:errors="*{name}"></span>
@@ -37,7 +36,7 @@
                     <div class="col-md-6">
                         <label for="model" class="form-label">Modelo</label>
                         <input type="text" class="form-control" th:field="*{model}" required
-                               th:errorclass="is-invalid" th:attr="aria-invalid=${#fields.hasErrors('model')}">
+                               th:errorclass="is-invalid">
 
                         <div>
                             <span class="text-danger small" th:errors="*{model}"></span>
@@ -47,7 +46,7 @@
                     <div class="col-md-6">
                         <label for="estado" class="form-label">Estado</label>
                         <input type="text" class="form-control" th:field="*{estado}"
-                               th:errorclass="is-invalid" th:attr="aria-invalid=${#fields.hasErrors('estado')}">
+                               th:errorclass="is-invalid">
 
                         <div>
                             <span class="text-danger small" th:errors="*{estado}"></span>
@@ -57,7 +56,7 @@
                     <div class="col-md-6">
                         <label for="tipo" class="form-label">Tipo de sensor</label>
                         <select class="form-select" th:field="*{tipo}" required
-                                th:errorclass="is-invalid" th:attr="aria-invalid=${#fields.hasErrors('tipo')}">
+                                th:errorclass="is-invalid">
                             <option value="">Selecciona un tipo</option>
                             <option th:each="tipo : ${tipos}" th:value="${tipo}" th:text="${tipo.name()}"></option>
                         </select>
@@ -70,7 +69,7 @@
                     <div class="col-md-6">
                         <label for="unidadMedida" class="form-label">Unidad de medida</label>
                         <input type="text" class="form-control" th:field="*{unidadMedida}"
-                               th:errorclass="is-invalid" th:attr="aria-invalid=${#fields.hasErrors('unidadMedida')}">
+                               th:errorclass="is-invalid">
 
                         <div>
                             <span class="text-danger small" th:errors="*{unidadMedida}"></span>
@@ -82,8 +81,8 @@
                         <label class="form-label">Parcela</label>
 
                         <select class="form-select"
-                                th:field="*{parcela}"
-                                th:errorclass="is-invalid" required th:attr="aria-invalid=${#fields.hasErrors('parcela')}">
+                                name="parcela" id="parcela"
+                                th:errorclass="is-invalid" required>
 
                             <option value="">Selecciona una parcela</option>
 
@@ -104,7 +103,7 @@
                         <label for="codigo" class="form-label">Código</label>
                         <input type="text" class="form-control" th:field="*{codigo}" required
                                maxlength="20"
-                               th:errorclass="is-invalid" th:attr="aria-invalid=${#fields.hasErrors('codigo')}">
+                               th:errorclass="is-invalid">
                         <div>
                             <span class="text-danger small" th:errors="*{codigo}"></span>
                         </div>
@@ -113,7 +112,7 @@
                     <div class="col-md-6">
                         <label for="latitud" class="form-label">Latitud</label>
                         <input type="number" class="form-control" th:field="*{latitud}" inputmode="decimal" step="0.01"
-                               th:errorclass="is-invalid" th:attr="aria-invalid=${#fields.hasErrors('latitud')}">
+                               th:errorclass="is-invalid">
                         <div>
                             <span class="text-danger small" th:errors="*{latitud}"></span>
                         </div>
@@ -122,7 +121,7 @@
                     <div class="col-md-6">
                         <label for="longitud" class="form-label">Longitud</label>
                         <input type="number" class="form-control" th:field="*{longitud}" inputmode="decimal" step="0.01"
-                               th:errorclass="is-invalid" th:attr="aria-invalid=${#fields.hasErrors('longitud')}">
+                               th:errorclass="is-invalid">
                         <div>
                             <span class="text-danger small" th:errors="*{longitud}"></span>
                         </div>
