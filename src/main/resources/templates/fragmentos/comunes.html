@@ -6,7 +6,7 @@
 
 
 <!-- ----------------------- start nav ------------------------ -->
-<nav th:fragment="rutaPagina(modulo, ruta, actual)" class="ruta d-flex align-items-center">
+<nav th:fragment="rutalecturas(modulo, ruta, actual)" class="ruta d-flex align-items-center">
     <a th:href="@{${ruta}}" th:text="${modulo}"></a>
     /
     <span th:text="${actual}"></span>
@@ -17,7 +17,7 @@
 <!-- ----------------------- start menu ------------------------ -->
 <div th:fragment="headerPanel(titulo, ruta, accion)" class="panel-cabecera d-flex">
     <h1 th:text="${titulo}"></h1>
-    <a th:if="${ruta != null}" class="btn panel-accion ms-auto volver-lista" th:href="@{${ruta}}">
+    <a th:if="${ruta != null && ruta != ''}" class="btn panel-accion ms-auto volver-lista" th:href="@{${ruta}}">
         <i class="bi bi-plus-lg"></i>
         <span th:text="${accion}"></span>
     </a>
@@ -29,7 +29,7 @@
 <div th:fragment="headerDetalle(nombre, ruta, titulo, referencia, icono, editar, grado)"
     class="panel-cabecera d-flex">
     <div>
-        <nav th:replace="~{:: rutaPagina(${nombre},${ruta},${titulo})}"></nav>
+        <nav th:replace="~{:: rutalecturas(${nombre},${ruta},${titulo})}"></nav>
         <h1>
             <i class="bi" th:classappend="${icono}"></i>
             <span th:text="${titulo}"></span>
@@ -55,7 +55,7 @@
 <!-- ----------------------- start main ------------------------ -->
 <div th:fragment="headerFormulario(modulo, ruta, titulo)" class="panel-cabecera d-flex">
     <div>
-        <nav th:replace="~{:: rutaPagina(${modulo},${ruta},${titulo})}"></nav>
+        <nav th:replace="~{:: rutalecturas(${modulo},${ruta},${titulo})}"></nav>
         <h1 id="form-titulo" th:text="${titulo}"></h1>
     </div>
     <div class="acciones-form d-flex align-items-center gap-2 ms-auto">
@@ -93,25 +93,27 @@
           th:action="${ruta}" th:data-url-buscar="${buscar}">
         <div class="row g-2 align-items-end">
             <div class="col-12 col-sm">
+
                 <label class="visually-hidden" for="filtro-q">Nombre</label>
                 <div class="campo-buscar">
                     <i class="bi bi-search"></i>
                     <input class="form-control" type="search" id="filtro-q" name="q"
                            th:value="${q}" th:placeholder="${texto}">
                 </div>
+
             </div>
             <div class="col-12 col-sm" th:if="${tipos != null}">
                 <label class="visually-hidden" for="filtro-tipo" th:text="${tipoTexto}"></label>
                 <select class="form-select" id="filtro-tipo" name="tipo">
                     <option value="TODOS" th:text="${tipoTexto}"></option>
                     <th:block th:each="opcion : ${tipos}">
-                        <!-- En parcelas usamos el nombre del cultivo. -->
+
                         <option th:if="${seccion == 'parcelas'}"
                                 th:value="${opcion.name()}"
                                 th:selected="${opcion.name() == tipo}"
                                 th:text="${opcion.etiqueta}"></option>
 
-                        <!-- En sensores escribimos pH con la H mayúscula. -->
+
                         <option th:if="${seccion == 'sensors'}"
                                 th:value="${opcion.name()}"
                                 th:selected="${opcion.name() == tipo}"
@@ -133,6 +135,45 @@
     </form>
 </div>
 <!-- ----------------------- end filter nombre 2 tipo ------------------------ -->
+
+<!-- ----------------------- start filter lecturas ------------------------ -->
+<div th:fragment="filterlecturas(ruta,ruta2, sensores, desdeNombre, hastaNombre)" class="my-3 panel-bloque directorio-filtros">
+    <form id="filtros" class="panel-filtros" method="get"
+          th:action="${ruta}" th:data-url-buscar="${ruta2}">
+        <div class="row g-2 align-items-end">
+            <div class="col-12 col-sm">
+                <label class="visually-hidden" for="desde" th:text="${desdeNombre}"></label>
+                <div class="campo-buscar">
+                    <i class="bi bi-search"></i>
+                    <input class="form-control" type="date" id="desde" name="desde"
+                           th:value="${desde}" th:placeholder="${desdeNombre}">
+                </div>
+            </div>
+
+            <div class="col-12 col-sm">
+                <label class="visually-hidden" for="hasta" th:text="${hastaNombre}"></label>
+                <div class="campo-buscar">
+                    <i class="bi bi-search"></i>
+                    <input class="form-control" type="date" id="hasta" name="hasta"
+                           th:value="${hasta}" th:placeholder="${hastaNombre}">
+                </div>
+            </div>
+
+            <div class="col-12 col-sm">
+                <label class="visually-hidden" for="filtro-sensores">Sensores</label>
+                <select class="form-select" id="filtro-sensores" name="sensor">
+                    <option value="">Todas las sensores</option>
+                    <option th:each="sensor1 : ${sensores}"
+                            th:value="${sensor1.getId()}" th:selected="${sensor1.getId() == sensor}"
+                            th:text="${sensor1.getName() }"></option>
+                </select>
+            </div>
+            <div th:replace="~{:: botonesFiltro(${ruta})}"></div>
+        </div>
+    </form>
+</div>
+<!-- ----------------------- end filter lecturas ------------------------ -->
+
 
 <!-- ----------------------- start filter nombre 3 tipo ------------------------ -->
 <div th:fragment="filterNombre3Tipo" class="panel-bloque directorio-filtros">
@@ -157,9 +198,10 @@
                             th:text="${opcion.etiqueta}"></option>
                 </select>
             </div>
+
             <div class="col-12 col-sm">
-                <label class="visually-hidden" for="filtro-parcela">Parcela</label>
-                <select class="form-select" id="filtro-parcela" name="parcela">
+                <label class="visually-hidden" for="filtro-parcela-2">Parcela</label>
+                <select class="form-select" id="filtro-parcela-2" name="parcela">
                     <option value="TODOS">Todas las Parcelas</option>
                     <option th:each="par : ${parcelas}"
                             th:value="${par.getId()}" th:selected="${par.getId().toString() == parcela}"
@@ -413,5 +455,43 @@
 </div>
 <!-- ----------------------- end icono de producto ------------------------ -->
 
+
+
+<!-- ----------------------- start paginación ------------------------ -->
+<nav th:fragment="paginacion(lecturas, urlBase)"
+     th:with="actual=${lecturas.number},ultima=${lecturas.totalPages - 1},
+          ini=${actual < 2 ? 1 : actual - 2},
+         fin=${actual + 2 > ultima ? ultima - 1 : actual + 2}">
+
+    <ul class="pagination paginacion-datos mb-0" th:if="${lecturas.totalPages > 1 && lecturas.totalPages > actual}">
+
+        <!-- page primera -->
+        <li class="page-item"
+            th:classappend="${lecturas.first} ? 'active'">
+
+            <a class="page-link" th:href="@{${urlBase}(page=0)}" >1</a>
+
+        </li>
+
+
+        <!-- dentro del fragmento -->
+        <li class="page-item" th:each="i : ${#numbers.sequence(ini, fin)}" th:classappend="${i== actual} ? 'active'">
+
+            <a class="page-link" th:href="@{${urlBase}(page=${i})}" th:text="${i + 1}">1</a>
+
+        </li>
+
+
+        <!-- page ultima -->
+        <li class="page-item">
+
+            <a class="page-link" th:href="@{${urlBase}(page=${ultima})}"
+               th:classappend="${lecturas.last} ? 'active'"
+               th:text="${lecturas.totalPages}"></a>
+        </li>
+
+    </ul>
+</nav>
+<!-- ----------------------- end paginación ------------------------ -->
 </body>
 </html>
