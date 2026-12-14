@@ -39,6 +39,7 @@ public class HomeController {
         model.addAttribute("totalKg", produccionService.calcularTotalKilos(produccionService.listarTodas()));
         model.addAttribute("totalExtra", produccionService.contarPorCalidad(Calidad.EXTRA));
         model.addAttribute("totalSegunda", produccionService.contarPorCalidad(Calidad.SEGUNDA));
+        model.addAttribute("totalPrimera", produccionService.contarPorCalidad(Calidad.PRIMERA));
         model.addAttribute("mensaje", "Bienvenido a la aplicación de gestión de parcelas");
 
         return "inicio";

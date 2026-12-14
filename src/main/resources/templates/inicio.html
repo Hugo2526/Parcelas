@@ -35,13 +35,13 @@
                 new Chart(document.getElementById('contarPorCalidad'), {
                     type: 'bar',
                     data: {
-                        labels: ['Extra', 'Segunda', 'Tercera'],
+                        labels: ['Primera', 'Segunda', 'Extra'],
                         datasets: [{
                             label: 'Total',
                             data: [
-                                [[${totalExtra}]],
+                                [[${totalPrimera}]],
                                 [[${totalSegunda}]],
-                                [[${totalTercera}]]
+                                [[${totalExtra}]]
                             ],
                             backgroundColor: '#006b4b'
                         }]
