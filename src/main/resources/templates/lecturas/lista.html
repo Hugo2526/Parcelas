@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragmentos/base :: pagina('lecturaes', 'lecturas', ~{::contenido})}">
+<th:block th:fragment="contenido">
+
+
+    <div th:replace="~{fragmentos/comunes :: headerPanel('lecturaes','','')}"></div>
+
+
+    <section class="directorio-panel">
+
+        <div class="panel-datos my-3">
+            <dl class="metricas">
+                <div th:replace="~{fragmentos/comunes :: tarjetaStyle1('total Lecturas',${totalLecturas},'bi bi-graph-up','')}"></div>
+            </dl>
+        </div>
+
+        <div th:replace="~{fragmentos/comunes :: filterlecturas(@{/lecturas}, @{/lecturas/buscar}, ${sensores}, 'fecha desde', 'fecha hasta')}"></div>
+
+
+        <div id="resultados">
+
+
+            <div th:fragment="tablelecturaes" >
+
+                <section th:if="${sensorSel != null && !lecturas.content.isEmpty() }" class="panel-bloque my-3">
+
+                    <div class="bloque-cabecera">
+                        <h2 class="titulo-widget">
+                            <i class="bi bi-graph-up" ></i>
+                            datos de lecturas
+                        </h2>
+                    </div>
+
+                    <div class="metricas d-md-flex justify-content-center align-items-center my-3" >
+                        <canvas id="grafica" ></canvas>
+                    </div>
+                </section>
+
+
+
+                <script th:if="${sensorSel != null && !lecturas.content.isEmpty()}" th:inline="javascript">
+
+                    function generarGrafica() {
+                        new Chart(document.getElementById('grafica'), {
+                            type: 'line',
+                            data: {
+                                labels: [[${etiquetas}]],
+                                datasets: [{
+                                    label: '[[${sensorSel.getCodigo()}]]',
+                                    data: [[${valores}]],
+                                    borderColor: '#20a88a',
+                                    backgroundColor: '#20a88a'
+                                }]
+                            },
+                            options: {
+                                maintainAspectRatio: false,
+                            }
+                        });
+                    }
+
+                    window.onload = function() {
+                        generarGrafica();
+                    };
+                    generarGrafica();
+
+                </script>
+
+                <div class="panel-resultados">
+                    <div class="panel-bloque directorio-registros">
+
+                        <div class="bloque-cabecera">
+                            <h2 id="directorio-titulo" class="titulo-widget">
+                                <i class="bi bi-graph-up"></i>
+                                lista de lecturaes
+                            </h2>
+                        </div>
+
+                        <div th:replace="~{fragmentos/comunes :: sinResultados(${lecturas.content},@{/lecturas})}"></div>
+
+                        <div th:unless="${#lists.isEmpty(lecturas.content)}" class="table-responsive tabla-panel">
+                            <table class="table align-middle">
+                                <thead>
+                                <tr>
+                                    <th class="text-end">ID</th>
+                                    <th>SENSOR</th>
+                                    <th>VALOR</th>
+                                    <th>FECHA DE INSTALACIÓN</th>
+                                    <th >ACCIONES</th>
+                                </tr>
+                                </thead>
+                                <tbody>
+
+                                <tr th:each="lectura : ${lecturas.content}">
+
+                                    <td class="registro-titulo">
+
+                                        <a th:href="@{/lecturas(sensor=${lectura?.getSensor()?.getId()})}">
+                                            <i class="bi bi-broadcast" ></i>
+                                            <span th:text="${lectura.getId()}"></span>
+                                        </a>
+
+                                    </td>
+
+                                    <td>
+                                        <a th:href="@{/sensors/{id}(id=${lectura.sensor.getId()})}"
+                                           th:text="${lectura.sensor.getName()}">
+                                        </a>
+                                    </td>
+
+
+                                    <td>
+                                        <span th:text="${lectura.getValor()}"></span>
+                                    </td>
+
+
+                                    <td th:text="${#temporals.format(lectura.getFechaHora(),'dd/MM/yyyy')}">
+                                    </td>
+
+
+                                    <td class="acciones-tabla justify-content-start">
+
+                                        <a class="btn panel-control"
+                                           th:href="@{/lecturas(sensor=${lectura?.getSensor()?.getId()})}"
+                                           title="Ver lecturas">
+                                            <i class="bi bi-eye"></i>
+                                        </a>
+
+                                    </td>
+                                </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+
+                    </div>
+                </div>
+
+
+
+                <div class="directorio-panel d-flex justify-content-center my-3"
+                     th:with="urlBase=@{/lecturas(sensor=${sensor}, desde=${desde}, hasta=${hasta})}">
+
+                    <nav th:replace="~{fragmentos/comunes :: paginacion(${lecturas}, ${urlBase})}">
+                    </nav>
+
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+
+</th:block>
+
+</html>

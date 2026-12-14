@@ -16,6 +16,7 @@
     <link rel="stylesheet" th:href="@{/css/agrotech.css}">
     <link rel="stylesheet" th:href="@{/css/components.css}">
     <link rel="stylesheet" th:href="@{/css/responsive.css}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
     <script>
         document.documentElement.setAttribute(
@@ -23,9 +24,6 @@
             localStorage.getItem("theme") || "light"
         );
 
-        if (localStorage.getItem("sidebar_collapsed") === "true") {
-            document.documentElement.classList.add("sidebar-collapsed");
-        }
     </script>
 </head>
 <body class="agro-panel">
