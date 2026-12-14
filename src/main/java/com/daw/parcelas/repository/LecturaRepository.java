@@ -27,13 +27,13 @@ public interface LecturaRepository extends JpaRepository<Lectura, Long> {
     int borrarPorSensor(@Param("sensorId") Long sensorId);
 
     String FILTRO = """
-WHERE (:sensorId IS NULL OR l.sensor.id = :sensorId)
-AND (:desde IS NULL OR l.fechaHora >= :desde)
-AND (:hasta IS NULL OR l.fechaHora < :hasta)
-""";
+    WHERE (:sensorId IS NULL OR l.sensor.id = :sensorId)
+    AND (:desde IS NULL OR l.fechaHora >= :desde)
+    AND (:hasta IS NULL OR l.fechaHora < :hasta)
+    """;
     @EntityGraph(attributePaths = "sensor")
-    @Query(value = "SELECT l FROM Lectura l" + FILTRO,
-            countQuery = "SELECT COUNT(l) FROM Lectura l" + FILTRO)
+    @Query(value = "SELECT l FROM Lectura l " + FILTRO,
+            countQuery = "SELECT COUNT(l) FROM Lectura l " + FILTRO)
     Page<Lectura> buscar(@Param("sensorId") Long sensorId,
                          @Param("desde") LocalDateTime desde,
                          @Param("hasta") LocalDateTime hasta,
