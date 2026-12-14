@@ -59,8 +59,8 @@ public class LecturaController {
 
             List<Lectura> grafica = lecturas.getContent().reversed();
 
-            List<LocalDate> etiquetas = grafica.stream()
-                    .map(lectura -> lectura.getFechaHora().toLocalDate())
+            List<String> etiquetas = grafica.stream()
+                    .map(lectura -> lectura.getFechaHora().format(DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm")))
                     .toList();
 
             List<Double> valores = grafica.stream()
@@ -125,8 +125,8 @@ public class LecturaController {
 
             List<Lectura> grafica = lecturas.getContent().reversed();
 
-            List<LocalDate> etiquetas = grafica.stream()
-                    .map(lectura -> lectura.getFechaHora().toLocalDate())
+            List<String> etiquetas = grafica.stream()
+                    .map(lectura -> lectura.getFechaHora().format(DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm")))
                     .toList();
 
             List<Double> valores = grafica.stream()
